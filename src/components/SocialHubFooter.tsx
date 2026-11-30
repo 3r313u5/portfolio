@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUpRight, Check, Copy, Github, Instagram, Linkedin } from "lucide-react";
+import { ArrowUpRight, Check, Copy } from "lucide-react";
+import { GitHubIcon, InstagramIcon, LinkedInIcon } from "@/components/BrandIcons";
 import { SOCIAL_LINKS } from "@/data/portfolio";
 
 export function SocialHubFooter() {
@@ -62,7 +63,7 @@ export function SocialHubFooter() {
           >
             <div className="flex items-center justify-between">
               <span className="inline-flex items-center gap-2 font-display text-lg font-bold text-white">
-                <Github className="h-5 w-5" />
+                <GitHubIcon className="h-5 w-5" />
                 GitHub
               </span>
               <ArrowUpRight className="h-4 w-4 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
@@ -81,7 +82,7 @@ export function SocialHubFooter() {
           >
             <div className="flex items-center justify-between">
               <span className="inline-flex items-center gap-2 font-display text-lg font-bold text-white">
-                <Linkedin className="h-5 w-5 text-sky-400" />
+                <LinkedInIcon className="h-5 w-5 text-sky-400" />
                 LinkedIn
               </span>
               <ArrowUpRight className="h-4 w-4 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-sky-300" />
@@ -100,7 +101,7 @@ export function SocialHubFooter() {
           >
             <div className="flex items-center justify-between">
               <span className="inline-flex items-center gap-2 font-display text-lg font-bold text-white">
-                <Instagram className="h-5 w-5 text-rose-400" />
+                <InstagramIcon className="h-5 w-5 text-rose-400" />
                 Instagram
               </span>
               <ArrowUpRight className="h-4 w-4 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-rose-300" />

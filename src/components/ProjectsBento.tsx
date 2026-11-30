@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowUpRight, Github, Layers, Star, X } from "lucide-react";
+import { ArrowUpRight, Layers, Star, X } from "lucide-react";
+import { GitHubIcon } from "@/components/BrandIcons";
 import { CURATED_PROJECTS, type ProjectCard } from "@/data/portfolio";
 import type { PublicRepo } from "@/lib/github";
 
@@ -99,7 +100,7 @@ export function ProjectsBento({ repos, githubLive }: ProjectsBentoProps) {
       <div className="mt-14">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <Github className="h-5 w-5 text-white" />
+            <GitHubIcon className="h-5 w-5 text-white" />
             <h3 className="text-xl font-bold text-white">
               Repositorios públicos en GitHub
             </h3>

@@ -1,6 +1,7 @@
 "use client";
 
-import { Github, Linkedin, Instagram, Sparkles } from "lucide-react";
+import { Sparkles } from "lucide-react";
+import { GitHubIcon, LinkedInIcon, InstagramIcon } from "@/components/BrandIcons";
 import { SOCIAL_LINKS } from "@/data/portfolio";
 
 const NAV_ITEMS = [
@@ -50,7 +51,7 @@ export function Navbar() {
             aria-label="GitHub de Daniel Martín"
             className="rounded-full p-2 text-slate-300 transition-colors hover:bg-white/10 hover:text-white"
           >
-            <Github className="h-4 w-4" />
+            <GitHubIcon className="h-4 w-4" />
           </a>
           <a
             href={SOCIAL_LINKS.linkedin}
@@ -59,7 +60,7 @@ export function Navbar() {
             aria-label="LinkedIn de Daniel Martín"
             className="rounded-full p-2 text-slate-300 transition-colors hover:bg-white/10 hover:text-sky-300"
           >
-            <Linkedin className="h-4 w-4" />
+            <LinkedInIcon className="h-4 w-4" />
           </a>
           <a
             href={SOCIAL_LINKS.instagram}
@@ -68,7 +69,7 @@ export function Navbar() {
             aria-label="Instagram de Daniel Martín"
             className="rounded-full p-2 text-slate-300 transition-colors hover:bg-white/10 hover:text-rose-300"
           >
-            <Instagram className="h-4 w-4" />
+            <InstagramIcon className="h-4 w-4" />
           </a>
         </div>
       </nav>
