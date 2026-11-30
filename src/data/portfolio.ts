@@ -1,0 +1,306 @@
+export type LensMode = "recruiter" | "product";
+
+export interface HeroLensContent {
+  badge: string;
+  headlineTop: string;
+  headlineAccent: string;
+  subhead: string;
+  proofs: { label: string; value: string; detail: string }[];
+  primaryCta: string;
+  primaryHref: string;
+  secondaryCta: string;
+  secondaryHref: string;
+}
+
+export const HERO_LENS: Record<LensMode, HeroLensContent> = {
+  recruiter: {
+    badge: "Disponible para roles Fullstack TypeScript · AI Engineering",
+    headlineTop: "Construyo sistemas agénticos",
+    headlineAccent: "que pasan de idea a producción.",
+    subhead:
+      "Soy Daniel Martín. Diseño e implemento aplicaciones web interactivas en TypeScript, PostgreSQL y Docker, con flujos multi-agente gobernados por reglas deterministas, pruebas reales y despliegue en nube propia.",
+    proofs: [
+      {
+        label: "Clasificador determinista",
+        value: "476 casos",
+        detail: "Batería reproducible antes de invocar modelos",
+      },
+      {
+        label: "Multi-CLI sin drift",
+        value: "3 motores",
+        detail: "Antigravity, Claude Code y Codex en 1 fuente",
+      },
+      {
+        label: "Infraestructura real",
+        value: "Linux + Docker",
+        detail: "Coolify HTTPS público + zona privada Tailscale",
+      },
+    ],
+    primaryCta: "Explorar arquitectura viva",
+    primaryHref: "#arquitectura",
+    secondaryCta: "Ver perfil en LinkedIn",
+    secondaryHref: "https://www.linkedin.com/in/dm-martin",
+  },
+  product: {
+    badge: "Build in Public · Micro-SaaS & Automatización Aplicada",
+    headlineTop: "Convierto fricción operativa",
+    headlineAccent: "en herramientas claras y útiles.",
+    subhead:
+      "Transformo flujos caóticos —captura, triaje, decisiones con aprobación humana y ejecución fiable— en interfaces limpias y micro-productos desplegables sin perder el control del coste ni de los datos.",
+    proofs: [
+      {
+        label: "Filosofía de producto",
+        value: "1 flujo · 1 dolor",
+        detail: "Sin dashboards vacíos ni humo visual",
+      },
+      {
+        label: "Control humano",
+        value: "Parada + Puerta",
+        detail: "Aprobación explícita y revisión cruzada",
+      },
+      {
+        label: "Aislamiento & coste",
+        value: "API / BYOK",
+        detail: "Núcleo portable en PostgreSQL listo para SaaS",
+      },
+    ],
+    primaryCta: "Ver proyectos y demos",
+    primaryHref: "#proyectos",
+    secondaryCta: "Seguir en Instagram",
+    secondaryHref: "https://www.instagram.com/daanimartin73/",
+  },
+};
+
+export interface ArchitectureNode {
+  id: string;
+  step: string;
+  title: string;
+  shortTitle: string;
+  accent: "cyan" | "violet" | "amber" | "coral" | "emerald";
+  summary: string;
+  problem: string;
+  decision: string;
+  stack: string[];
+  guarantee: string;
+}
+
+export const ARCHITECTURE_NODES: ArchitectureNode[] = [
+  {
+    id: "intake",
+    step: "01",
+    title: "Captura en IU Web",
+    shortTitle: "Entrada",
+    accent: "cyan",
+    summary:
+      "Toda petición entra por una interfaz reactiva unificada con estado persistente e historial por hilo.",
+    problem:
+      "Evitar que ideas, encargos técnicos y decisiones queden dispersos entre chats efímeros o canales desconectados.",
+    decision:
+      "Una sola superficie web como fuente de verdad, con colas idempotentes y estado visible en tiempo real.",
+    stack: ["Next.js", "TypeScript", "PostgreSQL"],
+    guarantee: "Cero mensajes perdidos ante recargas o reconexiones.",
+  },
+  {
+    id: "classifier",
+    step: "02",
+    title: "Clasificador Determinista",
+    shortTitle: "Clasificador",
+    accent: "violet",
+    summary:
+      "Reglas puras en TypeScript evalúan complejidad, riesgo y dominio antes de gastar un solo token.",
+    problem:
+      "Delegar el enrutado al propio LLM dispara el coste, introduce latencia y vuelve impredecible la ejecución.",
+    decision:
+      "Motor determinista cubierto por 476 casos de prueba que asigna carril, esfuerzo y si requiere parada.",
+    stack: ["TypeScript puro", "node:test", "476 fixtures"],
+    guarantee: "Mismo input → mismo carril y misma traza, en < 2 ms.",
+  },
+  {
+    id: "gate-human",
+    step: "03",
+    title: "Plan & Parada Humana",
+    shortTitle: "Parada",
+    accent: "amber",
+    summary:
+      "Los bloques complejos redactan contrato, invariantes y archivos permitidos; nada toca producción sin el «sí» explícito.",
+    problem:
+      "Los agentes autónomos sin freno tienden a sobrediseñar, tocar ficheros fuera de alcance o ejecutar acciones irreversibles.",
+    decision:
+      "Espera duradera en base de datos: el flujo se congela tras el plan y se reanuda exactamente al aprobar.",
+    stack: ["Contratos MD", "pg-boss", "PostgreSQL"],
+    guarantee: "Las esperas humanas sobreviven a reinicios y despliegues.",
+  },
+  {
+    id: "execution",
+    step: "04",
+    title: "Ejecución Multi-Agente",
+    shortTitle: "Ejecución",
+    accent: "coral",
+    summary:
+      "Subagentes especializados en paralelo sobre worktrees aislados y conjuntos de archivos disjuntos.",
+    problem:
+      "Un único contexto largo se degrada, y dos agentes editando el mismo archivo generan conflictos silenciosos.",
+    decision:
+      "Orquestador ligero + workers en worktrees separados con modelo y esfuerzo explícitos por rol.",
+    stack: ["Git Worktrees", "AI SDK", "Antigravity / Claude / Codex"],
+    guarantee: "Cero colisiones de escritura y trazabilidad por bloque.",
+  },
+  {
+    id: "cross-review",
+    step: "05",
+    title: "Puerta Cruzada",
+    shortTitle: "Puerta",
+    accent: "emerald",
+    summary:
+      "Un proveedor distinto al que escribió el código audita en solo lectura buscando bloqueantes reales.",
+    problem:
+      "El mismo modelo que genera un sesgo u omisión suele pasarlo por alto si se autoevalúa.",
+    decision:
+      "Revisión independiente con tope de 2 rondas y clasificación obligatoria entre fallo real y remoto.",
+    stack: ["Read-only Audit", "Cross-Provider", "Fronteras AST"],
+    guarantee: "Frena regresiones y cruces de arquitectura antes del merge.",
+  },
+  {
+    id: "deploy",
+    step: "06",
+    title: "Despliegue Dual Linux",
+    shortTitle: "Despliegue",
+    accent: "cyan",
+    summary:
+      "Docker multi-etapa hacia Coolify con HTTPS automático para apps públicas y Tailscale para el workbench privado.",
+    problem:
+      "Depender del PC local o de configuración manual impide enseñar proyectos vivos y escalar a SaaS.",
+    decision:
+      "Infraestructura reproducible en Git: `git push` construye contenedor ARM64/x64 y publica sin puertos internos expuestos.",
+    stack: ["Docker", "Coolify", "Tailscale", "Linux"],
+    guarantee: "Entorno público para demos y zona privada Zero-Trust.",
+  },
+];
+
+export interface ProjectCard {
+  id: string;
+  title: string;
+  tagline: string;
+  status: string;
+  statusTone: "cyan" | "amber" | "emerald" | "violet";
+  span: "wide" | "normal";
+  category: string;
+  summary: string;
+  highlights: string[];
+  stack: string[];
+  repoUrl?: string;
+  liveHint: string;
+}
+
+export const CURATED_PROJECTS: ProjectCard[] = [
+  {
+    id: "misionero-v2",
+    title: "MisioNero · Workbench & Núcleo v2",
+    tagline: "Sistema operativo agéntico con clasificación determinista y control humano",
+    status: "Privado · En evolución v2",
+    statusTone: "violet",
+    span: "wide",
+    category: "AI Engineering · Fullstack",
+    summary:
+      "Plataforma personal que convierte peticiones complejas en planes verificables, ejecuciones paralelas por carril y entregables auditados. Evolucionando hacia un núcleo limpio en TypeScript + PostgreSQL sin dependencias acopladas al escritorio.",
+    highlights: [
+      "Clasificador determinista cubierto por 476 casos de prueba reproducibles.",
+      "Verificador automático de fronteras entre áreas (666 ficheros auditados).",
+      "Revisión cruzada entre proveedores distintos con límite de 2 rondas.",
+    ],
+    stack: ["TypeScript", "Next.js", "PostgreSQL", "AI SDK", "pg-boss"],
+    liveHint: "Zona privada (Tailscale) · Demos públicas en preparación",
+  },
+  {
+    id: "agent-skills",
+    title: "Multi-CLI Zero-Drift Sync",
+    tagline: "Una sola fuente de verdad para Antigravity, Claude Code y Codex",
+    status: "Activo · En producción diaria",
+    statusTone: "emerald",
+    span: "normal",
+    category: "Developer Tooling",
+    summary:
+      "Arquitectura de instrucciones y skills bajo demanda (progressive disclosure) enlazadas por symlinks y junctions para que tres CLIs distintos trabajen síncronos sobre el mismo repositorio sin divergir.",
+    highlights: [
+      "Redujo >75 % la inyección fija de contexto inicial en cada turno.",
+      "13 skills modulares activables por intención en YAML frontmatter.",
+      "SHA-256 idéntico garantizado entre los tres entornos CLI.",
+    ],
+    stack: ["CLI Tooling", "Symlinks", "Markdown", "Git"],
+    liveHint: "Repo privado versionado en GitHub",
+  },
+  {
+    id: "cloud-hub",
+    title: "Nube Self-Hosted Zero-Trust",
+    tagline: "PaaS propio con Coolify + Docker + Tailscale a coste mínimo",
+    status: "En despliegue · Pieza 1",
+    statusTone: "amber",
+    span: "normal",
+    category: "DevOps · Infraestructura",
+    summary:
+      "Separación limpia entre escaparate público con TLS automático y herramientas internas accesibles solo dentro de red privada mesh, con despliegue continuo por Git push.",
+    highlights: [
+      "Imágenes Docker multi-etapa compatibles con ARM64 y x86_64.",
+      "Cero puertos internos expuestos a internet gracias a Tailscale.",
+      "Base PostgreSQL compartida lista para micro-SaaS aislados.",
+    ],
+    stack: ["Docker", "Coolify", "Linux", "Tailscale", "Caddy"],
+    liveHint: "Oracle Cloud ARM64 + Docker",
+  },
+  {
+    id: "n8n-ops",
+    title: "Automatizaciones Deterministas",
+    tagline: "Flujos externos en n8n desacoplados del razonamiento LLM",
+    status: "Activo · Versionado JSON",
+    statusTone: "cyan",
+    span: "wide",
+    category: "Automation · Integrations",
+    summary:
+      "Separación estricta entre lógica determinista (webhooks, respaldos, sincronización de estado y borradores multicanal) y tareas que sí requieren criterio de modelo.",
+    highlights: [
+      "Exportaciones JSON limpias y versionadas sin secretos en el repo.",
+      "Backups diarios automatizados y alertas técnicas desacopladas.",
+      "Preparado para generar borradores técnicos hacia LinkedIn e Instagram.",
+    ],
+    stack: ["n8n", "REST APIs", "Webhooks", "JSON"],
+    liveHint: "Flujos activos + repo dedicado",
+  },
+];
+
+export type StackCategory =
+  | "Todo"
+  | "Frontend"
+  | "Backend & Datos"
+  | "IA & Agentes"
+  | "Cloud & DevOps";
+
+export interface StackItem {
+  name: string;
+  category: Exclude<StackCategory, "Todo">;
+  role: string;
+}
+
+export const STACK_ITEMS: StackItem[] = [
+  { name: "TypeScript", category: "Frontend", role: "Tipado estricto de punta a punta" },
+  { name: "Next.js 16", category: "Frontend", role: "App Router, RSC y standalone builds" },
+  { name: "React 19", category: "Frontend", role: "Interfaces reactivas y estado fluido" },
+  { name: "Tailwind CSS v4", category: "Frontend", role: "Sistemas visuales y diseño responsivo" },
+  { name: "Framer Motion", category: "Frontend", role: "Microinteracciones y transiciones físicas" },
+  { name: "Node.js 24", category: "Backend & Datos", role: "Servicios, CLIs y workers asíncronos" },
+  { name: "PostgreSQL", category: "Backend & Datos", role: "Persistencia relacional y transacciones" },
+  { name: "pg-boss", category: "Backend & Datos", role: "Colas duraderas y reintentos sobre Postgres" },
+  { name: "n8n", category: "Backend & Datos", role: "Integraciones externas deterministas" },
+  { name: "Vercel AI SDK", category: "IA & Agentes", role: "Abstracción multi-proveedor y streaming" },
+  { name: "Multi-CLI Sync", category: "IA & Agentes", role: "Antigravity, Claude Code y Codex" },
+  { name: "Testing Determinista", category: "IA & Agentes", role: "Fixtures, guardas AST y puertas cruzadas" },
+  { name: "Docker", category: "Cloud & DevOps", role: "Contenedores multi-stage ARM64/x64" },
+  { name: "Coolify", category: "Cloud & DevOps", role: "Auto-deploy Git y certificados TLS" },
+  { name: "Tailscale", category: "Cloud & DevOps", role: "Red privada Zero-Trust entre equipos" },
+  { name: "Linux / GitHub", category: "Cloud & DevOps", role: "Administración, SSH y flujos Git" },
+];
+
+export const SOCIAL_LINKS = {
+  github: "https://github.com/3r313u5",
+  linkedin: "https://www.linkedin.com/in/dm-martin",
+  instagram: "https://www.instagram.com/daanimartin73/",
+};
