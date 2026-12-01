@@ -6,9 +6,9 @@ import { ArrowRight, Briefcase, Rocket, Terminal, ExternalLink } from "lucide-re
 import { HERO_LENS, type LensMode } from "@/data/portfolio";
 
 /**
- * Piezas del selector de lente Recruiter / Product (antes `HeroSection`).
- * El estado vive en la lámina 01, que las compone junto al visor del vídeo:
- * al cambiar de lente cambian al vuelo insignia, titular, subtítulo, CTA y pruebas.
+ * Piezas del selector de lente Recruiter / Product. El estado vive en `HeroSection`,
+ * que las compone: al cambiar de lente cambian al vuelo insignia, titular, subtítulo,
+ * CTAs y pruebas.
  */
 
 const TABS = [
@@ -69,9 +69,7 @@ export function LensSwitcher({ lens, onChange }: LensSwitcherProps) {
             <Icon aria-hidden className="h-3.5 w-3.5 shrink-0" />
             <span>
               {tab.lead}
-              <span className="hidden min-[480px]:max-lg:inline">
-                {tab.tail}
-              </span>
+              <span className="hidden sm:inline">{tab.tail}</span>
             </span>
           </button>
         );
@@ -89,10 +87,9 @@ export function LensBadge({ lens }: { lens: LensMode }) {
   );
 }
 
-/** Titular, subtítulo y CTA de la lente activa. El `<h1>` de la página vive aquí. */
+/** Titular, subtítulo y CTAs de la lente activa. El `<h1>` de la página vive aquí. */
 export function LensCopy({ lens, headingId }: { lens: LensMode; headingId: string }) {
   const content = HERO_LENS[lens];
-  const isExternal = content.secondaryHref.startsWith("http");
 
   return (
     <AnimatePresence mode="wait" initial={false}>
@@ -102,18 +99,16 @@ export function LensCopy({ lens, headingId }: { lens: LensMode; headingId: strin
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: -10 }}
         transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-        className="space-y-5 tour:space-y-[2.2svh]"
+        className="space-y-5"
       >
-        <h1 id={headingId} className="reel-hero font-bold tracking-tight text-fg">
+        <h1 id={headingId} className="hero-title font-bold tracking-tight text-fg">
           {content.headlineTop}{" "}
           <span className="bg-gradient-to-r from-sky-300 via-violet-300 to-rose-300 bg-clip-text text-transparent">
             {content.headlineAccent}
           </span>
         </h1>
 
-        <p className="max-w-2xl text-base leading-relaxed text-slate-300 tour-short:line-clamp-3 tour-short:text-sm">
-          {content.subhead}
-        </p>
+        <p className="max-w-2xl text-base leading-relaxed text-slate-300">{content.subhead}</p>
 
         <div className="flex flex-wrap items-center gap-3 pt-1">
           <motion.a
@@ -130,39 +125,42 @@ export function LensCopy({ lens, headingId }: { lens: LensMode; headingId: strin
           <motion.a
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.98 }}
+            href={content.sectionHref}
+            className="glass-pill inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+          >
+            {content.sectionCta}
+          </motion.a>
+
+          <a
             href={content.secondaryHref}
-            target={isExternal ? "_blank" : undefined}
-            rel={isExternal ? "noreferrer" : undefined}
-            className="glass-pill inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:border-white/25 hover:bg-white/10"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-full px-2 py-2.5 text-sm font-semibold text-sky-300 underline-offset-4 transition-colors hover:text-sky-200 hover:underline"
           >
             <span>{content.secondaryCta}</span>
-            {isExternal && <ExternalLink aria-hidden className="h-3.5 w-3.5 text-slate-300" />}
-          </motion.a>
+            <ExternalLink aria-hidden className="h-3.5 w-3.5" />
+          </a>
         </div>
       </motion.div>
     </AnimatePresence>
   );
 }
 
-/** Tira de pruebas de la lente activa. */
+/** Las tres pruebas clave de la lente activa. */
 export function LensProofs({ lens }: { lens: LensMode }) {
   return (
-    <ul className="grid w-full grid-cols-1 gap-3 sm:grid-cols-3 tour:gap-4">
+    <ul className="grid w-full grid-cols-1 gap-3 sm:grid-cols-3 lg:grid-cols-1">
       {HERO_LENS[lens].proofs.map((proof, idx) => (
         <motion.li
           key={`${lens}-${proof.label}`}
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.05 * idx, duration: 0.3 }}
-          className="glass-panel rounded-2xl p-4 tour:px-5 tour:py-[1.6svh]"
+          className="glass-panel rounded-2xl px-5 py-4"
         >
-          <div className="font-mono text-xs uppercase tracking-wider text-fg-soft">
-            {proof.label}
-          </div>
-          <div className="mt-1 font-display text-xl font-bold text-fg tour:text-[clamp(1.1rem,2.6svh,1.5rem)]">
-            {proof.value}
-          </div>
-          <div className="mt-0.5 text-sm text-slate-300 tour-short:hidden">{proof.detail}</div>
+          <div className="font-mono text-xs uppercase tracking-wider text-fg-soft">{proof.label}</div>
+          <div className="mt-1 font-display text-xl font-bold text-fg">{proof.value}</div>
+          <div className="mt-0.5 text-sm text-slate-300">{proof.detail}</div>
         </motion.li>
       ))}
     </ul>

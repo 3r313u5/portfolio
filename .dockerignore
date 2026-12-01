@@ -2,7 +2,7 @@
 .next
 node_modules
 npm-debug.log*
-.env*.local
+.env*
 
 # python / temporales / cachés de trabajo
 **/__pycache__/

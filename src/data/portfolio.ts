@@ -5,7 +5,7 @@
 
 // ───────────────────────── Vídeo maestro ─────────────────────────
 
-export type ChapterId = "enfoque" | "clasificador" | "multi-cli" | "nube";
+export type ChapterId = "entrada" | "clasificador" | "multi-cli" | "nube";
 
 export interface VideoChapterTiming {
   id: ChapterId;
@@ -17,9 +17,9 @@ export interface VideoChapterTiming {
   end: number;
   /**
    * Fotograma «de reposo»: el instante en que el acto está completo.
-   * El scroll recorre start → still mientras se lee la lámina y
-   * still → end durante el paso a la siguiente. También es el fotograma
-   * fijo que se muestra con `prefers-reduced-motion`.
+   * El scroll recorre start → still mientras el capítulo entra en pantalla y
+   * still → end mientras sale. También es el fotograma fijo que se muestra
+   * con `prefers-reduced-motion`.
    */
   still: number;
 }
@@ -39,12 +39,13 @@ export interface VideoConfig {
 
 /**
  * Vídeo maestro del recorrido: 1280×720, 18 fps, 14 s (252 fotogramas), H.264 con
- * `-g 2 -bf 0` para que el scrubbing por scroll sea inmediato. Cuatro actos de 3,5 s.
+ * `-g 2 -bf 0` para que el scrubbing por scroll sea inmediato. Cuatro actos de 3,5 s,
+ * uno por capítulo, cada uno completo en su segundo 3,25 (`still`).
  *
- * Los ficheros de `public/media/` son el máster aprobado: no se regeneran desde el
- * build ni desde ningún componente. `scripts/generate-reel.py` documenta cómo se hizo.
- * Si algún día se sustituye, basta con cambiar `src`, `poster`, `duration`, `fps` y los
- * cortes `start` / `still` / `end`; no hay que tocar ningún componente.
+ * Los ficheros de `public/media/` los genera `python scripts/generate-reel.py`; no se
+ * regeneran desde el build ni desde ningún componente. Si se cambia el guion del vídeo,
+ * hay que mantener a la par `ACT_FRAMES` / `STILL_SECOND` del script y los cortes
+ * `start` / `still` / `end` de aquí; no hay que tocar ningún componente.
  */
 export const VIDEO_CONFIG: VideoConfig = {
   src: "/media/reel-story.mp4",
@@ -53,25 +54,27 @@ export const VIDEO_CONFIG: VideoConfig = {
   duration: 14,
   fps: 18,
   description:
-    "Animación técnica sin audio en cuatro actos —despiece, inspección, ensamblaje y señal— de un módulo electromecánico en vista axonométrica. Acompaña como metáfora visual a las cuatro láminas del recorrido.",
+    "Diagrama animado sin audio en cuatro actos: una petición entra por la interfaz web y se guarda en una cola idempotente sobre PostgreSQL; un árbol de reglas le asigna carril y la detiene en una parada humana; una fuente única de instrucciones se sincroniza con tres CLIs, que trabajan en worktrees paralelos y pasan una puerta cruzada; y un git push construye la imagen Docker y la despliega en una zona pública con HTTPS y otra privada, junto a los flujos de n8n.",
   chapters: [
-    { id: "enfoque", act: "Despiece", start: 0, end: 3.5, still: 3.25 },
-    { id: "clasificador", act: "Inspección", start: 3.5, end: 7.0, still: 6.75 },
-    { id: "multi-cli", act: "Ensamblaje", start: 7.0, end: 10.5, still: 10.25 },
-    { id: "nube", act: "Señal", start: 10.5, end: 14.0, still: 13.75 },
+    { id: "entrada", act: "Entrada web", start: 0, end: 3.5, still: 3.25 },
+    { id: "clasificador", act: "Clasificador", start: 3.5, end: 7.0, still: 6.75 },
+    { id: "multi-cli", act: "Multi-CLI & Puerta", start: 7.0, end: 10.5, still: 10.25 },
+    { id: "nube", act: "Nube self-hosted", start: 10.5, end: 14.0, still: 13.75 },
   ],
 };
 
-// ───────────────────────── Láminas del recorrido ─────────────────────────
+// ───────────────────────── Capítulos del recorrido ─────────────────────────
 
 export type ChapterAccent = "cyan" | "violet" | "amber" | "emerald";
 
 export interface Chapter {
   id: ChapterId;
   number: string;
+  /** Ancla del capítulo en la página (`#cap-01`…). */
+  anchor: string;
   /** Etiqueta corta para el índice de capítulos. */
   short: string;
-  /** Rótulo de la lámina. */
+  /** Rótulo del capítulo. */
   plate: string;
   accent: ChapterAccent;
   title: string;
@@ -80,17 +83,19 @@ export interface Chapter {
 
 export const CHAPTERS: Chapter[] = [
   {
-    id: "enfoque",
+    id: "entrada",
     number: "01",
-    short: "Enfoque",
-    plate: "Apertura panorámica",
+    anchor: "cap-01",
+    short: "Entrada",
+    plate: "Captura en IU web",
     accent: "cyan",
-    title: "Daniel Martín · Enfoque",
-    body: "Dos lentes sobre el mismo trabajo: perfil técnico para recruiters y tech leads, y mirada de producto para quien sigue el build in public.",
+    title: "Entrada web & Cola idempotente",
+    body: "Toda petición entra por una única interfaz reactiva en Next.js y TypeScript, con estado persistente e historial por hilo. Antes de ejecutarse se guarda en una cola idempotente sobre PostgreSQL: un reintento con la misma clave no crea un segundo trabajo.",
   },
   {
     id: "clasificador",
     number: "02",
+    anchor: "cap-02",
     short: "Clasificador",
     plate: "MisioNero",
     accent: "violet",
@@ -100,6 +105,7 @@ export const CHAPTERS: Chapter[] = [
   {
     id: "multi-cli",
     number: "03",
+    anchor: "cap-03",
     short: "Multi-CLI",
     plate: "Zero-Drift",
     accent: "amber",
@@ -109,6 +115,7 @@ export const CHAPTERS: Chapter[] = [
   {
     id: "nube",
     number: "04",
+    anchor: "cap-04",
     short: "Nube",
     plate: "Self-Hosted",
     accent: "emerald",
@@ -117,7 +124,14 @@ export const CHAPTERS: Chapter[] = [
   },
 ];
 
-/** Lámina 02 · cifras del clasificador. */
+/** Capítulo 01 · etapas de la entrada. */
+export const INTAKE_STAGES: { name: string; detail: string }[] = [
+  { name: "Interfaz", detail: "Next.js y TypeScript, con estado visible en tiempo real" },
+  { name: "Cola", detail: "Idempotente: misma clave, un solo trabajo" },
+  { name: "PostgreSQL", detail: "Nada se pierde ante recargas o reconexiones" },
+];
+
+/** Capítulo 02 · cifras del clasificador. */
 export const CLASSIFIER_FACTS: { value: string; label: string }[] = [
   { value: "476", label: "casos reproducibles antes de invocar un modelo" },
   { value: "< 2 ms", label: "mismo input, mismo carril y misma traza" },
@@ -129,7 +143,7 @@ export const CLASSIFIER_NOTE = {
   text: "La espera vive en PostgreSQL (pg-boss): sobrevive a reinicios y despliegues, y se reanuda exactamente al aprobar.",
 };
 
-/** Lámina 03 · filas de la ficha viva (se encienden con el avance del acto). */
+/** Capítulo 03 · filas de la ficha viva (se encienden con el avance del acto). */
 export const SYNC_SHEET: { key: string; value: string }[] = [
   { key: "Fuente", value: "Única · sin drift" },
   { key: "Motores", value: "Antigravity · Claude Code · Codex" },
@@ -139,7 +153,7 @@ export const SYNC_SHEET: { key: string; value: string }[] = [
   { key: "Puerta", value: "Cruzada entre proveedores, según flujo" },
 ];
 
-/** Lámina 04 · capas de la nube propia. */
+/** Capítulo 04 · capas de la nube propia. */
 export const CLOUD_LAYERS: { name: string; detail: string }[] = [
   { name: "Docker", detail: "Imágenes multi-etapa ARM64 / x64" },
   { name: "Coolify", detail: "Despliegue con HTTPS automático" },
@@ -159,6 +173,10 @@ export interface HeroLensContent {
   proofs: { label: string; value: string; detail: string }[];
   primaryCta: string;
   primaryHref: string;
+  /** Segundo destino dentro de la página. */
+  sectionCta: string;
+  sectionHref: string;
+  /** Enlace externo al canal que corresponde a la lente. */
   secondaryCta: string;
   secondaryHref: string;
 }
@@ -187,8 +205,10 @@ export const HERO_LENS: Record<LensMode, HeroLensContent> = {
         detail: "Coolify HTTPS público + zona privada Tailscale",
       },
     ],
-    primaryCta: "Explorar arquitectura viva",
-    primaryHref: "#arquitectura",
+    primaryCta: "Probar el clasificador en vivo",
+    primaryHref: "#demo",
+    sectionCta: "Ver proyectos",
+    sectionHref: "#proyectos",
     secondaryCta: "Ver perfil en LinkedIn",
     secondaryHref: "https://www.linkedin.com/in/dm-martin",
   },
@@ -215,8 +235,10 @@ export const HERO_LENS: Record<LensMode, HeroLensContent> = {
         detail: "Núcleo portable en PostgreSQL listo para SaaS",
       },
     ],
-    primaryCta: "Ver proyectos y demos",
+    primaryCta: "Ver proyectos y sistemas",
     primaryHref: "#proyectos",
+    sectionCta: "Probar la demo",
+    sectionHref: "#demo",
     secondaryCta: "Seguir en Instagram",
     secondaryHref: "https://www.instagram.com/daanimartin73/",
   },

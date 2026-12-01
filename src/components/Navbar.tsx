@@ -1,77 +1,160 @@
 "use client";
 
-import { Sparkles } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Menu, Sparkles, X } from "lucide-react";
 import { GitHubIcon, LinkedInIcon, InstagramIcon } from "@/components/BrandIcons";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { SOCIAL_LINKS } from "@/data/portfolio";
 
+/** Secciones de la página, en el orden en que se recorren en vertical. */
 const NAV_ITEMS = [
-  { label: "Recorrido", href: "#recorrido" },
-  { label: "Proyectos", href: "#proyectos" },
-  { label: "Arquitectura", href: "#arquitectura" },
-  { label: "Stack", href: "#stack" },
-  { label: "Canales", href: "#canales" },
-];
+  { id: "inicio", label: "Inicio" },
+  { id: "recorrido", label: "Recorrido" },
+  { id: "demo", label: "Demo" },
+  { id: "proyectos", label: "Proyectos" },
+  { id: "arquitectura", label: "Arquitectura" },
+  { id: "stack", label: "Stack" },
+  { id: "contacto", label: "Contacto" },
+] as const;
+
+const SOCIALS = [
+  { href: SOCIAL_LINKS.github, label: "GitHub de Daniel Martín", icon: GitHubIcon, hover: "hover:text-white" },
+  { href: SOCIAL_LINKS.linkedin, label: "LinkedIn de Daniel Martín", icon: LinkedInIcon, hover: "hover:text-sky-300" },
+  { href: SOCIAL_LINKS.instagram, label: "Instagram de Daniel Martín", icon: InstagramIcon, hover: "hover:text-rose-300" },
+] as const;
+
+const MENU_ID = "menu-secciones";
+
+function SocialLinks({ className = "" }: { className?: string }) {
+  return (
+    <div className={`items-center gap-1 ${className}`}>
+      {SOCIALS.map((social) => {
+        const Icon = social.icon;
+        return (
+          <a
+            key={social.href}
+            href={social.href}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={social.label}
+            className={`rounded-full p-2 text-slate-300 transition-colors hover:bg-white/10 ${social.hover}`}
+          >
+            <Icon className="h-4 w-4" />
+          </a>
+        );
+      })}
+    </div>
+  );
+}
 
 export function Navbar() {
+  const [open, setOpen] = useState(false);
+  const [current, setCurrent] = useState<string>(NAV_ITEMS[0].id);
+
+  // Sección en curso: la que cruza la línea media del viewport.
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setCurrent(entry.target.id);
+        }
+      },
+      { rootMargin: "-50% 0px -50% 0px" }
+    );
+    for (const item of NAV_ITEMS) {
+      const section = document.getElementById(item.id);
+      if (section) observer.observe(section);
+    }
+    return () => observer.disconnect();
+  }, []);
+
+  // Menú móvil: Escape lo cierra.
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open]);
+
   return (
     <header className="fixed inset-x-0 top-4 z-40 mx-auto max-w-6xl px-4 sm:px-6">
       <nav
         aria-label="Navegación principal"
-        className="glass-pill glass-pill-nav flex items-center justify-between rounded-full px-4 py-2.5 sm:px-6"
+        className="glass-pill glass-pill-nav rounded-[1.75rem] px-3 py-2 sm:px-4"
       >
-        <a
-          href="#"
-          className="group flex items-center gap-2.5 text-sm font-semibold tracking-tight text-white"
-        >
-          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-sky-400 via-violet-400 to-rose-400 text-slate-950 shadow-md shadow-sky-500/20 transition-transform duration-300 group-hover:rotate-12">
-            <Sparkles className="h-3.5 w-3.5" />
-          </span>
-          <span>Daniel Martín</span>
-          <span className="hidden rounded-full border border-white/10 bg-white/5 px-2 py-0.5 font-mono text-[11px] text-sky-300 sm:inline-block">
-            @3r313u5
-          </span>
-        </a>
+        <div className="flex items-center justify-between gap-2">
+          <a
+            href="#inicio"
+            className="group flex shrink-0 items-center gap-2.5 text-sm font-semibold tracking-tight text-white"
+          >
+            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-sky-400 via-violet-400 to-rose-400 text-slate-950 shadow-md shadow-sky-500/20 transition-transform duration-300 group-hover:rotate-12">
+              <Sparkles aria-hidden className="h-3.5 w-3.5" />
+            </span>
+            <span>Daniel Martín</span>
+            <span className="hidden rounded-full border border-white/10 bg-white/5 px-2 py-0.5 font-mono text-[11px] text-sky-300 xl:inline-block">
+              @3r313u5
+            </span>
+          </a>
 
-        <div className="hidden items-center gap-6 md:flex">
-          {NAV_ITEMS.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="text-sm font-medium text-slate-300 transition-colors hover:text-white"
+          <ul className="hidden items-center gap-0.5 lg:flex">
+            {NAV_ITEMS.map((item) => {
+              const active = current === item.id;
+              return (
+                <li key={item.id}>
+                  <a
+                    href={`#${item.id}`}
+                    aria-current={active ? "location" : undefined}
+                    className={`rounded-full px-2.5 py-1.5 text-sm font-medium transition-colors hover:text-white ${
+                      active ? "bg-white/10 text-white" : "text-slate-300"
+                    }`}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+
+          <div className="flex items-center gap-1.5">
+            <SocialLinks className="hidden sm:flex" />
+            <ThemeToggle />
+            <button
+              type="button"
+              aria-expanded={open}
+              aria-controls={MENU_ID}
+              aria-label={open ? "Cerrar el menú de secciones" : "Abrir el menú de secciones"}
+              onClick={() => setOpen((value) => !value)}
+              className="cursor-pointer rounded-full p-2 text-slate-300 transition-colors hover:bg-white/10 hover:text-white lg:hidden"
             >
-              {item.label}
-            </a>
-          ))}
+              {open ? <X aria-hidden className="h-4 w-4" /> : <Menu aria-hidden className="h-4 w-4" />}
+            </button>
+          </div>
         </div>
 
-        <div className="flex items-center gap-1.5">
-          <a
-            href={SOCIAL_LINKS.github}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="GitHub de Daniel Martín"
-            className="rounded-full p-2 text-slate-300 transition-colors hover:bg-white/10 hover:text-white"
-          >
-            <GitHubIcon className="h-4 w-4" />
-          </a>
-          <a
-            href={SOCIAL_LINKS.linkedin}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="LinkedIn de Daniel Martín"
-            className="rounded-full p-2 text-slate-300 transition-colors hover:bg-white/10 hover:text-sky-300"
-          >
-            <LinkedInIcon className="h-4 w-4" />
-          </a>
-          <a
-            href={SOCIAL_LINKS.instagram}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="Instagram de Daniel Martín"
-            className="rounded-full p-2 text-slate-300 transition-colors hover:bg-white/10 hover:text-rose-300"
-          >
-            <InstagramIcon className="h-4 w-4" />
-          </a>
+        {/* Menú vertical (móvil y tableta). `hidden` lo saca también del árbol de accesibilidad. */}
+        <div id={MENU_ID} hidden={!open} className="lg:hidden">
+          <ul className="mt-2 flex flex-col border-t border-white/10 pt-2">
+            {NAV_ITEMS.map((item) => {
+              const active = current === item.id;
+              return (
+                <li key={item.id}>
+                  <a
+                    href={`#${item.id}`}
+                    aria-current={active ? "location" : undefined}
+                    onClick={() => setOpen(false)}
+                    className={`block rounded-xl px-3 py-2.5 text-sm font-medium transition-colors hover:bg-white/10 hover:text-white ${
+                      active ? "bg-white/10 text-white" : "text-slate-300"
+                    }`}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+          <SocialLinks className="mt-1 flex border-t border-white/10 pt-2 sm:hidden" />
         </div>
       </nav>
     </header>

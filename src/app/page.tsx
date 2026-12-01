@@ -1,6 +1,8 @@
 import { ReactiveBackdrop } from "@/components/ReactiveBackdrop";
 import { Navbar } from "@/components/Navbar";
+import { HeroSection } from "@/components/HeroSection";
 import { ScrollReel } from "@/components/ScrollReel";
+import { AgentRouterDemo } from "@/components/AgentRouterDemo";
 import { ProjectsBento } from "@/components/ProjectsBento";
 import { ArchitecturePlayground } from "@/components/ArchitecturePlayground";
 import { StackExplorer } from "@/components/StackExplorer";
@@ -17,12 +19,17 @@ export default async function Home() {
       <ReactiveBackdrop />
       <Navbar />
       <main>
+        <HeroSection />
         <ScrollReel />
+        <AgentRouterDemo />
         <ProjectsBento repos={repos} githubLive={live} />
         <ArchitecturePlayground />
         <StackExplorer />
       </main>
-      <SocialHubFooter />
+      {/* `#contacto` envuelve al pie (que conserva su propio `#canales`). */}
+      <div id="contacto">
+        <SocialHubFooter />
+      </div>
     </>
   );
 }

@@ -33,6 +33,15 @@ export const metadata: Metadata = {
   },
 };
 
+/**
+ * Tema sin parpadeo ni error de hidratación: el servidor siempre emite `data-theme="dark"`
+ * y este script síncrono, que el navegador ejecuta al analizar <head> (antes del primer
+ * pintado y antes de que React hidrate), lo cambia si la visita guardó otra preferencia.
+ * `suppressHydrationWarning` en <html> le dice a React que respete ese atributo.
+ * La clave y los valores deben coincidir con los de `ThemeToggle.tsx`.
+ */
+const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}})()`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -41,9 +50,14 @@ export default function RootLayout({
   return (
     <html
       lang="es"
-      className={`${spaceGrotesk.variable} ${plusJakarta.variable} ${jetbrainsMono.variable} dark scroll-smooth antialiased`}
+      data-theme="dark"
+      suppressHydrationWarning
+      className={`${spaceGrotesk.variable} ${plusJakarta.variable} ${jetbrainsMono.variable} scroll-smooth antialiased`}
     >
-      <body className="min-h-screen bg-[#06080f] text-slate-100 selection:bg-sky-400/30 selection:text-sky-100">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
+      <body className="min-h-screen bg-night text-fg selection:bg-sky-400/30 selection:text-fg">
         {children}
       </body>
     </html>
