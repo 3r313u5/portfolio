@@ -100,7 +100,7 @@ interface Rule {
 }
 
 const WRITE_VERB =
-  /\b(anad\w*|agrega\w*|cambia\w*|modifica\w*|corrige\w*|arregla\w*|fix\w*|implementa\w*|crea|crear|crea(me|lo|la)|renombra\w*|ajusta\w*|actualiza\w*|quita\w*|elimina\w*|borra\w*|sube|subir|haz|hacer|ejecuta\w*|lanza\w*|aplica\w*)\b/;
+  /\b(anad\w*|agrega\w*|cambia\w*|modifica\w*|corrige\w*|arregla\w*|fix\w*|implementa\w*|crea|crear|crea(me|lo|la)|renombra\w*|ajusta\w*|actualiza\w*|quita\w*|elimina\w*|borra\w*|sube|subir|haz|hacer|ejecuta\w*|lanza\w*|aplica\w*|publica\w*|reinicia\w*|para|parar|deten\w*|apaga\w*)\b/;
 
 const LIVE_OPERATION =
   /\b(git push|push --force|force push|despliega\w*|desplegar|despliegue en vivo|deploy\w*|rm -rf|drop (table|database)|rota\w* (las |los )?(credenciales|secretos|claves)|credenciales|api ?key)\b/;

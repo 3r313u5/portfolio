@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { ArrowUpRight, Check, Copy } from "lucide-react";
-import { GitHubIcon, InstagramIcon, LinkedInIcon } from "@/components/BrandIcons";
+import { GitHubIcon, LinkedInIcon } from "@/components/BrandIcons";
 import { SOCIAL_LINKS } from "@/data/portfolio";
 
 export function SocialHubFooter() {
@@ -30,9 +30,8 @@ export function SocialHubFooter() {
               Elige por dónde seguir la conversación
             </h2>
             <p className="mt-2 max-w-xl text-sm text-slate-300">
-              Esta landing centraliza mis canales: código y arquitectura en GitHub,
-              trayectoria y oportunidades en LinkedIn, y avances visuales diarios en
-              Instagram.
+              Esta landing centraliza mis canales profesionales: código y arquitectura en
+              GitHub, y trayectoria y oportunidades en LinkedIn.
             </p>
           </div>
 
@@ -54,7 +53,7 @@ export function SocialHubFooter() {
           </button>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
           <a
             href={SOCIAL_LINKS.github}
             target="_blank"
@@ -90,25 +89,6 @@ export function SocialHubFooter() {
             <div className="mt-1 font-mono text-xs text-sky-300">/in/dm-martin</div>
             <p className="mt-2 text-sm text-slate-300">
               Perfil profesional, roles Fullstack/AI y contacto para entrevistas.
-            </p>
-          </a>
-
-          <a
-            href={SOCIAL_LINKS.instagram}
-            target="_blank"
-            rel="noreferrer"
-            className="group rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition-all hover:border-rose-400/40 hover:bg-rose-400/[0.06]"
-          >
-            <div className="flex items-center justify-between">
-              <span className="inline-flex items-center gap-2 font-display text-lg font-bold text-white">
-                <InstagramIcon className="h-5 w-5 text-rose-400" />
-                Instagram
-              </span>
-              <ArrowUpRight className="h-4 w-4 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-rose-300" />
-            </div>
-            <div className="mt-1 font-mono text-xs text-rose-300">@daanimartin73</div>
-            <p className="mt-2 text-sm text-slate-300">
-              Build in Public: demos cortas, interfaces y aprendizajes en directo.
             </p>
           </a>
         </div>

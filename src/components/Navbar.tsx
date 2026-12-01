@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Menu, Sparkles, X } from "lucide-react";
-import { GitHubIcon, LinkedInIcon, InstagramIcon } from "@/components/BrandIcons";
+import { GitHubIcon, LinkedInIcon } from "@/components/BrandIcons";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { SOCIAL_LINKS } from "@/data/portfolio";
 
@@ -20,7 +20,6 @@ const NAV_ITEMS = [
 const SOCIALS = [
   { href: SOCIAL_LINKS.github, label: "GitHub de Daniel Martín", icon: GitHubIcon, hover: "hover:text-white" },
   { href: SOCIAL_LINKS.linkedin, label: "LinkedIn de Daniel Martín", icon: LinkedInIcon, hover: "hover:text-sky-300" },
-  { href: SOCIAL_LINKS.instagram, label: "Instagram de Daniel Martín", icon: InstagramIcon, hover: "hover:text-rose-300" },
 ] as const;
 
 const MENU_ID = "menu-secciones";

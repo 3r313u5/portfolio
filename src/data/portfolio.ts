@@ -239,8 +239,8 @@ export const HERO_LENS: Record<LensMode, HeroLensContent> = {
     primaryHref: "#proyectos",
     sectionCta: "Probar la demo",
     sectionHref: "#demo",
-    secondaryCta: "Seguir en Instagram",
-    secondaryHref: "https://www.instagram.com/daanimartin73/",
+    secondaryCta: "Ver repos en GitHub",
+    secondaryHref: "https://github.com/3r313u5",
   },
 };
 
@@ -433,7 +433,7 @@ export const CURATED_PROJECTS: ProjectCard[] = [
     highlights: [
       "Exportaciones JSON limpias y versionadas sin secretos en el repo.",
       "Backups diarios automatizados y alertas técnicas desacopladas.",
-      "Preparado para generar borradores técnicos hacia LinkedIn e Instagram.",
+      "Preparado para generar borradores técnicos hacia LinkedIn y canales profesionales.",
     ],
     stack: ["n8n", "REST APIs", "Webhooks", "JSON"],
     liveHint: "Flujos activos + repo dedicado",
@@ -475,5 +475,4 @@ export const STACK_ITEMS: StackItem[] = [
 export const SOCIAL_LINKS = {
   github: "https://github.com/3r313u5",
   linkedin: "https://www.linkedin.com/in/dm-martin",
-  instagram: "https://www.instagram.com/daanimartin73/",
 };
