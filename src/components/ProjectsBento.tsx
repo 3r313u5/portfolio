@@ -87,10 +87,24 @@ export function ProjectsBento({ repos, githubLive }: ProjectsBentoProps) {
                   </span>
                 ))}
               </div>
-              <span className="inline-flex items-center gap-1 text-xs font-semibold text-white/80 group-hover:text-white">
-                <span>Detalle</span>
-                <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </span>
+              <div className="flex items-center gap-3">
+                {project.demoUrl && (
+                  <a
+                    href={project.demoUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                    className="inline-flex items-center gap-1 rounded-full border border-sky-400/30 bg-sky-400/10 px-2.5 py-1 text-xs font-semibold text-sky-200 transition-colors hover:bg-sky-400/20"
+                  >
+                    Abrir demo
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
+                )}
+                <span className="inline-flex items-center gap-1 text-xs font-semibold text-white/80 group-hover:text-white">
+                  <span>Detalle</span>
+                  <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </span>
+              </div>
             </div>
           </motion.article>
         ))}
@@ -246,6 +260,34 @@ export function ProjectsBento({ repos, githubLive }: ProjectsBentoProps) {
                   ))}
                 </ul>
               </div>
+
+              {(selected.demoUrl || selected.repoUrl) && (
+                <div className="mt-6 flex flex-wrap gap-2.5">
+                  {selected.demoUrl && (
+                    <a
+                      href={selected.demoUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-sky-400 px-3.5 py-1.5 text-xs font-semibold text-slate-950 transition-colors hover:bg-sky-300"
+                    >
+                      <span>Abrir demo</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </a>
+                  )}
+                  {selected.repoUrl && (
+                    <a
+                      href={selected.repoUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-white/10"
+                    >
+                      <GitHubIcon className="h-3.5 w-3.5" />
+                      <span>Ver código</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </a>
+                  )}
+                </div>
+              )}
 
               <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
                 <span className="font-mono text-xs text-slate-400">

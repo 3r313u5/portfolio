@@ -361,6 +361,7 @@ export interface ProjectCard {
   summary: string;
   highlights: string[];
   stack: string[];
+  demoUrl?: string;
   repoUrl?: string;
   liveHint: string;
 }
@@ -372,7 +373,7 @@ export const CURATED_PROJECTS: ProjectCard[] = [
     tagline: "Sistema operativo agéntico con clasificación determinista y control humano",
     status: "Privado · En evolución v2",
     statusTone: "violet",
-    span: "wide",
+    span: "normal",
     category: "AI Engineering · Fullstack",
     summary:
       "Plataforma personal que convierte peticiones complejas en planes verificables, ejecuciones paralelas por carril y entregables auditados. Evolucionando hacia un núcleo limpio en TypeScript + PostgreSQL sin dependencias acopladas al escritorio.",
@@ -383,6 +384,46 @@ export const CURATED_PROJECTS: ProjectCard[] = [
     ],
     stack: ["TypeScript", "Next.js", "PostgreSQL", "AI SDK", "pg-boss"],
     liveHint: "Zona privada (Tailscale) · Demos públicas en preparación",
+  },
+  {
+    id: "openrep",
+    title: "OpenRep · Volumen & Equilibrio",
+    tagline: "Seguimiento semanal sobre mapa corporal SVG interactivo",
+    status: "Demo inicial · En evolución",
+    statusTone: "cyan",
+    span: "normal",
+    category: "Micro-SaaS · Producto",
+    summary:
+      "App independiente para registrar series efectivas sobre 15 grupos musculares (distinguiendo «sin dato» de 0 explícito), sesiones rápidas y 6 metas semanales de equilibrio en almacenamiento local, lista para evolucionar con PostgreSQL y autenticación.",
+    highlights: [
+      "15 zonas SVG accesibles por clic y teclado con semántica estricta null !== 0.",
+      "89 pruebas automatizadas de dominio, recuperación de almacenamiento y contraste AA.",
+      "Contenedor Docker multi-etapa desplegado de forma independiente vía Coolify.",
+    ],
+    stack: ["Next.js", "TypeScript", "SVG", "Docker", "Coolify"],
+    demoUrl: "https://openrep.51.170.62.89.sslip.io",
+    repoUrl: "https://github.com/3r313u5/openrep",
+    liveHint: "Subdominio HTTPS propio · Next.js standalone",
+  },
+  {
+    id: "timetuck",
+    title: "TimeTuck · Vista Hoy & Agenda",
+    tagline: "Planificador determinista con zonas IANA y validación DST",
+    status: "Demo inicial · En evolución",
+    statusTone: "emerald",
+    span: "normal",
+    category: "Micro-SaaS · Producto",
+    summary:
+      "Planificador diario y semanal de eventos y tareas que separa días civiles de instantes con zona horaria, bloquea horas inexistentes o ambiguas en cambios de hora y prepara persistencia futura sobre PostgreSQL y Redis.",
+    highlights: [
+      "Resolución estricta IANA/DST que rechaza horas inexistentes o ambiguas sin adivinar.",
+      "Intervalos con endExclusive y repositorio local con copia de recuperación verificada.",
+      "Contenedor Docker multi-etapa desplegado de forma independiente vía Coolify.",
+    ],
+    stack: ["Next.js", "TypeScript", "IANA / DST", "Docker", "Coolify"],
+    demoUrl: "https://timetuck.51.170.62.89.sslip.io",
+    repoUrl: "https://github.com/3r313u5/timetuck",
+    liveHint: "Subdominio HTTPS propio · Next.js standalone",
   },
   {
     id: "agent-skills",
@@ -406,7 +447,7 @@ export const CURATED_PROJECTS: ProjectCard[] = [
     id: "cloud-hub",
     title: "Nube Self-Hosted Zero-Trust",
     tagline: "PaaS propio con Coolify + Docker + Tailscale a coste mínimo",
-    status: "En despliegue · Pieza 1",
+    status: "Activo · Coolify + Tailscale",
     statusTone: "amber",
     span: "normal",
     category: "DevOps · Infraestructura",
@@ -426,7 +467,7 @@ export const CURATED_PROJECTS: ProjectCard[] = [
     tagline: "Flujos externos en n8n desacoplados del razonamiento LLM",
     status: "Activo · Versionado JSON",
     statusTone: "cyan",
-    span: "wide",
+    span: "normal",
     category: "Automation · Integrations",
     summary:
       "Separación estricta entre lógica determinista (webhooks, respaldos, sincronización de estado y borradores multicanal) y tareas que sí requieren criterio de modelo.",
