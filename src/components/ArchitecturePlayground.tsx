@@ -65,6 +65,8 @@ export function ArchitecturePlayground() {
             return (
               <button
                 key={node.id}
+                type="button"
+                aria-pressed={isSelected}
                 onClick={() => setSelectedId(node.id)}
                 className={`group relative flex cursor-pointer flex-col items-start rounded-2xl border p-3.5 text-left transition-all ${
                   isSelected
@@ -73,9 +75,9 @@ export function ArchitecturePlayground() {
                 }`}
               >
                 <div className="flex w-full items-center justify-between">
-                  <span className="font-mono text-xs opacity-80">{node.step}</span>
+                  <span className="font-mono text-xs">{node.step}</span>
                   {index < ARCHITECTURE_NODES.length - 1 && (
-                    <ArrowRight className="hidden h-3.5 w-3.5 opacity-40 lg:block" />
+                    <ArrowRight aria-hidden className="hidden h-3.5 w-3.5 text-slate-400 lg:block" />
                   )}
                 </div>
                 <span className="mt-2 font-display text-sm font-semibold text-white">

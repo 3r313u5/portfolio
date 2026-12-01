@@ -39,3 +39,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# python / temporales / cachés de trabajo
+__pycache__/
+*.pyc
+.tmp/
+.cache/
+build/
+AGENTS.md

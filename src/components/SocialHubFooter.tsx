@@ -114,7 +114,7 @@ export function SocialHubFooter() {
         </div>
 
         <div className="mt-8 flex flex-col items-center justify-between gap-2 border-t border-white/10 pt-6 text-xs text-slate-400 sm:flex-row">
-          <span>© {new Date().getFullYear()} Daniel Martín · Construido con Next.js, TypeScript &amp; Framer Motion</span>
+          <span suppressHydrationWarning>© {new Date().getFullYear()} Daniel Martín · Construido con Next.js, TypeScript &amp; Framer Motion</span>
           <span className="font-mono">Listo para Coolify · Docker ARM64/x64</span>
         </div>
       </div>

@@ -1,5 +1,23 @@
 @import "tailwindcss";
 
+/*
+ * Modo «recorrido horizontal de láminas». Debe coincidir con TOUR_QUERY
+ * en src/lib/reel-math.ts. Fuera de él (móvil, poca altura, movimiento
+ * reducido o sin JavaScript) las láminas se apilan en vertical.
+ */
+@custom-variant tour (@media (min-width: 1024px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) and (scripting: enabled));
+
+/* Recorrido en pantallas bajas (portátiles de 13"): se compacta lo accesorio. */
+@custom-variant tour-short (@media (min-width: 1024px) and (min-height: 700px) and (max-height: 839px) and (prefers-reduced-motion: no-preference) and (scripting: enabled));
+
+@theme {
+  /* Sistema oscuro del portfolio. Contraste sobre #06080f: fg 18:1, fg-soft 8.3:1. */
+  --color-night: #06080f;
+  --color-surface: #0a0f1d;
+  --color-fg: #f4f7ff;
+  --color-fg-soft: #9aa7c4;
+}
+
 @theme inline {
   --font-display: var(--font-display), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
@@ -7,16 +25,26 @@
 }
 
 @layer base {
+  html {
+    scroll-padding-top: 1rem;
+  }
+
   body {
     background-color: #06080f;
     color: #f1f5f9;
     font-family: var(--font-sans), system-ui, sans-serif;
-    overflow-x: hidden;
+    /* `clip` (no `hidden`): no crea contenedor de scroll, así `position: sticky` sigue funcionando. */
+    overflow-x: clip;
   }
 
   h1, h2, h3, h4 {
     font-family: var(--font-display), system-ui, sans-serif;
     letter-spacing: -0.025em;
+  }
+
+  :focus-visible {
+    outline: 2px solid #7dd3fc;
+    outline-offset: 3px;
   }
 }
 
@@ -32,8 +60,13 @@
     rgba(255, 255, 255, 0.065) 0%,
     rgba(255, 255, 255, 0.025) 100%
   );
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  /*
+   * El desenfoque va por variable: con el valor literal el minificador fusiona las dos
+   * declaraciones y deja solo `-webkit-backdrop-filter`, que Chromium y Firefox ignoran.
+   */
+  --glass-blur: blur(20px);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
   border: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow:
     inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
@@ -42,11 +75,93 @@
 
 .glass-pill {
   background: rgba(15, 23, 42, 0.65);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  /*
+   * El desenfoque va por variable: con el valor literal el minificador fusiona las dos
+   * declaraciones y deja solo `-webkit-backdrop-filter`, que Chromium y Firefox ignoran.
+   */
+  --glass-blur: blur(16px);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
   border: 1px solid rgba(255, 255, 255, 0.12);
   box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
 }
+
+/*
+ * Barra de navegación fija: fondo casi opaco. Aunque pase texto blanco por detrás
+ * (y el navegador no aplique el desenfoque), sus enlaces mantienen > 9:1.
+ */
+.glass-pill-nav {
+  background: rgba(10, 15, 29, 0.88);
+}
+
+/* ───────── Recorrido: tipografía ───────── */
+
+.reel-label {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Titulares que encogen con la altura del viewport: en el recorrido manda `svh`. */
+.reel-hero {
+  font-size: clamp(1.9rem, min(5.4svh, 3.4vw), 3.6rem);
+  line-height: 1.05;
+}
+
+.reel-title {
+  font-size: clamp(1.85rem, min(6svh, 3.8vw), 3.9rem);
+  line-height: 1.03;
+}
+
+.reel-figure {
+  font-size: clamp(2.1rem, min(6.6svh, 4vw), 4rem);
+  line-height: 1;
+}
+
+.reel-layer {
+  font-size: clamp(1.4rem, min(3.8svh, 2.2vw), 2.2rem);
+  line-height: 1;
+}
+
+/* ───────── Recorrido: huecos del visor ─────────
+ * `.slot-box` es un contenedor con tamaño definido; `.slot-fit` encaja dentro
+ * la mayor caja posible con la proporción pedida (unidades de container query).
+ */
+.slot-box {
+  container-type: size;
+}
+
+.slot-fit {
+  width: min(100cqw, calc(100cqh * var(--slot-ratio)));
+  aspect-ratio: var(--slot-ratio);
+  flex: none;
+}
+
+/*
+ * Panorámica 2,4:1 — con `object-fit: cover` deja a la vista justo la retícula del
+ * vídeo (y 93–627 de 720). Si falta altura se hace más apaisada, hasta 3,2:1.
+ */
+.slot-pan {
+  width: min(100cqw, calc(100cqh * 3.2));
+  aspect-ratio: 2.4 / 1;
+  max-height: 100cqh;
+  flex: none;
+}
+
+/* Marcas de registro en las esquinas de cada hueco. */
+.crop {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  pointer-events: none;
+  border: 0 solid rgba(125, 211, 252, 0.7);
+}
+.crop-tl { top: -7px; left: -7px; border-top-width: 1px; border-left-width: 1px; }
+.crop-tr { top: -7px; right: -7px; border-top-width: 1px; border-right-width: 1px; }
+.crop-bl { bottom: -7px; left: -7px; border-bottom-width: 1px; border-left-width: 1px; }
+.crop-br { bottom: -7px; right: -7px; border-bottom-width: 1px; border-right-width: 1px; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

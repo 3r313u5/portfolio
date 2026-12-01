@@ -3,3 +3,11 @@
 node_modules
 npm-debug.log*
 .env*.local
+
+# python / temporales / cachés de trabajo
+**/__pycache__/
+**/*.pyc
+**/.tmp/
+**/.cache/
+**/build/
+AGENTS.md

@@ -1,3 +1,154 @@
+/**
+ * Fuente única de contenido del portfolio.
+ * Los componentes no contienen textos ni tiempos de vídeo: todo sale de aquí.
+ */
+
+// ───────────────────────── Vídeo maestro ─────────────────────────
+
+export type ChapterId = "enfoque" | "clasificador" | "multi-cli" | "nube";
+
+export interface VideoChapterTiming {
+  id: ChapterId;
+  /** Nombre del acto tal y como aparece rotulado dentro del vídeo. */
+  act: string;
+  /** Segundo en el que empieza el acto dentro del vídeo. */
+  start: number;
+  /** Segundo en el que termina (exclusivo). */
+  end: number;
+  /**
+   * Fotograma «de reposo»: el instante en que el acto está completo.
+   * El scroll recorre start → still mientras se lee la lámina y
+   * still → end durante el paso a la siguiente. También es el fotograma
+   * fijo que se muestra con `prefers-reduced-motion`.
+   */
+  still: number;
+}
+
+export interface VideoConfig {
+  src: string;
+  poster: string;
+  mime: string;
+  /** Duración prevista en segundos (el código usa siempre `video.duration` cuando existe). */
+  duration: number;
+  /** Fotogramas por segundo del máster: solo para pintar el código de tiempo. */
+  fps: number;
+  /** Descripción accesible del vídeo. */
+  description: string;
+  chapters: VideoChapterTiming[];
+}
+
+/**
+ * Vídeo maestro del recorrido: 1280×720, 18 fps, 14 s (252 fotogramas), H.264 con
+ * `-g 2 -bf 0` para que el scrubbing por scroll sea inmediato. Cuatro actos de 3,5 s.
+ *
+ * Los ficheros de `public/media/` son el máster aprobado: no se regeneran desde el
+ * build ni desde ningún componente. `scripts/generate-reel.py` documenta cómo se hizo.
+ * Si algún día se sustituye, basta con cambiar `src`, `poster`, `duration`, `fps` y los
+ * cortes `start` / `still` / `end`; no hay que tocar ningún componente.
+ */
+export const VIDEO_CONFIG: VideoConfig = {
+  src: "/media/reel-story.mp4",
+  poster: "/media/reel-poster.jpg",
+  mime: "video/mp4",
+  duration: 14,
+  fps: 18,
+  description:
+    "Animación técnica sin audio en cuatro actos —despiece, inspección, ensamblaje y señal— de un módulo electromecánico en vista axonométrica. Acompaña como metáfora visual a las cuatro láminas del recorrido.",
+  chapters: [
+    { id: "enfoque", act: "Despiece", start: 0, end: 3.5, still: 3.25 },
+    { id: "clasificador", act: "Inspección", start: 3.5, end: 7.0, still: 6.75 },
+    { id: "multi-cli", act: "Ensamblaje", start: 7.0, end: 10.5, still: 10.25 },
+    { id: "nube", act: "Señal", start: 10.5, end: 14.0, still: 13.75 },
+  ],
+};
+
+// ───────────────────────── Láminas del recorrido ─────────────────────────
+
+export type ChapterAccent = "cyan" | "violet" | "amber" | "emerald";
+
+export interface Chapter {
+  id: ChapterId;
+  number: string;
+  /** Etiqueta corta para el índice de capítulos. */
+  short: string;
+  /** Rótulo de la lámina. */
+  plate: string;
+  accent: ChapterAccent;
+  title: string;
+  body: string;
+}
+
+export const CHAPTERS: Chapter[] = [
+  {
+    id: "enfoque",
+    number: "01",
+    short: "Enfoque",
+    plate: "Apertura panorámica",
+    accent: "cyan",
+    title: "Daniel Martín · Enfoque",
+    body: "Dos lentes sobre el mismo trabajo: perfil técnico para recruiters y tech leads, y mirada de producto para quien sigue el build in public.",
+  },
+  {
+    id: "clasificador",
+    number: "02",
+    short: "Clasificador",
+    plate: "MisioNero",
+    accent: "violet",
+    title: "MisioNero & Clasificador Determinista",
+    body: "Reglas puras en TypeScript evalúan complejidad, riesgo y dominio antes de gastar un solo token. Los bloques complejos se detienen tras el plan y solo se reanudan con un «sí» explícito.",
+  },
+  {
+    id: "multi-cli",
+    number: "03",
+    short: "Multi-CLI",
+    plate: "Zero-Drift",
+    accent: "amber",
+    title: "Multi-CLI Zero-Drift & Puerta Cruzada",
+    body: "Antigravity, Claude Code y Codex leen una única fuente de instrucciones y skills, sin divergir. Los cambios con escritores paralelos usan worktrees aislados, y los bloques de código pasan puerta cruzada —auditoría en solo lectura por un proveedor distinto al que escribió— según el flujo que les corresponde.",
+  },
+  {
+    id: "nube",
+    number: "04",
+    short: "Nube",
+    plate: "Self-Hosted",
+    accent: "emerald",
+    title: "Nube Self-Hosted & Automatización",
+    body: "Infraestructura reproducible en Git: escaparate público con HTTPS automático, herramientas internas dentro de una red privada y automatizaciones deterministas separadas del razonamiento de los modelos.",
+  },
+];
+
+/** Lámina 02 · cifras del clasificador. */
+export const CLASSIFIER_FACTS: { value: string; label: string }[] = [
+  { value: "476", label: "casos reproducibles antes de invocar un modelo" },
+  { value: "< 2 ms", label: "mismo input, mismo carril y misma traza" },
+  { value: "666", label: "ficheros con verificación de fronteras" },
+];
+
+export const CLASSIFIER_NOTE = {
+  label: "Parada humana duradera",
+  text: "La espera vive en PostgreSQL (pg-boss): sobrevive a reinicios y despliegues, y se reanuda exactamente al aprobar.",
+};
+
+/** Lámina 03 · filas de la ficha viva (se encienden con el avance del acto). */
+export const SYNC_SHEET: { key: string; value: string }[] = [
+  { key: "Fuente", value: "Única · sin drift" },
+  { key: "Motores", value: "Antigravity · Claude Code · Codex" },
+  { key: "Contexto fijo", value: "> 75 % menos" },
+  { key: "Skills", value: "13 modulares, bajo demanda" },
+  { key: "Escritura", value: "Worktrees aislados si hay escritores paralelos" },
+  { key: "Puerta", value: "Cruzada entre proveedores, según flujo" },
+];
+
+/** Lámina 04 · capas de la nube propia. */
+export const CLOUD_LAYERS: { name: string; detail: string }[] = [
+  { name: "Docker", detail: "Imágenes multi-etapa ARM64 / x64" },
+  { name: "Coolify", detail: "Despliegue con HTTPS automático" },
+  { name: "Tailscale", detail: "Zona privada Zero-Trust" },
+  { name: "n8n", detail: "Automatizaciones versionadas en JSON" },
+];
+
+// ───────────────────────── Lente Recruiter / Product ─────────────────────────
+
 export type LensMode = "recruiter" | "product";
 
 export interface HeroLensContent {

@@ -38,6 +38,8 @@ export function StackExplorer() {
             return (
               <button
                 key={cat}
+                type="button"
+                aria-pressed={active}
                 onClick={() => setCategory(cat)}
                 className={`relative cursor-pointer rounded-full px-4 py-1.5 text-xs font-semibold transition-colors sm:text-sm ${
                   active
@@ -71,7 +73,7 @@ export function StackExplorer() {
                 <span className="font-display text-base font-bold text-white">
                   {item.name}
                 </span>
-                <span className="rounded-full bg-white/5 px-2 py-0.5 font-mono text-[10px] text-slate-400">
+                <span className="rounded-full bg-white/5 px-2 py-0.5 font-mono text-[11px] text-slate-300">
                   {item.category}
                 </span>
               </div>

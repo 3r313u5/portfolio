@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, Layers, Star, X } from "lucide-react";
 import { GitHubIcon } from "@/components/BrandIcons";
 import { CURATED_PROJECTS, type ProjectCard } from "@/data/portfolio";
-import type { PublicRepo } from "@/lib/github";
+import { REPO_SAMPLE_SIZE, type PublicRepo } from "@/lib/github";
 
 const TONE_BADGE: Record<ProjectCard["statusTone"], string> = {
   cyan: "border-sky-400/30 bg-sky-400/10 text-sky-200",
@@ -108,10 +108,12 @@ export function ProjectsBento({ repos, githubLive }: ProjectsBentoProps) {
               className={`rounded-full border px-2.5 py-0.5 font-mono text-[11px] ${
                 githubLive
                   ? "border-emerald-400/30 bg-emerald-400/10 text-emerald-300"
-                  : "border-slate-500/30 bg-slate-500/10 text-slate-300"
+                  : "border-slate-400/40 bg-slate-400/10 text-slate-200"
               }`}
             >
-              {githubLive ? "Sincronizado en vivo · @3r313u5" : "Vista en caché"}
+              {githubLive
+                ? "Fuente: API de GitHub · revalidación cada hora"
+                : "Muestra estática · datos de GitHub no disponibles"}
             </span>
           </div>
           <a
@@ -125,38 +127,67 @@ export function ProjectsBento({ repos, githubLive }: ProjectsBentoProps) {
           </a>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {repos.map((repo) => (
-            <a
-              key={repo.id}
-              href={repo.htmlUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="glass-panel group flex flex-col justify-between rounded-2xl p-5 transition-all hover:border-sky-400/35 hover:bg-white/[0.06]"
-            >
-              <div>
-                <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-2 font-mono text-sm font-semibold text-white group-hover:text-sky-300">
-                    <Layers className="h-4 w-4 text-sky-400" />
-                    {repo.name}
-                  </span>
-                  <ArrowUpRight className="h-4 w-4 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
+        {repos.length === 0 ? (
+          <p
+            role="status"
+            className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 text-sm leading-relaxed text-slate-300"
+          >
+            {githubLive ? (
+              <>
+                GitHub ha respondido, pero la muestra reciente consultada (los{" "}
+                {REPO_SAMPLE_SIZE} repositorios públicos actualizados más recientemente) no
+                incluye ninguno propio que no sea un fork. Esto solo describe esa muestra, no
+                el conjunto de la cuenta: el listado completo está en GitHub.
+              </>
+            ) : (
+              <>No hay repositorios que mostrar ahora mismo. El listado completo está en GitHub.</>
+            )}
+          </p>
+        ) : (
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {repos.map((repo) => (
+              <a
+                key={repo.id}
+                href={repo.htmlUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="glass-panel group flex flex-col justify-between rounded-2xl p-5 transition-all hover:border-sky-400/35 hover:bg-white/[0.06]"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-2 font-mono text-sm font-semibold text-white group-hover:text-sky-300">
+                      <Layers className="h-4 w-4 text-sky-400" />
+                      {repo.name}
+                    </span>
+                    <ArrowUpRight className="h-4 w-4 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
+                  </div>
+                  <p className="mt-2.5 line-clamp-2 text-sm text-slate-300">
+                    {repo.description}
+                  </p>
                 </div>
-                <p className="mt-2.5 line-clamp-2 text-sm text-slate-300">
-                  {repo.description}
-                </p>
-              </div>
 
-              <div className="mt-4 flex items-center justify-between font-mono text-xs text-slate-400">
-                <span>{repo.language ?? "Markdown"}</span>
-                <span className="inline-flex items-center gap-1">
-                  <Star className="h-3.5 w-3.5" />
-                  {repo.stars}
-                </span>
-              </div>
-            </a>
-          ))}
-        </div>
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 font-mono text-xs text-slate-300">
+                  <span>{repo.language ?? "Lenguaje sin detectar"}</span>
+                  <span className="inline-flex items-center gap-3">
+                    {/* Fecha ISO recortada: mismo texto en servidor y cliente, sin depender del locale. */}
+                    {repo.updatedAt !== null && (
+                      <time dateTime={repo.updatedAt}>act. {repo.updatedAt.slice(0, 10)}</time>
+                    )}
+                    {repo.stars !== null ? (
+                      <span className="inline-flex items-center gap-1">
+                        <Star aria-hidden className="h-3.5 w-3.5" />
+                        <span className="sr-only">Estrellas:</span>
+                        {repo.stars}
+                      </span>
+                    ) : (
+                      <span>sin métricas en vivo</span>
+                    )}
+                  </span>
+                </div>
+              </a>
+            ))}
+          </div>
+        )}
       </div>
 
       {/* Expandable Modal */}

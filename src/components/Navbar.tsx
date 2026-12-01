@@ -5,6 +5,7 @@ import { GitHubIcon, LinkedInIcon, InstagramIcon } from "@/components/BrandIcons
 import { SOCIAL_LINKS } from "@/data/portfolio";
 
 const NAV_ITEMS = [
+  { label: "Recorrido", href: "#recorrido" },
   { label: "Proyectos", href: "#proyectos" },
   { label: "Arquitectura", href: "#arquitectura" },
   { label: "Stack", href: "#stack" },
@@ -13,10 +14,10 @@ const NAV_ITEMS = [
 
 export function Navbar() {
   return (
-    <header className="sticky top-4 z-40 mx-auto max-w-6xl px-4 sm:px-6">
+    <header className="fixed inset-x-0 top-4 z-40 mx-auto max-w-6xl px-4 sm:px-6">
       <nav
         aria-label="Navegación principal"
-        className="glass-pill flex items-center justify-between rounded-full px-4 py-2.5 sm:px-6"
+        className="glass-pill glass-pill-nav flex items-center justify-between rounded-full px-4 py-2.5 sm:px-6"
       >
         <a
           href="#"

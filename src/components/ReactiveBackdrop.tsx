@@ -65,17 +65,17 @@ export function ReactiveBackdrop() {
       />
 
       {/* Reactive pointer spotlight */}
-      {!prefersReduced && (
-        <motion.div
-          style={{
-            left: smoothX,
-            top: smoothY,
-            translateX: "-50%",
-            translateY: "-50%",
-          }}
-          className="fixed h-[560px] w-[560px] rounded-full bg-[radial-gradient(circle,rgba(56,189,248,0.11)_0%,rgba(167,139,250,0.05)_38%,transparent_70%)]"
-        />
-      )}
+      {/* Siempre en el árbol (mismo HTML en servidor y cliente); con movimiento
+          reducido se oculta por CSS y no se registra el listener de puntero. */}
+      <motion.div
+        style={{
+          left: smoothX,
+          top: smoothY,
+          translateX: "-50%",
+          translateY: "-50%",
+        }}
+        className="fixed h-[560px] w-[560px] rounded-full bg-[radial-gradient(circle,rgba(56,189,248,0.11)_0%,rgba(167,139,250,0.05)_38%,transparent_70%)] motion-reduce:hidden"
+      />
     </div>
   );
 }
