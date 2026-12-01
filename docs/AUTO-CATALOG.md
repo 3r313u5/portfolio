@@ -32,19 +32,32 @@ Opcionalmente, si defines `GITHUB_TOKEN` en el entorno del servidor, la consulta
 
 ---
 
-## 3. Revalidación instantánea opcional (`POST /api/revalidate`)
+## 3. Revalidación instantánea (`POST /api/revalidate` y Webhook GitHub)
 
-Si quieres refrescar la landing al instante tras un `git push` sin esperar los 10 minutos de ISR:
+Para refrescar la landing en ~1–2 segundos tras hacer `git push` sin esperar los 10 minutos de ISR ni los 5 minutos de caché de `raw.githubusercontent.com`:
 
 1. Configura la variable de entorno `PORTFOLIO_REVALIDATE_SECRET` (mínimo 16 caracteres) en Coolify.
-2. Llama al endpoint tras el push o desde un webhook/GitHub Action:
+2. El endpoint soporta dos modos:
+   - **Webhook nativo de GitHub** (`X-Hub-Signature-256` + evento `push` / `ping`): al recibir un `push` en la rama por defecto, fija temporalmente el SHA del commit durante 6 minutos en memoria (`PINNED_SHA_TTL_MS`) para leer el `portfolio.manifest.json` exacto sin esperar la caché CDN de GitHub, invalida la etiqueta `portfolio-catalog` y revalida `/`. Los pushes en ramas secundarias se ignoran devolviendo `200`.
+   - **Llamada directa** (`Authorization: Bearer <secreto>` o cabecera `x-revalidate-secret`):
 
 ```bash
 curl -X POST https://portfolio.51.170.62.89.sslip.io/api/revalidate \
   -H "Authorization: Bearer $PORTFOLIO_REVALIDATE_SECRET"
 ```
 
-También acepta la cabecera `x-revalidate-secret`. Si no se configura el secreto, el endpoint responde `503 revalidation_not_configured` de forma segura.
+Para conectar un nuevo repositorio en GitHub con `gh`:
+
+```bash
+gh api --method POST repos/3r313u5/<repo>/hooks \
+  -f name=web -F active=true -f "events[]=push" \
+  -f "config[url]=https://portfolio.51.170.62.89.sslip.io/api/revalidate" \
+  -f "config[content_type]=json" \
+  -f "config[secret]=$PORTFOLIO_REVALIDATE_SECRET" \
+  -f "config[insecure_ssl]=0"
+```
+
+Si no se configura el secreto, el endpoint responde `503 revalidation_not_configured` de forma segura.
 
 ---
 

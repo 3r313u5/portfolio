@@ -6,6 +6,19 @@ import {
   type RemoteManifestEntry,
   type ResolvedProduct,
 } from "@/lib/product-manifest";
+import {
+  PINNED_SHA_TTL_MS,
+  clearPinnedRepoCommitShas,
+  getPinnedRepoCommitSha,
+  pinRepoCommitSha,
+} from "@/lib/revalidate-auth";
+
+export {
+  PINNED_SHA_TTL_MS,
+  clearPinnedRepoCommitShas,
+  getPinnedRepoCommitSha,
+  pinRepoCommitSha,
+};
 
 export const CATALOG_CACHE_TAG = "portfolio-catalog";
 export const CATALOG_REVALIDATE_SECONDS = 600;
@@ -138,9 +151,10 @@ async function fetchRepoManifest(repo: RawRepo): Promise<RemoteManifestEntry> {
   };
 
   try {
+    const refToFetch = getPinnedRepoCommitSha(repo.name) ?? branch;
     const rawUrl = `https://raw.githubusercontent.com/${GITHUB_USER}/${encodeURIComponent(
       repo.name
-    )}/${encodeURIComponent(branch)}/portfolio.manifest.json`;
+    )}/${encodeURIComponent(refToFetch)}/portfolio.manifest.json`;
 
     const res = await fetch(rawUrl, {
       headers: {
