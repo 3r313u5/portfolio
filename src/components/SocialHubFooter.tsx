@@ -93,7 +93,41 @@ export function SocialHubFooter() {
           </a>
         </div>
 
-        <div className="mt-8 flex flex-col items-center justify-between gap-2 border-t border-white/10 pt-6 text-xs text-slate-400 sm:flex-row">
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.02] px-4 py-3">
+          <span className="font-mono text-xs uppercase tracking-wider text-slate-300">
+            Ecosistema público
+          </span>
+          <nav aria-label="Accesos rápidos a productos" className="flex flex-wrap items-center gap-3 font-mono text-xs">
+            <a
+              href="https://timetuck.51.170.62.89.sslip.io"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 text-emerald-300 transition-colors hover:text-emerald-200"
+            >
+              <span>TimeTuck</span>
+              <ArrowUpRight aria-hidden className="h-3.5 w-3.5" />
+            </a>
+            <span className="text-slate-400" aria-hidden>·</span>
+            <a
+              href="https://openrep.51.170.62.89.sslip.io"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 text-sky-300 transition-colors hover:text-sky-200"
+            >
+              <span>OpenRep</span>
+              <ArrowUpRight aria-hidden className="h-3.5 w-3.5" />
+            </a>
+            <span className="text-slate-400" aria-hidden>·</span>
+            <a
+              href="#productos"
+              className="inline-flex items-center gap-1 text-violet-300 transition-colors hover:text-violet-200"
+            >
+              <span>TraceLane (Fase A)</span>
+            </a>
+          </nav>
+        </div>
+
+        <div className="mt-6 flex flex-col items-center justify-between gap-2 border-t border-white/10 pt-6 text-xs text-slate-400 sm:flex-row">
           <span suppressHydrationWarning>© {new Date().getFullYear()} Daniel Martín · Construido con Next.js, TypeScript &amp; Framer Motion</span>
           <span className="font-mono">Listo para Coolify · Docker ARM64/x64</span>
         </div>

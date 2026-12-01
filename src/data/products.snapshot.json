@@ -1,0 +1,133 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "timetuck",
+    "kind": "product",
+    "order": 1,
+    "featured": true,
+    "title": "TimeTuck",
+    "subtitle": "Agenda personal determinista · Vista Hoy",
+    "tagline": "Planificador multiusuario con zonas IANA, validación DST y aislamiento en PostgreSQL",
+    "category": "Micro-SaaS · Productividad",
+    "phase": "Fase 2A en vivo · Google Calendar bidireccional",
+    "status": "En vivo · Fase 2A",
+    "statusTone": "emerald",
+    "visual": "timetuck",
+    "demoUrl": "https://timetuck.51.170.62.89.sslip.io",
+    "repoUrl": "https://github.com/3r313u5/timetuck",
+    "summary": "Agenda diaria y semanal que separa días civiles de instantes IANA, rechaza horas inexistentes o ambiguas en cambios DST y aísla cada cuenta en PostgreSQL y Valkey manteniendo un modo demo local intacto.",
+    "liveNow": [
+      "Fases 1 y 2A en vivo: multiusuario aislado en PostgreSQL + Valkey, categorías de vida AA, reglas deterministas, Panel Dev y conector bidireccional con Google Calendar (OAuth PKCE, sync incremental, conflictos ETag y webhooks).",
+      "Núcleo temporal puro (días civiles vs. instantes IANA/DST con endExclusive) y modo demo local sin cuenta con copia de recuperación verificada."
+    ],
+    "nextUp": [
+      "Fase 2B: conector bidireccional con Notion Databases API sobre el mismo contrato CalendarConnector.",
+      "Fases 3–4: asistente visual con voz multimodal (cápsula HUD, bloques fantasma, confirmación en 1 clic) e interfaz definitiva Lienzo elástico."
+    ],
+    "highlights": [
+      "Sesiones validadas contra PostgreSQL sin caché de sesión, cifrado AES-256-GCM de tokens OAuth y protección multipestaña X-TimeTuck-User.",
+      "Batería automatizada con node:test, PGlite e ioredis cubriendo zonas IANA/DST, aislamiento entre cuentas y sincronización/conflictos de Google Calendar.",
+      "Contenedor Next.js 16 standalone desplegado en Coolify sobre Oracle Cloud ARM64."
+    ],
+    "stack": [
+      "Next.js 16",
+      "TypeScript",
+      "PostgreSQL",
+      "Redis / Valkey",
+      "IANA / DST",
+      "Docker"
+    ],
+    "ecosystemRole": "Centro temporal y de vida del ecosistema: organiza ámbitos Profesional, Personal y Tiempo libre y recibirá las sesiones planificadas de OpenRep.",
+    "connectsTo": [
+      "openrep"
+    ],
+    "liveHint": "Subdominio HTTPS propio · Fase 2A desplegada"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "openrep",
+    "kind": "product",
+    "order": 2,
+    "featured": true,
+    "title": "OpenRep",
+    "subtitle": "Entrenamiento, mapa SVG y 6 pilares de salud",
+    "tagline": "Hub de entrenamiento y salud sobre mapa SVG propio con semántica estricta null !== 0",
+    "category": "Micro-SaaS · Entrenamiento y Salud",
+    "phase": "Fase 1 en vivo · Multiusuario y 6 pilares",
+    "status": "En vivo · Fase 1",
+    "statusTone": "cyan",
+    "visual": "openrep",
+    "demoUrl": "https://openrep.51.170.62.89.sslip.io",
+    "repoUrl": "https://github.com/3r313u5/openrep",
+    "summary": "Hub de entrenamiento y salud sobre siluetas SVG propias de 15 grupos (null !== 0), catálogo de 38 ejercicios, vista Directo / Total contable (1 + 0,5), calculadora e1RM/RIR, sustituciones sin red y 6 pilares de salud; funciona sin cuenta o multiusuario en PostgreSQL y Valkey.",
+    "liveNow": [
+      "Fase 1 en vivo: siluetas SVG frontal/trasera (15 grupos, null !== 0), 38 ejercicios con vista Directo / 1+0,5, sustituciones offline, calculadora e1RM/RIR, borrador local, PWA instalable y 6 pilares de salud.",
+      "Capa servidor multiusuario en PostgreSQL y Redis/Valkey con sesiones validadas sin caché, X-OpenRep-User, cuota semanal atómica y Panel Dev (modo demo sin cuenta intacto)."
+    ],
+    "nextUp": [
+      "Fase 2: sesión en vivo móvil-first (1 toque + temporizador + Wake Lock), nutrición por anclas y puente API directo con TimeTuck + exportación .ics.",
+      "Fases 3–4: entrevista guiada de 9 bloques, cápsula HUD voz/texto, HealthConnector (Oura, Fitbit, móvil) y cola offline persistente en IndexedDB."
+    ],
+    "highlights": [
+      "Batería automatizada con node:test cubriendo dominio null !== 0, ejercicios, sustituciones, borrador, integración con PostgreSQL/PGlite, cifrado y contraste WCAG AA ≥ 4.5:1.",
+      "Maniquí SVG artesanal sin runtime 3D ni analítica; contabilidad muscular transparente sin doble conteo físico.",
+      "Contrato asíncrono TrainingRepository desacoplado: mismo dominio en localStorage (v2) y en API PostgreSQL."
+    ],
+    "stack": [
+      "Next.js 16",
+      "TypeScript",
+      "PostgreSQL",
+      "Redis / Valkey",
+      "SVG",
+      "Docker"
+    ],
+    "ecosystemRole": "Vertical de entrenamiento, recuperación y salud del ecosistema: exportará sesiones planificadas y completadas hacia TimeTuck sin duplicar Google OAuth.",
+    "connectsTo": [
+      "timetuck"
+    ],
+    "liveHint": "Subdominio HTTPS propio · Fase 1 desplegada"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "tracelane",
+    "kind": "product",
+    "order": 3,
+    "featured": true,
+    "title": "TraceLane",
+    "subtitle": "Multiterminal visual multi-CLI",
+    "tagline": "Orquestación visual para Claude Code y Codex con enrutado en 3 capas, worktrees y puerta cruzada",
+    "category": "AI Engineering · Developer Tooling",
+    "phase": "Fase A en curso (monorepo y protocolo)",
+    "status": "En desarrollo · Fase A",
+    "statusTone": "violet",
+    "visual": "tracelane",
+    "summary": "Terminal visual bidireccional con PWA en Next.js y Runner local en 1 comando (sin puertos entrantes) que conecta suscripciones locales de Claude Code y Codex mediante un motor RouterEngine en 3 capas, aislamiento automático en git worktrees y puerta cruzada estricta entre proveedores.",
+    "liveNow": [
+      "Fase 0 cerrada y Parada de Plan de Fase A aprobada tras 5 revisiones adversariales.",
+      "Hito 1 de Fase A en marcha: esqueleto del monorepo, contratos Zod de protocolo/transporte HTTP del Runner y datos base de Embeddings ONNX."
+    ],
+    "nextUp": [
+      "Fase A: Control Plane PWA (Next.js + PostgreSQL + Valkey), Runner npx saliente con emparejado en 1 comando, worktrees automáticos y RouterEngine completo (reglas 0 ms + Embeddings ONNX en ARM64 < 25 ms + matriz 0–100 + simulador).",
+      "Fase B (frontera desacoplada): ejecución Cloud API/BYOK con créditos y empaquetado opcional de escritorio en Tauri."
+    ],
+    "highlights": [
+      "Puerta cruzada estricta sin autoauditoría: audita otro proveedor en solo lectura o avisa «Sin puerta cruzada» si falta segundo proveedor/cuota.",
+      "Aislamiento Git por rol: lectura en read-only, 1 escritor directo y 2+ escritores en git worktrees automáticos con visor de diff.",
+      "Relevo automático ante cuota agotada en 2 pasos (intra-proveedor y salto al candidato Pareto #2 recalculando auditor)."
+    ],
+    "stack": [
+      "Next.js",
+      "TypeScript",
+      "PostgreSQL",
+      "Valkey",
+      "ONNX Embeddings",
+      "Git Worktrees"
+    ],
+    "ecosystemRole": "Producto autónomo y autoalojable nacido de extraer de MisioNero y Multi-CLI Sync su motor de enrutado, worktrees y puerta cruzada sin dependencias personales.",
+    "connectsTo": [
+      "misionero-v2",
+      "agent-skills"
+    ],
+    "liveHint": "Repo local inicializado · Sin demo ni remoto público aún"
+  }
+]

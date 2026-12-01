@@ -11,7 +11,8 @@ const NAV_ITEMS = [
   { id: "inicio", label: "Inicio" },
   { id: "recorrido", label: "Recorrido" },
   { id: "demo", label: "Demo" },
-  { id: "proyectos", label: "Proyectos" },
+  { id: "productos", label: "Productos" },
+  { id: "proyectos", label: "Sistemas" },
   { id: "arquitectura", label: "Arquitectura" },
   { id: "stack", label: "Stack" },
   { id: "contacto", label: "Contacto" },
@@ -105,7 +106,7 @@ export function Navbar() {
                   <a
                     href={`#${item.id}`}
                     aria-current={active ? "location" : undefined}
-                    className={`rounded-full px-2.5 py-1.5 text-sm font-medium transition-colors hover:text-white ${
+                    className={`whitespace-nowrap rounded-full px-2 py-1.5 text-[13px] font-medium transition-colors hover:text-white xl:px-2.5 xl:text-sm ${
                       active ? "bg-white/10 text-white" : "text-slate-300"
                     }`}
                   >

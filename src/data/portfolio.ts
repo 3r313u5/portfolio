@@ -202,13 +202,13 @@ export const HERO_LENS: Record<LensMode, HeroLensContent> = {
       {
         label: "Infraestructura real",
         value: "Linux + Docker",
-        detail: "Coolify HTTPS público + zona privada Tailscale",
+        detail: "Coolify HTTPS (TimeTuck, OpenRep) + Tailscale",
       },
     ],
     primaryCta: "Probar el clasificador en vivo",
     primaryHref: "#demo",
-    sectionCta: "Ver proyectos",
-    sectionHref: "#proyectos",
+    sectionCta: "Ver productos",
+    sectionHref: "#productos",
     secondaryCta: "Ver perfil en LinkedIn",
     secondaryHref: "https://www.linkedin.com/in/dm-martin",
   },
@@ -220,23 +220,23 @@ export const HERO_LENS: Record<LensMode, HeroLensContent> = {
       "Transformo flujos caóticos —captura, triaje, decisiones con aprobación humana y ejecución fiable— en interfaces limpias y micro-productos desplegables sin perder el control del coste ni de los datos.",
     proofs: [
       {
-        label: "Filosofía de producto",
-        value: "1 flujo · 1 dolor",
-        detail: "Sin dashboards vacíos ni humo visual",
+        label: "Apps en vivo hoy",
+        value: "TimeTuck · OpenRep",
+        detail: "Demos HTTPS desplegadas y evolutivas",
+      },
+      {
+        label: "Nuevo en preparación",
+        value: "TraceLane",
+        detail: "Multiterminal Multi-CLI con RouterEngine y worktrees",
       },
       {
         label: "Control humano",
         value: "Parada + Puerta",
         detail: "Aprobación explícita y revisión cruzada",
       },
-      {
-        label: "Aislamiento & coste",
-        value: "API / BYOK",
-        detail: "Núcleo portable en PostgreSQL listo para SaaS",
-      },
     ],
-    primaryCta: "Ver proyectos y sistemas",
-    primaryHref: "#proyectos",
+    primaryCta: "Explorar productos y ecosistema",
+    primaryHref: "#productos",
     sectionCta: "Probar la demo",
     sectionHref: "#demo",
     secondaryCta: "Ver repos en GitHub",
@@ -376,54 +376,14 @@ export const CURATED_PROJECTS: ProjectCard[] = [
     span: "normal",
     category: "AI Engineering · Fullstack",
     summary:
-      "Plataforma personal que convierte peticiones complejas en planes verificables, ejecuciones paralelas por carril y entregables auditados. Evolucionando hacia un núcleo limpio en TypeScript + PostgreSQL sin dependencias acopladas al escritorio.",
+      "Plataforma personal que convierte peticiones complejas en planes verificables, ejecuciones paralelas por carril y entregables auditados. Sus piezas de enrutado, worktrees y puerta cruzada han dado origen al diseño desacoplado de TraceLane.",
     highlights: [
       "Clasificador determinista cubierto por 476 casos de prueba reproducibles.",
       "Verificador automático de fronteras entre áreas (666 ficheros auditados).",
       "Revisión cruzada entre proveedores distintos con límite de 2 rondas.",
     ],
     stack: ["TypeScript", "Next.js", "PostgreSQL", "AI SDK", "pg-boss"],
-    liveHint: "Zona privada (Tailscale) · Demos públicas en preparación",
-  },
-  {
-    id: "openrep",
-    title: "OpenRep · Volumen & Equilibrio",
-    tagline: "Seguimiento semanal sobre mapa corporal SVG interactivo",
-    status: "Demo inicial · En evolución",
-    statusTone: "cyan",
-    span: "normal",
-    category: "Micro-SaaS · Producto",
-    summary:
-      "App independiente para registrar series efectivas sobre 15 grupos musculares (distinguiendo «sin dato» de 0 explícito), sesiones rápidas y 6 metas semanales de equilibrio en almacenamiento local, lista para evolucionar con PostgreSQL y autenticación.",
-    highlights: [
-      "15 zonas SVG accesibles por clic y teclado con semántica estricta null !== 0.",
-      "89 pruebas automatizadas de dominio, recuperación de almacenamiento y contraste AA.",
-      "Contenedor Docker multi-etapa desplegado de forma independiente vía Coolify.",
-    ],
-    stack: ["Next.js", "TypeScript", "SVG", "Docker", "Coolify"],
-    demoUrl: "https://openrep.51.170.62.89.sslip.io",
-    repoUrl: "https://github.com/3r313u5/openrep",
-    liveHint: "Subdominio HTTPS propio · Next.js standalone",
-  },
-  {
-    id: "timetuck",
-    title: "TimeTuck · Vista Hoy & Agenda",
-    tagline: "Planificador determinista con zonas IANA y validación DST",
-    status: "Demo inicial · En evolución",
-    statusTone: "emerald",
-    span: "normal",
-    category: "Micro-SaaS · Producto",
-    summary:
-      "Planificador diario y semanal de eventos y tareas que separa días civiles de instantes con zona horaria, bloquea horas inexistentes o ambiguas en cambios de hora y prepara persistencia futura sobre PostgreSQL y Redis.",
-    highlights: [
-      "Resolución estricta IANA/DST que rechaza horas inexistentes o ambiguas sin adivinar.",
-      "Intervalos con endExclusive y repositorio local con copia de recuperación verificada.",
-      "Contenedor Docker multi-etapa desplegado de forma independiente vía Coolify.",
-    ],
-    stack: ["Next.js", "TypeScript", "IANA / DST", "Docker", "Coolify"],
-    demoUrl: "https://timetuck.51.170.62.89.sslip.io",
-    repoUrl: "https://github.com/3r313u5/timetuck",
-    liveHint: "Subdominio HTTPS propio · Next.js standalone",
+    liveHint: "Zona privada (Tailscale) · Origen conceptual de TraceLane",
   },
   {
     id: "agent-skills",
@@ -456,7 +416,7 @@ export const CURATED_PROJECTS: ProjectCard[] = [
     highlights: [
       "Imágenes Docker multi-etapa compatibles con ARM64 y x86_64.",
       "Cero puertos internos expuestos a internet gracias a Tailscale.",
-      "Base PostgreSQL compartida lista para micro-SaaS aislados.",
+      "PostgreSQL y Valkey compartidos en red interna listos para micro-SaaS aislados.",
     ],
     stack: ["Docker", "Coolify", "Linux", "Tailscale", "Caddy"],
     liveHint: "Oracle Cloud ARM64 + Docker",
@@ -481,6 +441,125 @@ export const CURATED_PROJECTS: ProjectCard[] = [
   },
 ];
 
+export type EcosystemNodeId = "openrep" | "timetuck" | "misionero" | "tracelane" | "infra";
+
+export interface EcosystemNode {
+  id: EcosystemNodeId;
+  productId?: string;
+  label: string;
+  badge: string;
+  role: string;
+  accent: "cyan" | "emerald" | "amber" | "violet";
+  detail: string;
+  points: string[];
+}
+
+export interface EcosystemLink {
+  id: string;
+  from: EcosystemNodeId;
+  to: EcosystemNodeId;
+  label: string;
+  summary: string;
+}
+
+export const ECOSYSTEM_NODES: EcosystemNode[] = [
+  {
+    id: "openrep",
+    productId: "openrep",
+    label: "OpenRep",
+    badge: "Fase 1 en vivo · Multiusuario y 6 pilares",
+    role: "Entrenamiento, mapa SVG 15 grupos y 6 pilares de salud",
+    accent: "cyan",
+    detail:
+      "Registra series efectivas con semántica estricta null !== 0 y evolucionará a sesión en vivo móvil-first, e1RM/RIR, nutrición por anclas y HealthConnector (Oura, Fitbit y puente móvil).",
+    points: [
+      "Hoy: 38 ejercicios, vista Directo / 1+0,5, PostgreSQL + Valkey y 6 pilares de salud.",
+      "Siguiente: Fase 2 con sesión en vivo móvil-first, nutrición por anclas y puente a TimeTuck.",
+    ],
+  },
+  {
+    id: "timetuck",
+    productId: "timetuck",
+    label: "TimeTuck",
+    badge: "Fase 2A en vivo · Google Calendar bidireccional",
+    role: "Agenda determinista IANA/DST y ámbitos de vida",
+    accent: "emerald",
+    detail:
+      "Centraliza días civiles, instantes exactos IANA/DST, categorías de vida y Panel Dev multiusuario aislado; recibe sesiones planificadas de OpenRep y las propaga a calendarios externos sin duplicar OAuth.",
+    points: [
+      "Hoy: multiusuario en PostgreSQL + Valkey y conector Google Calendar bidireccional (OAuth PKCE).",
+      "Siguiente: Fase 2B (Notion Databases), asistente visual con voz y Lienzo elástico.",
+    ],
+  },
+  {
+    id: "misionero",
+    label: "MisioNero & Multi-CLI",
+    badge: "Laboratorio interno activo",
+    role: "Clasificador 476 casos · 3 CLIs sin drift",
+    accent: "amber",
+    detail:
+      "Entorno privado donde se validaron las reglas deterministas sin modelo, la sincronización Zero-Drift entre Antigravity, Claude Code y Codex, los worktrees aislados y la puerta cruzada.",
+    points: [
+      "Origen probado en producción diaria de las invariantes de enrutado y auditoría.",
+      "Se mantiene limpio en zona privada Tailscale sin acoplarse a TraceLane.",
+    ],
+  },
+  {
+    id: "tracelane",
+    productId: "tracelane",
+    label: "TraceLane",
+    badge: "Fase A en curso (monorepo y protocolo)",
+    role: "Multiterminal visual Multi-CLI + RouterEngine",
+    accent: "violet",
+    detail:
+      "Extrae y generaliza el enrutado multi-CLI en una PWA Next.js + Runner local en 1 comando (sin puertos entrantes), con git worktrees automáticos y RouterEngine en 3 capas.",
+    points: [
+      "Hito 1 en marcha: monorepo, contratos Zod de protocolo/transporte y base de Embeddings ONNX.",
+      "Puerta cruzada estricta sin autoauditoría, matriz 0–100 y relevo automático en 2 pasos.",
+    ],
+  },
+  {
+    id: "infra",
+    label: "Nube compartida ARM64",
+    badge: "Oracle Cloud + Coolify + Tailscale",
+    role: "PostgreSQL · Valkey · Docker standalone · HTTPS automático",
+    accent: "cyan",
+    detail:
+      "Infraestructura común en red Docker interna: las apps públicas tienen su subdominio HTTPS independiente en Coolify y sus esquemas aislados en PostgreSQL y Valkey, con cero puertos internos expuestos.",
+    points: [
+      "Despliegue reproducible con contenedores multi-etapa ARM64/x64.",
+      "Separación estricta entre escaparate público y herramientas privadas en Tailscale.",
+    ],
+  },
+];
+
+export const ECOSYSTEM_LINKS: EcosystemLink[] = [
+  {
+    id: "openrep-timetuck",
+    from: "openrep",
+    to: "timetuck",
+    label: "Puente API + .ics",
+    summary:
+      "OpenRep envía sesiones planificadas y completadas a TimeTuck sin duplicar Google OAuth; Trabajo, Ocio y Proyectos viven solo en TimeTuck.",
+  },
+  {
+    id: "misionero-tracelane",
+    from: "misionero",
+    to: "tracelane",
+    label: "Extracción limpia",
+    summary:
+      "TraceLane hereda el enrutado determinista, el aislamiento con git worktrees y la puerta cruzada entre proveedores como producto autónomo autoalojable.",
+  },
+  {
+    id: "apps-infra",
+    from: "timetuck",
+    to: "infra",
+    label: "Red interna aislada",
+    summary:
+      "TimeTuck, OpenRep y TraceLane comparten el patrón PostgreSQL + Valkey aislados por esquema/usuario y contenedores Next.js en Oracle ARM64.",
+  },
+];
+
 export type StackCategory =
   | "Todo"
   | "Frontend"
@@ -501,8 +580,8 @@ export const STACK_ITEMS: StackItem[] = [
   { name: "Tailwind CSS v4", category: "Frontend", role: "Sistemas visuales y diseño responsivo" },
   { name: "Framer Motion", category: "Frontend", role: "Microinteracciones y transiciones físicas" },
   { name: "Node.js 24", category: "Backend & Datos", role: "Servicios, CLIs y workers asíncronos" },
-  { name: "PostgreSQL", category: "Backend & Datos", role: "Persistencia relacional y transacciones" },
-  { name: "pg-boss", category: "Backend & Datos", role: "Colas duraderas y reintentos sobre Postgres" },
+  { name: "PostgreSQL & pg-boss", category: "Backend & Datos", role: "Persistencia relacional, transacciones y colas duraderas" },
+  { name: "Redis / Valkey", category: "Backend & Datos", role: "Caché de agenda, rate-limit atómico y streams en vivo" },
   { name: "n8n", category: "Backend & Datos", role: "Integraciones externas deterministas" },
   { name: "Vercel AI SDK", category: "IA & Agentes", role: "Abstracción multi-proveedor y streaming" },
   { name: "Multi-CLI Sync", category: "IA & Agentes", role: "Antigravity, Claude Code y Codex" },

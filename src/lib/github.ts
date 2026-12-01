@@ -1,3 +1,17 @@
+import productsSnapshot from "@/data/products.snapshot.json";
+import {
+  mergeProductsCatalog,
+  parseProductManifest,
+  type ProductManifest,
+  type RemoteManifestEntry,
+  type ResolvedProduct,
+} from "@/lib/product-manifest";
+
+export const CATALOG_CACHE_TAG = "portfolio-catalog";
+export const CATALOG_REVALIDATE_SECONDS = 600;
+const GITHUB_USER = "3r313u5";
+const EXCLUDED_MANIFEST_REPOS = new Set(["3r313u5", "portfolio"]);
+
 export interface PublicRepo {
   id: number;
   name: string;
@@ -18,8 +32,22 @@ export interface PublicReposResult {
   live: boolean;
 }
 
+export interface PortfolioCatalogResult {
+  repos: PublicRepo[];
+  products: ResolvedProduct[];
+  githubLive: boolean;
+  liveManifestCount: number;
+}
+
 /** Tamaño de la muestra que se pide a la API (los más recientes por actualización). */
-export const REPO_SAMPLE_SIZE = 8;
+export const REPO_SAMPLE_SIZE = 30;
+
+const BASELINE_PRODUCTS: ProductManifest[] = (Array.isArray(productsSnapshot)
+  ? productsSnapshot
+  : []
+)
+  .map((item) => parseProductManifest(item))
+  .filter((item): item is ProductManifest => item !== null);
 
 /**
  * Muestra estática para cuando GitHub no responde. No lleva métricas ni fechas:
@@ -28,9 +56,45 @@ export const REPO_SAMPLE_SIZE = 8;
 const FALLBACK_REPOS: PublicRepo[] = [
   {
     id: 1,
+    name: "portfolio",
+    description:
+      "Landing page interactiva de Daniel Martín: recorrido sincronizado en 4 actos, clasificador determinista en vivo y catálogo auto-sincronizado.",
+    htmlUrl: "https://github.com/3r313u5/portfolio",
+    homepage: "https://portfolio.51.170.62.89.sslip.io",
+    language: "TypeScript",
+    stars: null,
+    updatedAt: null,
+    topics: ["nextjs", "typescript", "portfolio"],
+  },
+  {
+    id: 2,
+    name: "timetuck",
+    description:
+      "Agenda personal determinista con zonas IANA, validación DST y aislamiento multiusuario en PostgreSQL y Valkey.",
+    htmlUrl: "https://github.com/3r313u5/timetuck",
+    homepage: "https://timetuck.51.170.62.89.sslip.io",
+    language: "TypeScript",
+    stars: null,
+    updatedAt: null,
+    topics: ["nextjs", "postgresql", "valkey"],
+  },
+  {
+    id: 3,
+    name: "openrep",
+    description:
+      "Seguimiento semanal de volumen muscular sobre mapa SVG interactivo con semántica estricta null !== 0.",
+    htmlUrl: "https://github.com/3r313u5/openrep",
+    homepage: "https://openrep.51.170.62.89.sslip.io",
+    language: "TypeScript",
+    stars: null,
+    updatedAt: null,
+    topics: ["nextjs", "svg", "fitness"],
+  },
+  {
+    id: 4,
     name: "3r313u5",
     description:
-      "Portada pública de GitHub: arquitectura, stack actual y enlaces de tráfico cruzado.",
+      "Portada pública de GitHub: productos propios, sistemas de ingeniería y stack principal.",
     htmlUrl: "https://github.com/3r313u5/3r313u5",
     homepage: null,
     language: "Markdown",
@@ -49,54 +113,138 @@ interface RawRepo {
   language: string | null;
   stargazers_count: number;
   updated_at: string;
+  default_branch?: string;
   fork: boolean;
   private: boolean;
+  archived?: boolean;
   topics?: string[];
 }
 
-export async function fetchPublicRepos(): Promise<PublicReposResult> {
+async function fetchRepoManifest(repo: RawRepo): Promise<RemoteManifestEntry> {
+  const branch =
+    typeof repo.default_branch === "string" && repo.default_branch.trim() !== ""
+      ? repo.default_branch.trim()
+      : "main";
+  const stars = typeof repo.stargazers_count === "number" ? repo.stargazers_count : null;
+  const updatedAt = typeof repo.updated_at === "string" ? repo.updated_at : null;
+
+  const baseEntry: RemoteManifestEntry = {
+    repoName: repo.name,
+    repoUrl: repo.html_url,
+    defaultBranch: branch,
+    updatedAt,
+    stars,
+    manifest: null,
+  };
+
   try {
+    const rawUrl = `https://raw.githubusercontent.com/${GITHUB_USER}/${encodeURIComponent(
+      repo.name
+    )}/${encodeURIComponent(branch)}/portfolio.manifest.json`;
+
+    const res = await fetch(rawUrl, {
+      headers: {
+        Accept: "application/json",
+        "User-Agent": "portfolio-manifest-sync",
+      },
+      next: { revalidate: CATALOG_REVALIDATE_SECONDS, tags: [CATALOG_CACHE_TAG] },
+      signal: AbortSignal.timeout(3500),
+    });
+
+    if (!res.ok) return baseEntry;
+
+    const json: unknown = await res.json();
+    const manifest = parseProductManifest(json);
+    return { ...baseEntry, manifest };
+  } catch {
+    return baseEntry;
+  }
+}
+
+export async function fetchPortfolioCatalog(): Promise<PortfolioCatalogResult> {
+  const baselineOnly = (): PortfolioCatalogResult => ({
+    repos: FALLBACK_REPOS,
+    products: mergeProductsCatalog(BASELINE_PRODUCTS, []),
+    githubLive: false,
+    liveManifestCount: 0,
+  });
+
+  try {
+    const headers: Record<string, string> = {
+      Accept: "application/vnd.github+json",
+      "User-Agent": "portfolio-repo-feed",
+    };
+    const token = process.env.GITHUB_TOKEN?.trim();
+    if (token) {
+      headers.Authorization = `Bearer ${token}`;
+    }
+
     const res = await fetch(
-      `https://api.github.com/users/3r313u5/repos?sort=updated&per_page=${REPO_SAMPLE_SIZE}`,
+      `https://api.github.com/users/${GITHUB_USER}/repos?sort=updated&per_page=${REPO_SAMPLE_SIZE}`,
       {
-        headers: {
-          Accept: "application/vnd.github+json",
-          "User-Agent": "portfolio-repo-feed",
-        },
-        next: { revalidate: 3600 },
+        headers,
+        next: { revalidate: CATALOG_REVALIDATE_SECONDS, tags: [CATALOG_CACHE_TAG] },
+        signal: AbortSignal.timeout(5000),
       }
     );
 
     if (!res.ok) {
-      return { repos: FALLBACK_REPOS, live: false };
+      return baselineOnly();
     }
 
     const raw: unknown = await res.json();
     if (!Array.isArray(raw)) {
-      return { repos: FALLBACK_REPOS, live: false };
+      return baselineOnly();
     }
 
-    const filtered = (raw as RawRepo[])
-      .filter((r) => !r.fork && !r.private)
-      .slice(0, 6)
-      .map<PublicRepo>((r) => ({
-        id: r.id,
-        name: r.name,
-        description:
-          r.description ||
-          "Repositorio público en GitHub conectado al escaparate de proyectos.",
-        htmlUrl: r.html_url,
-        homepage: r.homepage,
-        language: r.language,
-        stars: typeof r.stargazers_count === "number" ? r.stargazers_count : null,
-        updatedAt: typeof r.updated_at === "string" ? r.updated_at : null,
-        topics: r.topics ?? [],
-      }));
+    const ownRepos = (raw as RawRepo[]).filter(
+      (r) => !r.fork && !r.private && !r.archived
+    );
 
-    // 200 OK sin repos propios en la muestra: es un resultado en vivo y vacío.
-    // No se rellena con la muestra estática; la IU lo cuenta tal cual.
-    return { repos: filtered, live: true };
+    const repos: PublicRepo[] = ownRepos.slice(0, 6).map((r) => ({
+      id: r.id,
+      name: r.name,
+      description:
+        r.description ||
+        "Repositorio público en GitHub conectado al escaparate de proyectos.",
+      htmlUrl: r.html_url,
+      homepage: r.homepage,
+      language: r.language,
+      stars: typeof r.stargazers_count === "number" ? r.stargazers_count : null,
+      updatedAt: typeof r.updated_at === "string" ? r.updated_at : null,
+      topics: r.topics ?? [],
+    }));
+
+    const manifestCandidates = ownRepos
+      .filter((r) => !EXCLUDED_MANIFEST_REPOS.has(r.name.toLowerCase()))
+      .slice(0, 16);
+
+    const settled = await Promise.allSettled(
+      manifestCandidates.map((repo) => fetchRepoManifest(repo))
+    );
+
+    const remoteEntries: RemoteManifestEntry[] = settled
+      .filter(
+        (result): result is PromiseFulfilledResult<RemoteManifestEntry> =>
+          result.status === "fulfilled"
+      )
+      .map((result) => result.value);
+
+    const liveManifestCount = remoteEntries.filter((e) => e.manifest !== null).length;
+    const products = mergeProductsCatalog(BASELINE_PRODUCTS, remoteEntries);
+
+    return {
+      repos,
+      products,
+      githubLive: true,
+      liveManifestCount,
+    };
   } catch {
-    return { repos: FALLBACK_REPOS, live: false };
+    return baselineOnly();
   }
+}
+
+export async function fetchPublicRepos(): Promise<PublicReposResult> {
+  const { repos, githubLive } = await fetchPortfolioCatalog();
+  return { repos, live: githubLive };
 }

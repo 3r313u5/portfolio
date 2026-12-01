@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "node --experimental-strip-types --test \"src/**/*.test.ts\"",
+    "sync:catalog": "node scripts/sync-catalog.mjs",
+    "sync:all": "node scripts/sync-catalog.mjs --github-profile"
   },
   "dependencies": {
     "framer-motion": "^14.14.0",

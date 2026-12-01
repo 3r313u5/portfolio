@@ -286,6 +286,24 @@ export function AgentRouterDemo() {
             </div>
           )}
         </div>
+
+        {/* Enlace evolutivo hacia TraceLane */}
+        <div className="flex flex-col justify-between gap-3 border-t border-white/10 pt-5 sm:flex-row sm:items-center lg:col-span-12">
+          <p className="text-xs leading-relaxed text-slate-300 sm:text-sm">
+            <span className="font-mono text-xs uppercase tracking-wider text-violet-300">
+              Evolución a TraceLane · RouterEngine
+            </span>{" "}
+            — Este clasificador determinista escala allí a un pipeline en 3 capas (reglas 0 ms +
+            Embeddings ONNX en ARM64 &lt; 25 ms + desempate opcional), matriz 0–100 y puerta cruzada
+            estricta.
+          </p>
+          <a
+            href="#productos"
+            className="inline-flex shrink-0 items-center self-start rounded-full border border-sky-400/35 bg-sky-400/10 px-3.5 py-1.5 font-mono text-xs font-semibold text-sky-200 hover:border-sky-400/60 hover:bg-sky-400/20 sm:self-auto"
+          >
+            Ver TraceLane ↓
+          </a>
+        </div>
       </div>
     </section>
   );

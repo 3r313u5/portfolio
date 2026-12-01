@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, Layers, Star, X } from "lucide-react";
 import { GitHubIcon } from "@/components/BrandIcons";
@@ -22,25 +22,34 @@ interface ProjectsBentoProps {
 export function ProjectsBento({ repos, githubLive }: ProjectsBentoProps) {
   const [selected, setSelected] = useState<ProjectCard | null>(null);
 
+  useEffect(() => {
+    if (!selected) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setSelected(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [selected]);
+
   return (
     <section id="proyectos" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
       <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
           <span className="font-mono text-xs uppercase tracking-widest text-rose-300">
-            Proyectos & sistemas reales
+            Sistemas internos · tooling e infraestructura
           </span>
           <h2 className="mt-2 text-3xl font-bold text-white sm:text-4xl">
-            Construido con código, pruebas y despliegue propio
+            Núcleo operativo, automatización y nube propia
           </h2>
         </div>
-        <p className="max-w-md text-sm text-slate-400">
-          Cada tarjeta distingue con transparencia qué corre en privado hoy y qué
-          está publicado en GitHub. Haz clic para abrir el detalle técnico.
+        <p className="max-w-md text-sm text-slate-300">
+          La base técnica sobre la que corren las apps públicas y las herramientas privadas.
+          Haz clic en cualquier tarjeta para abrir su detalle técnico.
         </p>
       </div>
 
       {/* Bento Grid */}
-      <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
         {CURATED_PROJECTS.map((project) => (
           <motion.article
             key={project.id}
@@ -215,6 +224,9 @@ export function ProjectsBento({ repos, githubLive }: ProjectsBentoProps) {
             className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 p-4 backdrop-blur-md"
           >
             <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="sistema-modal-titulo"
               initial={{ opacity: 0, scale: 0.96, y: 12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 12 }}
@@ -222,6 +234,7 @@ export function ProjectsBento({ repos, githubLive }: ProjectsBentoProps) {
               className="glass-panel relative w-full max-w-xl rounded-3xl p-6 sm:p-8"
             >
               <button
+                type="button"
                 onClick={() => setSelected(null)}
                 aria-label="Cerrar detalle"
                 className="absolute right-5 top-5 cursor-pointer rounded-full border border-white/10 bg-white/5 p-2 text-slate-300 hover:bg-white/10 hover:text-white"
@@ -236,7 +249,7 @@ export function ProjectsBento({ repos, githubLive }: ProjectsBentoProps) {
               >
                 {selected.status}
               </span>
-              <h3 className="mt-4 text-2xl font-bold text-white">
+              <h3 id="sistema-modal-titulo" className="mt-4 text-2xl font-bold text-white">
                 {selected.title}
               </h3>
               <p className="mt-1 text-sm text-sky-300">{selected.tagline}</p>

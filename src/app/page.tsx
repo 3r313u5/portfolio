@@ -3,16 +3,18 @@ import { Navbar } from "@/components/Navbar";
 import { HeroSection } from "@/components/HeroSection";
 import { ScrollReel } from "@/components/ScrollReel";
 import { AgentRouterDemo } from "@/components/AgentRouterDemo";
+import { ProductsShowcase } from "@/components/ProductsShowcase";
 import { ProjectsBento } from "@/components/ProjectsBento";
 import { ArchitecturePlayground } from "@/components/ArchitecturePlayground";
 import { StackExplorer } from "@/components/StackExplorer";
 import { SocialHubFooter } from "@/components/SocialHubFooter";
-import { fetchPublicRepos } from "@/lib/github";
+import { CATALOG_REVALIDATE_SECONDS, fetchPortfolioCatalog } from "@/lib/github";
 
-export const revalidate = 3600;
+export const revalidate = 600;
+void CATALOG_REVALIDATE_SECONDS;
 
 export default async function Home() {
-  const { repos, live } = await fetchPublicRepos();
+  const catalog = await fetchPortfolioCatalog();
 
   return (
     <>
@@ -22,7 +24,12 @@ export default async function Home() {
         <HeroSection />
         <ScrollReel />
         <AgentRouterDemo />
-        <ProjectsBento repos={repos} githubLive={live} />
+        <ProductsShowcase
+          products={catalog.products}
+          githubLive={catalog.githubLive}
+          liveManifestCount={catalog.liveManifestCount}
+        />
+        <ProjectsBento repos={catalog.repos} githubLive={catalog.githubLive} />
         <ArchitecturePlayground />
         <StackExplorer />
       </main>

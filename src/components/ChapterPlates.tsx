@@ -152,7 +152,8 @@ function Rows({
 
 const NEXT_LINKS = [
   { href: "#demo", label: "Demo" },
-  { href: "#proyectos", label: "Proyectos" },
+  { href: "#productos", label: "Productos" },
+  { href: "#proyectos", label: "Sistemas" },
   { href: "#arquitectura", label: "Arquitectura" },
   { href: "#stack", label: "Stack" },
   { href: "#contacto", label: "Contacto" },
