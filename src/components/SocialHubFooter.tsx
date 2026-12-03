@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { ArrowUpRight, Check, Copy } from "lucide-react";
 import { GitHubIcon, LinkedInIcon } from "@/components/BrandIcons";
 import { SOCIAL_LINKS } from "@/data/portfolio";
@@ -30,8 +31,8 @@ export function SocialHubFooter() {
               Elige por dónde seguir la conversación
             </h2>
             <p className="mt-2 max-w-xl text-sm text-slate-300">
-              Esta landing centraliza mis canales profesionales: código y arquitectura en
-              GitHub, y trayectoria y oportunidades en LinkedIn.
+              Código fuente y pruebas reales en GitHub; entrevistas técnicas, diagnóstico
+              freelance gratuito y contacto directo por LinkedIn.
             </p>
           </div>
 
@@ -88,7 +89,7 @@ export function SocialHubFooter() {
             </div>
             <div className="mt-1 font-mono text-xs text-sky-300">/in/dm-martin</div>
             <p className="mt-2 text-sm text-slate-300">
-              Perfil profesional, roles Fullstack/AI y contacto para entrevistas.
+              Entrevistas técnicas, proyectos freelance con diagnóstico gratuito y contacto directo.
             </p>
           </a>
         </div>
@@ -124,6 +125,13 @@ export function SocialHubFooter() {
             >
               <span>TraceLane (Fase A)</span>
             </a>
+            <span className="text-slate-400" aria-hidden>·</span>
+            <Link
+              href="/tour"
+              className="inline-flex items-center gap-1 text-amber-300 transition-colors hover:text-amber-200"
+            >
+              <span>Modo cine (/tour)</span>
+            </Link>
           </nav>
         </div>
 

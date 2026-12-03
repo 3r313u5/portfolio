@@ -26,12 +26,14 @@ interface ProductsShowcaseProps {
   products: ResolvedProduct[];
   githubLive: boolean;
   liveManifestCount: number;
+  embedded?: boolean;
 }
 
 export function ProductsShowcase({
   products,
   githubLive,
   liveManifestCount,
+  embedded = false,
 }: ProductsShowcaseProps) {
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
@@ -63,13 +65,19 @@ export function ProductsShowcase({
         ? "Base local verificada · GitHub en vivo"
         : "Instantánea local verificada · sin red";
 
+  const headingId = embedded ? "productos-embebido-titulo" : "productos-titulo";
+
   return (
     <section
-      id="productos"
-      aria-labelledby="productos-titulo"
-      className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24"
+      id={embedded ? undefined : "productos"}
+      aria-labelledby={headingId}
+      className={
+        embedded
+          ? "w-full py-2"
+          : "mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24"
+      }
     >
-      <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
           <div className="flex flex-wrap items-center gap-2.5">
             <span className="font-mono text-xs uppercase tracking-widest text-emerald-300">
@@ -86,7 +94,7 @@ export function ProductsShowcase({
               <span>{syncLabel}</span>
             </span>
           </div>
-          <h2 id="productos-titulo" className="mt-2 text-3xl font-bold text-white sm:text-4xl">
+          <h2 id={headingId} className="mt-2 text-2xl font-bold text-white sm:text-3xl">
             TimeTuck, OpenRep y TraceLane
           </h2>
         </div>
@@ -99,7 +107,13 @@ export function ProductsShowcase({
       </div>
 
       {/* Rejilla de productos */}
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div
+        className={
+          embedded
+            ? "grid grid-cols-1 gap-5 md:grid-cols-2"
+            : "grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
+        }
+      >
         {products.map((product) => (
           <motion.article
             key={product.id}
@@ -126,7 +140,13 @@ export function ProductsShowcase({
               />
 
               <div className="mt-5">
-                <div className="flex items-baseline justify-between gap-2">
+                <div
+                  className={
+                    embedded
+                      ? "flex flex-col gap-0.5"
+                      : "flex items-baseline justify-between gap-2"
+                  }
+                >
                   <h3 className="text-2xl font-bold text-white">{product.title}</h3>
                   <span className="font-mono text-[11px] text-slate-300">{product.subtitle}</span>
                 </div>
@@ -236,7 +256,7 @@ export function ProductsShowcase({
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 12 }}
               onClick={(e) => e.stopPropagation()}
-              className="glass-panel relative max-h-[90svh] w-full max-w-2xl overflow-y-auto rounded-3xl p-6 sm:p-8"
+              className="tour-popover relative max-h-[90svh] w-full max-w-2xl overflow-y-auto rounded-3xl p-6 sm:p-8"
             >
               <button
                 type="button"

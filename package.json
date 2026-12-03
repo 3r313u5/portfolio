@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "test": "node --experimental-strip-types --test \"src/**/*.test.ts\"",
+    "tour:audio": "python scripts/generate-tour-audio.py",
     "sync:catalog": "node scripts/sync-catalog.mjs",
     "sync:all": "node scripts/sync-catalog.mjs --github-profile"
   },

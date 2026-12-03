@@ -1,0 +1,203 @@
+{
+  "generatedAt": "2026-12-03T18:28:53Z",
+  "entries": {
+    "como-construyo-01": {
+      "src": "/media/tour/tts/como-construyo-01-4171e22e2b70.mp3",
+      "source": "tts",
+      "voice": "dani",
+      "hash": "4171e22e2b70"
+    },
+    "como-construyo-02": {
+      "src": "/media/tour/tts/como-construyo-02-f9e37eae8849.mp3",
+      "source": "tts",
+      "voice": "narradora",
+      "hash": "f9e37eae8849"
+    },
+    "como-construyo-03": {
+      "src": "/media/tour/tts/como-construyo-03-e0586b25e471.mp3",
+      "source": "tts",
+      "voice": "dani",
+      "hash": "e0586b25e471"
+    },
+    "cualificador-01": {
+      "src": "/media/tour/tts/cualificador-01-d5de0bb8c81d.mp3",
+      "source": "tts",
+      "voice": "dani",
+      "hash": "d5de0bb8c81d"
+    },
+    "cualificador-02": {
+      "src": "/media/tour/tts/cualificador-02-4eed5246c9ea.mp3",
+      "source": "tts",
+      "voice": "narradora",
+      "hash": "4eed5246c9ea"
+    },
+    "cuatro-puertas-01": {
+      "src": "/media/tour/tts/cuatro-puertas-01-aa3258debda8.mp3",
+      "source": "tts",
+      "voice": "dani",
+      "hash": "aa3258debda8"
+    },
+    "cuatro-puertas-02": {
+      "src": "/media/tour/tts/cuatro-puertas-02-f6bfe77540e8.mp3",
+      "source": "tts",
+      "voice": "narradora",
+      "hash": "f6bfe77540e8"
+    },
+    "cuatro-puertas-03": {
+      "src": "/media/tour/tts/cuatro-puertas-03-88f555571d8d.mp3",
+      "source": "tts",
+      "voice": "dani",
+      "hash": "88f555571d8d"
+    },
+    "cuatro-puertas-04": {
+      "src": "/media/tour/tts/cuatro-puertas-04-d24c47b2f791.mp3",
+      "source": "tts",
+      "voice": "narradora",
+      "hash": "d24c47b2f791"
+    },
+    "cuatro-puertas-05": {
+      "src": "/media/tour/tts/cuatro-puertas-05-ca921a317be7.mp3",
+      "source": "tts",
+      "voice": "dani",
+      "hash": "ca921a317be7"
+    },
+    "escaparate-productos-01": {
+      "src": "/media/tour/tts/escaparate-productos-01-4661675a8a30.mp3",
+      "source": "tts",
+      "voice": "narradora",
+      "hash": "4661675a8a30"
+    },
+    "escaparate-productos-02": {
+      "src": "/media/tour/tts/escaparate-productos-02-725477728607.mp3",
+      "source": "tts",
+      "voice": "dani",
+      "hash": "725477728607"
+    },
+    "hablemos-01": {
+      "src": "/media/tour/tts/hablemos-01-d30def704f7f.mp3",
+      "source": "tts",
+      "voice": "narradora",
+      "hash": "d30def704f7f"
+    },
+    "hablemos-02": {
+      "src": "/media/tour/tts/hablemos-02-66a5e7e18cc3.mp3",
+      "source": "tts",
+      "voice": "dani",
+      "hash": "66a5e7e18cc3"
+    },
+    "laboratorio-tracelane-01": {
+      "src": "/media/tour/tts/laboratorio-tracelane-01-c714f37980e7.mp3",
+      "source": "tts",
+      "voice": "dani",
+      "hash": "c714f37980e7"
+    },
+    "laboratorio-tracelane-02": {
+      "src": "/media/tour/tts/laboratorio-tracelane-02-7d2052aa16a3.mp3",
+      "source": "tts",
+      "voice": "narradora",
+      "hash": "7d2052aa16a3"
+    },
+    "mis-productos-01": {
+      "src": "/media/tour/tts/mis-productos-01-14af452149dc.mp3",
+      "source": "tts",
+      "voice": "dani",
+      "hash": "14af452149dc"
+    },
+    "mis-productos-02": {
+      "src": "/media/tour/tts/mis-productos-02-34b24adc7673.mp3",
+      "source": "tts",
+      "voice": "narradora",
+      "hash": "34b24adc7673"
+    },
+    "mis-productos-03": {
+      "src": "/media/tour/tts/mis-productos-03-7dd5345d0ecb.mp3",
+      "source": "tts",
+      "voice": "dani",
+      "hash": "7dd5345d0ecb"
+    },
+    "para-contratarme-01": {
+      "src": "/media/tour/tts/para-contratarme-01-55334af6789d.mp3",
+      "source": "tts",
+      "voice": "dani",
+      "hash": "55334af6789d"
+    },
+    "para-contratarme-02": {
+      "src": "/media/tour/tts/para-contratarme-02-7b4c22a0f02b.mp3",
+      "source": "tts",
+      "voice": "narradora",
+      "hash": "7b4c22a0f02b"
+    },
+    "para-contratarme-03": {
+      "src": "/media/tour/tts/para-contratarme-03-be2a0dab2235.mp3",
+      "source": "tts",
+      "voice": "dani",
+      "hash": "be2a0dab2235"
+    },
+    "presentacion-01": {
+      "src": "/media/tour/tts/presentacion-01-f88e3871fdc8.mp3",
+      "source": "tts",
+      "voice": "dani",
+      "hash": "f88e3871fdc8"
+    },
+    "presentacion-02": {
+      "src": "/media/tour/tts/presentacion-02-63482ac6c878.mp3",
+      "source": "tts",
+      "voice": "narradora",
+      "hash": "63482ac6c878"
+    },
+    "presentacion-03": {
+      "src": "/media/tour/tts/presentacion-03-adacb3bcb1fc.mp3",
+      "source": "tts",
+      "voice": "dani",
+      "hash": "adacb3bcb1fc"
+    },
+    "proceso-y-pagos-01": {
+      "src": "/media/tour/tts/proceso-y-pagos-01-f50c7fc173b5.mp3",
+      "source": "tts",
+      "voice": "dani",
+      "hash": "f50c7fc173b5"
+    },
+    "proceso-y-pagos-02": {
+      "src": "/media/tour/tts/proceso-y-pagos-02-c376e1d743b3.mp3",
+      "source": "tts",
+      "voice": "narradora",
+      "hash": "c376e1d743b3"
+    },
+    "proceso-y-pagos-03": {
+      "src": "/media/tour/tts/proceso-y-pagos-03-872fc20f4e89.mp3",
+      "source": "tts",
+      "voice": "dani",
+      "hash": "872fc20f4e89"
+    },
+    "proceso-y-pagos-04": {
+      "src": "/media/tour/tts/proceso-y-pagos-04-7d6b37ce33c1.mp3",
+      "source": "tts",
+      "voice": "dani",
+      "hash": "7d6b37ce33c1"
+    },
+    "servicios-freelance-01": {
+      "src": "/media/tour/tts/servicios-freelance-01-70987b65e801.mp3",
+      "source": "tts",
+      "voice": "dani",
+      "hash": "70987b65e801"
+    },
+    "servicios-freelance-02": {
+      "src": "/media/tour/tts/servicios-freelance-02-d5427a273add.mp3",
+      "source": "tts",
+      "voice": "narradora",
+      "hash": "d5427a273add"
+    },
+    "servicios-freelance-03": {
+      "src": "/media/tour/tts/servicios-freelance-03-a1f2c039cbae.mp3",
+      "source": "tts",
+      "voice": "dani",
+      "hash": "a1f2c039cbae"
+    },
+    "servicios-freelance-04": {
+      "src": "/media/tour/tts/servicios-freelance-04-a81202ccceaa.mp3",
+      "source": "tts",
+      "voice": "narradora",
+      "hash": "a81202ccceaa"
+    }
+  }
+}

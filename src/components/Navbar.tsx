@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Menu, Sparkles, X } from "lucide-react";
+import Link from "next/link";
+import { Menu, Play, Sparkles, X } from "lucide-react";
 import { GitHubIcon, LinkedInIcon } from "@/components/BrandIcons";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { SOCIAL_LINKS } from "@/data/portfolio";
@@ -9,11 +10,9 @@ import { SOCIAL_LINKS } from "@/data/portfolio";
 /** Secciones de la página, en el orden en que se recorren en vertical. */
 const NAV_ITEMS = [
   { id: "inicio", label: "Inicio" },
-  { id: "recorrido", label: "Recorrido" },
-  { id: "demo", label: "Demo" },
+  { id: "servicios", label: "Servicios" },
   { id: "productos", label: "Productos" },
-  { id: "proyectos", label: "Sistemas" },
-  { id: "arquitectura", label: "Arquitectura" },
+  { id: "laboratorio", label: "Laboratorio" },
   { id: "stack", label: "Stack" },
   { id: "contacto", label: "Contacto" },
 ] as const;
@@ -118,6 +117,13 @@ export function Navbar() {
           </ul>
 
           <div className="flex items-center gap-1.5">
+            <Link
+              href="/tour"
+              className="hidden items-center gap-1.5 whitespace-nowrap rounded-full border border-sky-400/40 bg-sky-400/15 px-3 py-1 text-xs font-semibold text-sky-200 transition-colors hover:bg-sky-400/25 sm:inline-flex"
+            >
+              <Play aria-hidden className="h-3 w-3" />
+              <span>Modo cine</span>
+            </Link>
             <SocialLinks className="hidden sm:flex" />
             <ThemeToggle />
             <button
@@ -154,7 +160,17 @@ export function Navbar() {
               );
             })}
           </ul>
-          <SocialLinks className="mt-1 flex border-t border-white/10 pt-2 sm:hidden" />
+          <div className="mt-1 flex items-center justify-between gap-2 border-t border-white/10 pt-2 sm:hidden">
+            <SocialLinks className="flex" />
+            <Link
+              href="/tour"
+              onClick={() => setOpen(false)}
+              className="inline-flex items-center gap-1.5 rounded-full border border-sky-400/40 bg-sky-400/15 px-3 py-1.5 text-xs font-semibold text-sky-200"
+            >
+              <Play aria-hidden className="h-3 w-3" />
+              <span>Modo cine</span>
+            </Link>
+          </div>
         </div>
       </nav>
     </header>

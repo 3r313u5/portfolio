@@ -39,6 +39,9 @@
   --grid-dot: rgba(148, 163, 184, 0.14);
   --focus-ring: #7dd3fc;
   --crop-mark: rgba(125, 211, 252, 0.7);
+  --popover-bg: #0e1526;
+  --popover-border: rgba(148, 163, 184, 0.24);
+  --popover-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.85);
 }
 
 /*
@@ -101,6 +104,9 @@ html[data-theme="light"] {
   --grid-dot: rgba(15, 23, 42, 0.13);
   --focus-ring: #0369a1;
   --crop-mark: rgba(3, 105, 161, 0.75);
+  --popover-bg: #ffffff;
+  --popover-border: rgba(15, 23, 42, 0.16);
+  --popover-shadow: 0 22px 48px -14px rgba(15, 23, 42, 0.22);
 }
 
 @layer base {
@@ -165,6 +171,12 @@ html[data-theme="light"] {
  */
 .glass-pill-nav {
   background: var(--nav-bg);
+}
+
+.tour-popover {
+  background-color: var(--popover-bg);
+  border: 1px solid var(--popover-border);
+  box-shadow: var(--popover-shadow);
 }
 
 /* ───────── Tipografía ───────── */

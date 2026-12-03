@@ -33,20 +33,31 @@ const ACCENT_STYLES = {
   },
 };
 
-export function ArchitecturePlayground() {
+export function ArchitecturePlayground({
+  embedded = false,
+}: {
+  embedded?: boolean;
+} = {}) {
   const [selectedId, setSelectedId] = useState<string>(ARCHITECTURE_NODES[1].id);
   const active =
     ARCHITECTURE_NODES.find((n) => n.id === selectedId) ?? ARCHITECTURE_NODES[0];
   const style = ACCENT_STYLES[active.accent];
 
   return (
-    <section id="arquitectura" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
-      <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+    <section
+      id={embedded ? undefined : "arquitectura"}
+      className={
+        embedded
+          ? "w-full py-2"
+          : "mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24"
+      }
+    >
+      <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
           <span className="font-mono text-xs uppercase tracking-widest text-sky-300">
             Arquitectura interactiva
           </span>
-          <h2 className="mt-2 text-3xl font-bold text-white sm:text-4xl">
+          <h2 className="mt-2 text-2xl font-bold text-white sm:text-3xl">
             Cómo pasa una petición a producción sin perder control
           </h2>
         </div>

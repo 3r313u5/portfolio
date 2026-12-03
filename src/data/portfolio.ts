@@ -161,15 +161,16 @@ export const CLOUD_LAYERS: { name: string; detail: string }[] = [
   { name: "n8n", detail: "Automatizaciones versionadas en JSON" },
 ];
 
-// ───────────────────────── Lente Recruiter / Product ─────────────────────────
+// ───────────────────────── Lente Empleo / Freelance / Productos ─────────────────────────
 
-export type LensMode = "recruiter" | "product";
+export type LensMode = "recruiter" | "freelance" | "product";
 
 export interface HeroLensContent {
   badge: string;
   headlineTop: string;
   headlineAccent: string;
   subhead: string;
+  tourSectionId: string;
   proofs: { label: string; value: string; detail: string }[];
   primaryCta: string;
   primaryHref: string;
@@ -183,63 +184,96 @@ export interface HeroLensContent {
 
 export const HERO_LENS: Record<LensMode, HeroLensContent> = {
   recruiter: {
-    badge: "Disponible para roles Fullstack TypeScript · AI Engineering",
-    headlineTop: "Construyo sistemas agénticos",
-    headlineAccent: "que pasan de idea a producción.",
+    badge: "Disponible · Fullstack TypeScript & AI Engineering",
+    headlineTop: "Software en producción,",
+    headlineAccent: "de la interfaz al servidor.",
     subhead:
-      "Soy Daniel Martín. Diseño e implemento aplicaciones web interactivas en TypeScript, PostgreSQL y Docker, con flujos multi-agente gobernados por reglas deterministas, pruebas reales y despliegue en nube propia.",
-    proofs: [
-      {
-        label: "Clasificador determinista",
-        value: "476 casos",
-        detail: "Batería reproducible antes de invocar modelos",
-      },
-      {
-        label: "Multi-CLI sin drift",
-        value: "3 motores",
-        detail: "Antigravity, Claude Code y Codex en 1 fuente",
-      },
-      {
-        label: "Infraestructura real",
-        value: "Linux + Docker",
-        detail: "Coolify HTTPS (TimeTuck, OpenRep) + Tailscale",
-      },
-    ],
-    primaryCta: "Probar el clasificador en vivo",
-    primaryHref: "#demo",
-    sectionCta: "Ver productos",
-    sectionHref: "#productos",
-    secondaryCta: "Ver perfil en LinkedIn",
-    secondaryHref: "https://www.linkedin.com/in/dm-martin",
-  },
-  product: {
-    badge: "Build in Public · Micro-SaaS & Automatización Aplicada",
-    headlineTop: "Convierto fricción operativa",
-    headlineAccent: "en herramientas claras y útiles.",
-    subhead:
-      "Transformo flujos caóticos —captura, triaje, decisiones con aprobación humana y ejecución fiable— en interfaces limpias y micro-productos desplegables sin perder el control del coste ni de los datos.",
+      "Soy Daniel Martín. Construyo aplicaciones web en TypeScript, PostgreSQL e IA aplicada con pruebas reales y despliegue reproducible en Linux y Docker.",
+    tourSectionId: "para-contratarme",
     proofs: [
       {
         label: "Apps en vivo hoy",
         value: "TimeTuck · OpenRep",
-        detail: "Demos HTTPS desplegadas y evolutivas",
+        detail: "Desplegadas en HTTPS con datos reales y demos abiertas",
       },
       {
-        label: "Nuevo en preparación",
-        value: "TraceLane",
-        detail: "Multiterminal Multi-CLI con RouterEngine y worktrees",
+        label: "Stack extremo a extremo",
+        value: "TS · PG · Docker",
+        detail: "Next.js 16, React 19, PostgreSQL, Valkey y Linux",
       },
       {
-        label: "Control humano",
-        value: "Parada + Puerta",
-        detail: "Aprobación explícita y revisión cruzada",
+        label: "Calidad verificable",
+        value: "node:test · WCAG AA",
+        detail: "Pruebas automáticas de dominio, cifrado y contraste",
       },
     ],
-    primaryCta: "Explorar productos y ecosistema",
+    primaryCta: "Ver productos en vivo",
     primaryHref: "#productos",
-    sectionCta: "Probar la demo",
-    sectionHref: "#demo",
-    secondaryCta: "Ver repos en GitHub",
+    sectionCta: "Cómo trabajo",
+    sectionHref: "#servicios",
+    secondaryCta: "LinkedIn",
+    secondaryHref: "https://www.linkedin.com/in/dm-martin",
+  },
+  freelance: {
+    badge: "Freelance · Automatización, IA y Web a medida",
+    headlineTop: "Menos fricción operativa,",
+    headlineAccent: "sin depender de nadie.",
+    subhead:
+      "Automatizo procesos repetitivos con n8n y APIs, integro herramientas con IA bajo control y construyo aplicaciones web por hitos cerrados.",
+    tourSectionId: "servicios-freelance",
+    proofs: [
+      {
+        label: "Inicio sin riesgo",
+        value: "Diagnóstico gratuito",
+        detail: "Vemos qué compensa automatizar y qué no antes de empezar",
+      },
+      {
+        label: "Alcance transparente",
+        value: "Presupuesto cerrado",
+        detail: "Propuesta por escrito sin bolsas opacas ni sorpresas",
+      },
+      {
+        label: "Entrega sin ataduras",
+        value: "Pago por hitos",
+        detail: "Cada bloque se valida en vivo y el código queda 100 % tuyo",
+      },
+    ],
+    primaryCta: "Ver servicios y pagos",
+    primaryHref: "#servicios",
+    sectionCta: "Diagnóstico en 3 clics",
+    sectionHref: "#embudo",
+    secondaryCta: "Escribir por LinkedIn",
+    secondaryHref: "https://www.linkedin.com/in/dm-martin",
+  },
+  product: {
+    badge: "Productos propios · Build in Public",
+    headlineTop: "Convierto ideas útiles",
+    headlineAccent: "en aplicaciones reales.",
+    subhead:
+      "No me quedo en demos teóricas: mantengo TimeTuck, OpenRep y el desarrollo de TraceLane sobre infraestructura propia en Linux y Docker.",
+    tourSectionId: "mis-productos",
+    proofs: [
+      {
+        label: "Desplegados en HTTPS",
+        value: "TimeTuck · OpenRep",
+        detail: "Agenda IANA/Google Calendar y mapa muscular SVG propio",
+      },
+      {
+        label: "Orquestación multi-CLI",
+        value: "TraceLane · Fase A",
+        detail: "Extraído de mi laboratorio MisioNero para uso abierto",
+      },
+      {
+        label: "Nube propia ARM64",
+        value: "Coolify + Tailscale",
+        detail: "Contenedores standalone, PostgreSQL y Valkey aislados",
+      },
+    ],
+    primaryCta: "Explorar productos",
+    primaryHref: "#productos",
+    sectionCta: "Laboratorio TraceLane",
+    sectionHref: "#laboratorio",
+    secondaryCta: "GitHub @3r313u5",
     secondaryHref: "https://github.com/3r313u5",
   },
 };

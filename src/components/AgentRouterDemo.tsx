@@ -50,12 +50,20 @@ const DIMENSION_TONE: Record<Dimension, string> = {
   Intención: "text-sky-300",
 };
 
+interface AgentRouterDemoProps {
+  embedded?: boolean;
+  onExploreProducts?: () => void;
+}
+
 /**
  * Mini-demo viva del clasificador determinista. La decisión se calcula con la función
  * pura `classify` (también en el servidor, así el primer render ya trae un resultado);
  * la latencia solo existe en el cliente y se mide en cada evaluación.
  */
-export function AgentRouterDemo() {
+export function AgentRouterDemo({
+  embedded = false,
+  onExploreProducts,
+}: AgentRouterDemoProps = {}) {
   const [text, setText] = useState(PRESETS[0].text);
   const [latency, setLatency] = useState<Latency | null>(null);
   const [approved, setApproved] = useState(false);
@@ -74,15 +82,24 @@ export function AgentRouterDemo() {
   }, []);
 
   const lane = decision?.lane ?? null;
+  const headingId = embedded ? "demo-embebida-titulo" : "demo-titulo";
 
   return (
-    <section id="demo" aria-labelledby="demo-titulo" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
-      <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+    <section
+      id={embedded ? undefined : "demo"}
+      aria-labelledby={headingId}
+      className={
+        embedded
+          ? "w-full py-2"
+          : "mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24"
+      }
+    >
+      <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
           <span className="font-mono text-xs uppercase tracking-widest text-amber-300">
             Demo en vivo · sin modelos
           </span>
-          <h2 id="demo-titulo" className="mt-2 text-3xl font-bold text-white sm:text-4xl">
+          <h2 id={headingId} className="mt-2 text-2xl font-bold text-white sm:text-3xl">
             Clasifica una petición antes de gastar un token
           </h2>
         </div>
@@ -297,12 +314,22 @@ export function AgentRouterDemo() {
             Embeddings ONNX en ARM64 &lt; 25 ms + desempate opcional), matriz 0–100 y puerta cruzada
             estricta.
           </p>
-          <a
-            href="#productos"
-            className="inline-flex shrink-0 items-center self-start rounded-full border border-sky-400/35 bg-sky-400/10 px-3.5 py-1.5 font-mono text-xs font-semibold text-sky-200 hover:border-sky-400/60 hover:bg-sky-400/20 sm:self-auto"
-          >
-            Ver TraceLane ↓
-          </a>
+          {onExploreProducts ? (
+            <button
+              type="button"
+              onClick={onExploreProducts}
+              className="inline-flex shrink-0 cursor-pointer items-center self-start rounded-full border border-sky-400/35 bg-sky-400/10 px-3.5 py-1.5 font-mono text-xs font-semibold text-sky-200 hover:border-sky-400/60 hover:bg-sky-400/20 sm:self-auto"
+            >
+              Ver TraceLane →
+            </button>
+          ) : (
+            <a
+              href="#productos"
+              className="inline-flex shrink-0 items-center self-start rounded-full border border-sky-400/35 bg-sky-400/10 px-3.5 py-1.5 font-mono text-xs font-semibold text-sky-200 hover:border-sky-400/60 hover:bg-sky-400/20 sm:self-auto"
+            >
+              Ver TraceLane ↓
+            </a>
+          )}
         </div>
       </div>
     </section>

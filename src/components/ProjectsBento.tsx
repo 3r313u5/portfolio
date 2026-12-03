@@ -17,9 +17,14 @@ const TONE_BADGE: Record<ProjectCard["statusTone"], string> = {
 interface ProjectsBentoProps {
   repos: PublicRepo[];
   githubLive: boolean;
+  embedded?: boolean;
 }
 
-export function ProjectsBento({ repos, githubLive }: ProjectsBentoProps) {
+export function ProjectsBento({
+  repos,
+  githubLive,
+  embedded = false,
+}: ProjectsBentoProps) {
   const [selected, setSelected] = useState<ProjectCard | null>(null);
 
   useEffect(() => {
@@ -32,13 +37,20 @@ export function ProjectsBento({ repos, githubLive }: ProjectsBentoProps) {
   }, [selected]);
 
   return (
-    <section id="proyectos" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
-      <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+    <section
+      id={embedded ? undefined : "proyectos"}
+      className={
+        embedded
+          ? "w-full py-2"
+          : "mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24"
+      }
+    >
+      <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
           <span className="font-mono text-xs uppercase tracking-widest text-rose-300">
             Sistemas internos · tooling e infraestructura
           </span>
-          <h2 className="mt-2 text-3xl font-bold text-white sm:text-4xl">
+          <h2 className="mt-2 text-2xl font-bold text-white sm:text-3xl">
             Núcleo operativo, automatización y nube propia
           </h2>
         </div>
@@ -231,7 +243,7 @@ export function ProjectsBento({ repos, githubLive }: ProjectsBentoProps) {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 12 }}
               onClick={(e) => e.stopPropagation()}
-              className="glass-panel relative w-full max-w-xl rounded-3xl p-6 sm:p-8"
+              className="tour-popover relative w-full max-w-xl rounded-3xl p-6 sm:p-8"
             >
               <button
                 type="button"
