@@ -42,8 +42,8 @@ export function ProductsShowcase({
     [products, selectedId]
   );
 
-  const productIdSet = useMemo(
-    () => new Set(products.map((p) => p.id)),
+  const productPhases = useMemo(
+    () => new Map(products.map((product) => [product.id, product.phase])),
     [products]
   );
 
@@ -235,7 +235,7 @@ export function ProductsShowcase({
       {/* Esquema interactivo del ecosistema */}
       <EcosystemDiagram
         onSelectProduct={(id) => setSelectedId(id)}
-        availableProductIds={productIdSet}
+        productPhases={productPhases}
       />
 
       {/* Modal de detalle del producto */}

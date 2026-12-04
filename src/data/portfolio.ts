@@ -515,7 +515,7 @@ export const ECOSYSTEM_NODES: EcosystemNode[] = [
     id: "timetuck",
     productId: "timetuck",
     label: "TimeTuck",
-    badge: "Fase 2A en vivo · Google Calendar bidireccional",
+    badge: "Planificación y seguimiento del tiempo en vivo",
     role: "Agenda determinista IANA/DST y ámbitos de vida",
     accent: "emerald",
     detail:

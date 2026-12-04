@@ -37,29 +37,32 @@ const NODE_ACCENT: Record<
 
 interface EcosystemDiagramProps {
   onSelectProduct?: (productId: string) => void;
-  availableProductIds?: ReadonlySet<string>;
+  productPhases?: ReadonlyMap<string, string>;
 }
 
 export function EcosystemDiagram({
   onSelectProduct,
-  availableProductIds,
+  productPhases,
 }: EcosystemDiagramProps) {
   const [selectedId, setSelectedId] = useState<EcosystemNodeId>("timetuck");
 
-  const active =
-    ECOSYSTEM_NODES.find((node) => node.id === selectedId) ?? ECOSYSTEM_NODES[0];
+  const nodes = ECOSYSTEM_NODES.map((node) => {
+    const phase = node.productId ? productPhases?.get(node.productId) : undefined;
+    return phase ? { ...node, badge: phase } : node;
+  });
+  const active = nodes.find((node) => node.id === selectedId) ?? nodes[0];
   const style = NODE_ACCENT[active.accent];
 
-  const openrep = ECOSYSTEM_NODES.find((n) => n.id === "openrep")!;
-  const timetuck = ECOSYSTEM_NODES.find((n) => n.id === "timetuck")!;
-  const misionero = ECOSYSTEM_NODES.find((n) => n.id === "misionero")!;
-  const tracelane = ECOSYSTEM_NODES.find((n) => n.id === "tracelane")!;
-  const infra = ECOSYSTEM_NODES.find((n) => n.id === "infra")!;
+  const openrep = nodes.find((n) => n.id === "openrep")!;
+  const timetuck = nodes.find((n) => n.id === "timetuck")!;
+  const misionero = nodes.find((n) => n.id === "misionero")!;
+  const tracelane = nodes.find((n) => n.id === "tracelane")!;
+  const infra = nodes.find((n) => n.id === "infra")!;
 
   const canOpenProduct =
     Boolean(active.productId) &&
     Boolean(onSelectProduct) &&
-    (!availableProductIds || availableProductIds.has(active.productId!));
+    (!productPhases || productPhases.has(active.productId!));
 
   const relatedLinks = ECOSYSTEM_LINKS.filter(
     (link) =>
