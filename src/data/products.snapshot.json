@@ -96,26 +96,26 @@
     "order": 3,
     "featured": true,
     "title": "TraceLane",
-    "subtitle": "Multiterminal visual multi-CLI",
-    "tagline": "Orquestación visual para Claude Code y Codex con enrutado en 3 capas, worktrees y puerta cruzada",
+    "subtitle": "Motor de enrutado multiagente",
+    "tagline": "Una matriz compartida con Orca para elegir modelo, esfuerzo y revisión cruzada",
     "category": "AI Engineering · Developer Tooling",
-    "phase": "Fase A en curso (monorepo y protocolo)",
-    "status": "En desarrollo · Fase A",
+    "phase": "Prototipo autoalojable en pausa · 5 de 6 hitos",
+    "status": "Semilla en uso en Orca",
     "statusTone": "violet",
     "visual": "tracelane",
-    "summary": "Terminal visual bidireccional con PWA en Next.js y Runner local en 1 comando (sin puertos entrantes) que conecta suscripciones locales de Claude Code y Codex mediante un motor RouterEngine en 3 capas, aislamiento automático en git worktrees y puerta cruzada estricta entre proveedores.",
+    "summary": "Motor de enrutado que selecciona modelo, esfuerzo y auditor según la tarea y los proveedores disponibles. Su matriz Semilla v2 alimenta la selección de agentes en Orca. El proyecto conserva un prototipo autoalojable con sesiones de Claude Code y Codex, diffs por encargo y aislamiento en git worktrees.",
     "liveNow": [
-      "Fase 0 cerrada y Parada de Plan de Fase A aprobada tras 5 revisiones adversariales.",
-      "Hito 1 de Fase A en marcha: esqueleto del monorepo, contratos Zod de protocolo/transporte HTTP del Runner y datos base de Embeddings ONNX."
+      "La skill orquestador-orca consulta la matriz que genera TraceLane, con tablas para Claude, Codex y Antigravity (Gemini) y para Claude y Codex.",
+      "Selección verificada en Orca para Código Estándar, Código Máximo y Frontend Estándar.",
+      "El prototipo ejecuta sesiones reales de Claude Code y Codex, muestra diffs por encargo y aísla escritores en git worktrees."
     ],
     "nextUp": [
-      "Fase A: Control Plane PWA (Next.js + PostgreSQL + Valkey), Runner npx saliente con emparejado en 1 comando, worktrees automáticos y RouterEngine completo (reglas 0 ms + Embeddings ONNX en ARM64 < 25 ms + matriz 0–100 + simulador).",
-      "Fase B (frontera desacoplada): ejecución Cloud API/BYOK con créditos y empaquetado opcional de escritorio en Tauri."
+      "Exponer el motor mediante un comando local que recomiende ejecutor, auditor y relevo por cuota para cada encargo de Orca."
     ],
     "highlights": [
-      "Puerta cruzada estricta sin autoauditoría: audita otro proveedor en solo lectura o avisa «Sin puerta cruzada» si falta segundo proveedor/cuota.",
-      "Aislamiento Git por rol: lectura en read-only, 1 escritor directo y 2+ escritores en git worktrees automáticos con visor de diff.",
-      "Relevo automático ante cuota agotada en 2 pasos (intra-proveedor y salto al candidato Pareto #2 recalculando auditor)."
+      "Una sola matriz generada por el motor para TraceLane y Orca, con el esfuerzo de cada modelo y la política de revisión.",
+      "La revisión cruzada excluye a todos los proveedores que hayan editado el encargo.",
+      "El motor busca primero un relevo dentro del mismo proveedor. Si cambia de proveedor, recalcula el auditor."
     ],
     "stack": [
       "Next.js",
@@ -125,11 +125,11 @@
       "ONNX Embeddings",
       "Git Worktrees"
     ],
-    "ecosystemRole": "Producto autónomo y autoalojable nacido de extraer de MisioNero y Multi-CLI Sync su motor de enrutado, worktrees y puerta cruzada sin dependencias personales.",
+    "ecosystemRole": "Aporta a Orca la matriz de decisión de modelo, esfuerzo y auditoría cruzada, a partir del motor extraído de MisioNero y Multi-CLI Sync.",
     "connectsTo": [
       "misionero-v2",
       "agent-skills"
     ],
-    "liveHint": "Repo local inicializado · Sin demo ni remoto público aún"
+    "liveHint": "Uso local en Orca · Repositorio privado"
   }
 ]
