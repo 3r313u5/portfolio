@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 
+import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -162,6 +163,23 @@ function renderProfileProductsBlock(products) {
   return lines.join("\n");
 }
 
+function isLinkedWorktree(directory) {
+  const gitFile = path.join(directory, ".git");
+  if (!fs.statSync(gitFile, { throwIfNoEntry: false })?.isFile()) return false;
+
+  const env = { ...process.env };
+  delete env.GIT_COMMON_DIR;
+  const { status, stdout } = spawnSync(
+    "git",
+    ["--git-dir", gitFile, "rev-parse", "--path-format=absolute", "--git-dir", "--git-common-dir"],
+    { encoding: "utf8", env }
+  );
+  if (status !== 0) return false;
+
+  const [gitDir, commonDir] = stdout.split(/\r?\n/);
+  return Boolean(gitDir && commonDir && gitDir !== commonDir);
+}
+
 function main() {
   const args = process.argv.slice(2);
   let scanRoot = path.resolve(PORTFOLIO_DIR, "..");
@@ -188,8 +206,9 @@ function main() {
   const manifestPaths = [];
   for (const entry of entries) {
     if (!entry.isDirectory()) continue;
-    const candidate = path.join(scanRoot, entry.name, "portfolio.manifest.json");
-    if (fs.existsSync(candidate)) {
+    const directory = path.join(scanRoot, entry.name);
+    const candidate = path.join(directory, "portfolio.manifest.json");
+    if (fs.existsSync(candidate) && !isLinkedWorktree(directory)) {
       manifestPaths.push(candidate);
     }
   }
