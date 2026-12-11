@@ -10,6 +10,7 @@ import { SOCIAL_LINKS } from "@/data/portfolio";
 /** Secciones de la página, en el orden en que se recorren en vertical. */
 const NAV_ITEMS = [
   { id: "inicio", label: "Inicio" },
+  { id: "trayectoria", label: "Trayectoria" },
   { id: "servicios", label: "Servicios" },
   { id: "productos", label: "Productos" },
   { id: "laboratorio", label: "Laboratorio" },
@@ -92,7 +93,7 @@ export function Navbar() {
               <Sparkles aria-hidden className="h-3.5 w-3.5" />
             </span>
             <span>Daniel Martín</span>
-            <span className="hidden rounded-full border border-white/10 bg-white/5 px-2 py-0.5 font-mono text-[11px] text-sky-300 xl:inline-block">
+            <span className="hidden rounded-full border border-white/10 bg-white/5 px-2 py-0.5 font-mono text-[11px] text-sky-300 2xl:inline-block">
               @3r313u5
             </span>
           </a>
@@ -105,7 +106,7 @@ export function Navbar() {
                   <a
                     href={`#${item.id}`}
                     aria-current={active ? "location" : undefined}
-                    className={`whitespace-nowrap rounded-full px-2 py-1.5 text-[13px] font-medium transition-colors hover:text-white xl:px-2.5 xl:text-sm ${
+                    className={`whitespace-nowrap rounded-full px-2 py-1.5 text-[13px] font-medium transition-colors hover:text-white ${
                       active ? "bg-white/10 text-white" : "text-slate-300"
                     }`}
                   >

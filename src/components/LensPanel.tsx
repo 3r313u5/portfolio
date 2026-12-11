@@ -103,7 +103,7 @@ export function LensCopy({ lens, headingId }: { lens: LensMode; headingId: strin
       >
         <h1
           id={headingId}
-          className="font-display text-3xl font-bold leading-[1.06] tracking-tight text-fg sm:text-4xl xl:text-5xl"
+          className="font-display text-3xl font-bold leading-[1.08] tracking-tight text-fg text-balance sm:text-4xl xl:text-[2.65rem]"
         >
           {content.headlineTop}{" "}
           <span className="bg-gradient-to-r from-sky-300 via-violet-300 to-rose-300 bg-clip-text text-transparent">

@@ -21,13 +21,13 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Daniel Martín · Fullstack TypeScript & AI Systems",
+  title: "Daniel Martín · Automatización con IA y Claude Code",
   description:
-    "Portfolio interactivo de Daniel Martín: sistemas agénticos deterministas, desarrollo fullstack en TypeScript/PostgreSQL e infraestructura self-hosted en Linux y Docker.",
+    "Construyo software con IA y sé lo que cuesta conseguir un cliente. Trabajo con Claude Code en la terminal y pruebo lo que genera antes de publicarlo: TimeTuck y OpenRep están en producción.",
   openGraph: {
-    title: "Daniel Martín · Fullstack TypeScript & AI Systems",
+    title: "Daniel Martín · Automatización con IA y Claude Code",
     description:
-      "Sistemas agénticos con control humano, aplicaciones web interactivas y despliegue self-hosted.",
+      "Construyo software con IA. Y sé lo que cuesta conseguir un cliente. TimeTuck y OpenRep en producción; antes capté y atendí clientes en mis propios proyectos.",
     type: "website",
     locale: "es_ES",
   },

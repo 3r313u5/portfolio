@@ -184,11 +184,11 @@ export interface HeroLensContent {
 
 export const HERO_LENS: Record<LensMode, HeroLensContent> = {
   recruiter: {
-    badge: "Disponible · Fullstack TypeScript & AI Engineering",
-    headlineTop: "Software en producción,",
-    headlineAccent: "de la interfaz al servidor.",
+    badge: "Disponible · Automatización con IA y Claude Code",
+    headlineTop: "Construyo software con IA.",
+    headlineAccent: "Y sé lo que cuesta conseguir un cliente.",
     subhead:
-      "Soy Daniel Martín. Construyo aplicaciones web en TypeScript, PostgreSQL e IA aplicada con pruebas reales y despliegue reproducible en Linux y Docker.",
+      "Soy Daniel Martín. Trabajo con Claude Code en la terminal y pruebo lo que genera antes de publicarlo: TimeTuck y OpenRep están en producción. Antes capté y atendí clientes en mis propios proyectos, como la academia de ciencias que llevé siete años.",
     tourSectionId: "para-contratarme",
     proofs: [
       {
@@ -277,6 +277,59 @@ export const HERO_LENS: Record<LensMode, HeroLensContent> = {
     secondaryHref: "https://github.com/3r313u5",
   },
 };
+
+// ───────────────────────── Trayectoria («De dónde vengo») ─────────────────────────
+
+export interface TrajectoryEntry {
+  id: string;
+  period: string;
+  title: string;
+  description: string;
+  current?: boolean;
+}
+
+export const TRAJECTORY_SECTION = {
+  kicker: "Trayectoria",
+  title: "De dónde vengo",
+} as const;
+
+export const TRAJECTORY_ENTRIES: TrajectoryEntry[] = [
+  {
+    id: "ia-2024",
+    period: "2024 – hoy",
+    title: "De usar la IA a construir con ella",
+    description:
+      "Me formé en programación y en desarrollo con agentes de IA. En 2026 publiqué TimeTuck y OpenRep y monté MisioNero, mi sistema de agentes con aprobación humana.",
+    current: true,
+  },
+  {
+    id: "academia-2017",
+    period: "2017 – 2024",
+    title: "Mi academia de ciencias",
+    description:
+      "Clases particulares hasta Bachillerato. Los alumnos llegaban sobre todo por recomendación. Entre 2020 y 2023, además, trading e inversión en criptoactivos por cuenta propia.",
+  },
+  {
+    id: "puerta-fria-2015",
+    period: "2015 – 2016",
+    title: "Venta a puerta fría",
+    description: "Seguros para Nortehispana.",
+  },
+  {
+    id: "befreebefit-2013",
+    period: "2013 – 2015",
+    title: "BeFreeBeFit, mi primer proyecto propio",
+    description:
+      "Entrenamiento personal y nutrición deportiva. Hice la web, capté clientes por redes sociales y referidos y los atendí online y por teléfono.",
+  },
+  {
+    id: "publico-2011",
+    period: "2011 – 2013",
+    title: "De cara al público",
+    description:
+      "Atención al cliente y venta en Hollister. Jefe de relaciones públicas en TheClubVlc, con cinco personas a cargo.",
+  },
+];
 
 export interface ArchitectureNode {
   id: string;
