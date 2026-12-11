@@ -153,6 +153,7 @@ describe("evaluateFunnel (embudo determinista sin LLM)", () => {
     assert.equal(hiring.doorId, "empleo");
     assert.equal(hiring.primaryChannelHref, VERIFIED_CHANNELS.linkedin);
     assert.equal(hiring.recommendedSectionId, "para-contratarme");
+    assert.ok(hiring.outreachMessage.includes("un puesto de automatización con IA"));
 
     const auto = evaluateFunnel({
       profile: "freelance",

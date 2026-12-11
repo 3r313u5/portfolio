@@ -86,7 +86,7 @@ export const TOUR_CATEGORIES: TourCategory[] = [
   {
     id: "empleo",
     label: "Empleo",
-    summary: "Perfil Fullstack TypeScript e IA con productos reales en producción.",
+    summary: "Automatización con IA y Claude Code, con productos en producción.",
   },
   {
     id: "freelance",
@@ -117,7 +117,7 @@ export const TOUR_SECTIONS: TourSection[] = [
       {
         id: "presentacion-01",
         headline: "Construyo software que funciona de verdad",
-        caption: "Desarrollador Fullstack en TypeScript, datos e inteligencia artificial aplicada.",
+        caption: "Automatización con IA y Claude Code. Antes capté y atendí clientes en mis propios proyectos.",
         narration:
           "Hola, soy Daniel Martín. Diseño y programo aplicaciones web, automatizaciones y herramientas con inteligencia artificial pensadas para funcionar en el mundo real, no solo en una demo bonita.",
         highlights: ["Daniel Martín", "mundo real"],
@@ -167,7 +167,7 @@ export const TOUR_SECTIONS: TourSection[] = [
       {
         id: "cuatro-puertas-02",
         headline: "Puerta 01 · Incorporarme a tu equipo",
-        caption: "Roles Fullstack TypeScript, Node.js, PostgreSQL e ingeniería de producto con IA.",
+        caption: "Automatización con IA, Claude Code y software probado en producción.",
         narration:
           "Si buscas fichar talento técnico, aquí ves cómo diseña, prueba y despliega de punta a punta sin quedarse en la superficie.",
         highlights: ["talento técnico", "de punta a punta"],
@@ -252,7 +252,7 @@ export const TOUR_SECTIONS: TourSection[] = [
   {
     id: "para-contratarme",
     categoryId: "empleo",
-    title: "Si buscas perfil Fullstack & IA",
+    title: "Automatización con IA · Claude Code",
     shortTitle: "Empleo",
     sceneKind: "canvas",
     canvasScene: "empleo",
@@ -583,7 +583,7 @@ export const FOUR_DOORS: DoorCard[] = [
     id: "empleo",
     number: "01",
     title: "Contratarme",
-    subtitle: "Fullstack TypeScript · AI Engineering",
+    subtitle: "Automatización con IA · Claude Code",
     detail:
       "Incorporación a equipos de producto o ingeniería IA con dominio de Next.js, PostgreSQL, pruebas automáticas y Docker.",
     accent: "cyan",
@@ -735,7 +735,7 @@ export const FUNNEL_PROFILES: FunnelOption<FunnelProfileId>[] = [
   {
     id: "recruiter",
     label: "Recruiter / Tech Lead",
-    hint: "Busco perfil Fullstack TypeScript o AI Engineering para equipo.",
+    hint: "Busco perfil de automatización con IA y Claude Code para equipo.",
   },
   {
     id: "freelance",

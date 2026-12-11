@@ -1,6 +1,7 @@
 import { ReactiveBackdrop } from "@/components/ReactiveBackdrop";
 import { Navbar } from "@/components/Navbar";
 import { HeroSection } from "@/components/HeroSection";
+import { TrajectorySection } from "@/components/TrajectorySection";
 import { DoorsAndServicesSection } from "@/components/DoorsAndServicesSection";
 import { ProductsShowcase } from "@/components/ProductsShowcase";
 import { TraceLaneLabSection } from "@/components/TraceLaneLabSection";
@@ -22,6 +23,7 @@ export default async function Home() {
       <Navbar />
       <main>
         <HeroSection />
+        <TrajectorySection />
         <DoorsAndServicesSection />
         <ProductsShowcase
           products={catalog.products}

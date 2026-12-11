@@ -41,7 +41,7 @@ export function HeroSection() {
               <span className="font-display text-base font-semibold text-fg sm:text-lg">
                 Daniel Martín
               </span>
-              <span className="reel-label text-fg-soft">Fullstack TypeScript · IA</span>
+              <span className="reel-label text-fg-soft">Automatización con IA · Claude Code</span>
             </p>
 
             <LensSwitcher lens={lens} onChange={handleLensChange} />
@@ -71,11 +71,11 @@ export function HeroSection() {
 
       <div className="mt-6 flex flex-wrap items-center gap-4">
         <a
-          href="#servicios"
+          href="#trayectoria"
           className="reel-label inline-flex items-center gap-2 text-fg-soft transition-colors hover:text-fg"
         >
           <ArrowDown aria-hidden className="h-3.5 w-3.5" />
-          Cuatro puertas, freelance y pagos por hitos
+          De dónde vengo · trayectoria
         </a>
       </div>
     </section>

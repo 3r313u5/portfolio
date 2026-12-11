@@ -216,7 +216,7 @@ export function evaluateFunnel(answers: FunnelAnswers): FunnelRecommendation {
     return {
       doorId: "empleo",
       badge: "Puerta 01 · Contratación técnica",
-      title: "Perfil Fullstack TypeScript · AI Engineering",
+      title: "Perfil de automatización con IA · Claude Code",
       summary:
         "Autonomía de extremo a extremo: Next.js, TypeScript estricto, PostgreSQL, integración práctica de IA y despliegue en Docker y Linux.",
       nextStep:
@@ -225,7 +225,7 @@ export function evaluateFunnel(answers: FunnelAnswers): FunnelRecommendation {
       recommendedSectionLabel: "Ver sección Empleo en el tour",
       primaryChannelLabel: "Escribir por LinkedIn",
       primaryChannelHref: VERIFIED_CHANNELS.linkedin,
-      outreachMessage: `Hola Daniel, he revisado tu portfolio y tus aplicaciones en producción. ${timelineLine} y nos gustaría comentar contigo un puesto de Fullstack TypeScript / AI Engineering.`,
+      outreachMessage: `Hola Daniel, he revisado tu portfolio y tus aplicaciones en producción. ${timelineLine} y nos gustaría comentar contigo un puesto de automatización con IA.`,
     };
   }
 
@@ -249,7 +249,7 @@ export function evaluateFunnel(answers: FunnelAnswers): FunnelRecommendation {
   return {
     doorId: "freelance",
     badge: "Puerta 02 · Freelance (IA / App a medida)",
-    title: "Herramienta con IA controlada o aplicación web Fullstack",
+    title: "Herramienta con IA controlada o aplicación web a medida",
     summary:
       "Diagnóstico inicial gratuito para acotar alcance, presupuesto cerrado por escrito y entregas por hitos validados en entorno real.",
     nextStep:
