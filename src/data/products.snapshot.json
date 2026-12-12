@@ -98,25 +98,27 @@
     "featured": true,
     "title": "TraceLane",
     "subtitle": "Motor de enrutado multiagente",
-    "tagline": "Una matriz compartida con Orca para elegir modelo, esfuerzo y revisión cruzada",
+    "tagline": "Calidad primero para elegir modelo, esfuerzo y revisión cruzada, con la cuota de cada suscripción como desempate",
     "category": "AI Engineering · Developer Tooling",
     "phase": "Prototipo autoalojable en pausa · 5 de 6 hitos",
-    "status": "Semilla en uso en Orca",
+    "status": "Enrutado por calidad disponible mediante ruta",
     "statusTone": "violet",
     "visual": "tracelane",
-    "summary": "Motor de enrutado que selecciona modelo, esfuerzo y auditor según la tarea y los proveedores disponibles. Su matriz Semilla v2 alimenta la selección de agentes en Orca. El proyecto conserva un prototipo autoalojable con sesiones de Claude Code y Codex, diffs por encargo y aislamiento en git worktrees.",
+    "summary": "Motor de enrutado que elige modelo, esfuerzo y revisor según la tarea con una sola política: gana la mayor calidad, y el consumo de cuota de cada suscripción solo desempata. Se consulta con el comando local ruta, con las cuotas del momento; Orca lo utiliza una vez actualizada la copia principal y activada por separado la nueva skill orquestador-orca. Todavía decide con notas estimadas, sin mediciones propias. El proyecto conserva un prototipo autoalojable con sesiones de Claude Code y Codex, diffs por encargo y aislamiento en git worktrees.",
     "liveNow": [
-      "La skill orquestador-orca consulta la matriz que genera TraceLane, con tablas para Claude, Codex y Antigravity (Gemini) y para Claude y Codex.",
-      "Selección verificada en Orca para Código Estándar, Código Máximo y Frontend Estándar.",
+      "El comando local ruta da el ejecutor con las cuotas del momento y, al lanzar la revisión, un revisor de un proveedor que no haya editado.",
+      "Una política única de calidad primero, sin modos: el consumo de cuota solo desempata y una bolsa al 95 % de uso deja de elegirse.",
+      "Matriz exportada en tres tablas por complejidad, catálogo de los modelos que Orca puede lanzar y registro de encargos sin texto libre.",
       "El prototipo ejecuta sesiones reales de Claude Code y Codex, muestra diffs por encargo y aísla escritores en git worktrees."
     ],
     "nextUp": [
-      "Exponer el motor mediante un comando local que recomiende ejecutor, auditor y relevo por cuota para cada encargo de Orca."
+      "Sonda atendida de 8 procesos como mucho para saber si la cuota de Claude se puede leer sola y si Orca respeta el esfuerzo xhigh de Neon.",
+      "Banco de pruebas propio, con su plan y su aprobación, para medir la calidad en código; hasta entonces las tablas usan notas estimadas."
     ],
     "highlights": [
-      "Una sola matriz generada por el motor para TraceLane y Orca, con el esfuerzo de cada modelo y la política de revisión.",
+      "Calidad primero: ninguna candidata con menos calidad gana por gastar menos cuota.",
       "La revisión cruzada excluye a todos los proveedores que hayan editado el encargo.",
-      "El motor busca primero un relevo dentro del mismo proveedor. Si cambia de proveedor, recalcula el auditor."
+      "El relevo por cuota pasa a la mejor candidata que quede, del mismo proveedor solo si iguala su calidad, y vuelve a comprobar el revisor."
     ],
     "stack": [
       "Next.js",
@@ -126,7 +128,7 @@
       "ONNX Embeddings",
       "Git Worktrees"
     ],
-    "ecosystemRole": "Aporta a Orca la matriz de decisión de modelo, esfuerzo y auditoría cruzada, a partir del motor extraído de MisioNero y Multi-CLI Sync.",
+    "ecosystemRole": "Aporta a Orca el comando ruta y la matriz de decisión de modelo, esfuerzo y revisión cruzada, a partir del motor extraído de MisioNero y Multi-CLI Sync.",
     "connectsTo": [
       "misionero-v2",
       "agent-skills"
