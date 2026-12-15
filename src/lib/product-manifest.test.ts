@@ -83,7 +83,7 @@ describe("mergeProductsCatalog", () => {
     assert.equal(merged.length, baseline.length);
     assert.deepEqual(
       merged.map((p) => p.id),
-      ["timetuck", "openrep", "tracelane"]
+      ["timetuck", "openrep", "tracelane", "misionero-demo"]
     );
     for (const item of merged) {
       assert.equal(item.dataSource, "snapshot");

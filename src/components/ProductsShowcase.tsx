@@ -95,7 +95,7 @@ export function ProductsShowcase({
             </span>
           </div>
           <h2 id={headingId} className="mt-2 text-2xl font-bold text-white sm:text-3xl">
-            TimeTuck, OpenRep y TraceLane
+            TimeTuck, OpenRep, TraceLane y MisioNero
           </h2>
         </div>
         <p className="max-w-md text-sm text-slate-300">

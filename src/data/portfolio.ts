@@ -456,21 +456,21 @@ export interface ProjectCard {
 export const CURATED_PROJECTS: ProjectCard[] = [
   {
     id: "misionero-v2",
-    title: "MisioNero · Workbench & Núcleo v2",
-    tagline: "Sistema operativo agéntico con clasificación determinista y control humano",
-    status: "Privado · En evolución v2",
+    title: "MisioNero · Laboratorio privado",
+    tagline: "Clasificación de tareas y supervisión humana de los agentes",
+    status: "Uso interno",
     statusTone: "violet",
     span: "normal",
     category: "AI Engineering · Fullstack",
     summary:
-      "Plataforma personal que convierte peticiones complejas en planes verificables, ejecuciones paralelas por carril y entregables auditados. Sus piezas de enrutado, worktrees y puerta cruzada han dado origen al diseño desacoplado de TraceLane.",
+      "Aquí pruebo cómo repartir tareas entre agentes y revisar sus resultados. La demo pública de reservas y agenda es un proyecto independiente con datos ficticios.",
     highlights: [
       "Clasificador determinista cubierto por 476 casos de prueba reproducibles.",
       "Verificador automático de fronteras entre áreas (666 ficheros auditados).",
       "Revisión cruzada entre proveedores distintos con límite de 2 rondas.",
     ],
     stack: ["TypeScript", "Next.js", "PostgreSQL", "AI SDK", "pg-boss"],
-    liveHint: "Zona privada (Tailscale) · Origen conceptual de TraceLane",
+    liveHint: "Sin acceso público · Origen de TraceLane",
   },
   {
     id: "agent-skills",
