@@ -166,7 +166,10 @@ export function InlineTourPlayer() {
       }
     };
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setMenuOpen(false);
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        menuWrapRef.current?.querySelector("button")?.focus({ preventScroll: true });
+      }
     };
     window.addEventListener("pointerdown", onPointerDown);
     window.addEventListener("keydown", onKeyDown);
@@ -258,7 +261,7 @@ export function InlineTourPlayer() {
           </button>
 
           {menuOpen && (
-            <div className="tour-popover absolute left-0 top-full z-50 mt-2 w-72 rounded-2xl p-2">
+            <div className="tour-popover absolute left-0 top-full z-50 mt-2 max-h-[60svh] w-72 max-w-[calc(100vw-4rem)] overflow-y-auto rounded-2xl p-2 wrap-anywhere">
               <div className="border-b border-white/10 px-3 pb-1.5 pt-1 font-mono text-[10px] uppercase tracking-wider text-slate-300">
                 Escenas del recorrido interactivo
               </div>
@@ -363,7 +366,7 @@ export function InlineTourPlayer() {
         </p>
 
         <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
-          <div className="flex items-center gap-1.5">
+          <div className="flex flex-wrap items-center gap-1.5">
             <button
               type="button"
               onClick={handlePrev}
@@ -381,7 +384,7 @@ export function InlineTourPlayer() {
                 setAudioNotice(null);
                 setIsPlaying((v) => !v);
               }}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-950 transition-colors hover:bg-sky-100"
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-950 transition-[background-color] hover:bg-sky-100 focus:outline-2 focus:outline-offset-3 focus:outline-(--focus-ring)"
             >
               {isPlaying ? (
                 <>

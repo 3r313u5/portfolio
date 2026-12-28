@@ -204,6 +204,81 @@ html[data-theme="light"] {
   line-height: 1.1;
 }
 
+@layer components {
+  .portfolio-section {
+    @apply mx-auto max-w-6xl scroll-mt-6 px-4 py-16 wrap-anywhere sm:px-6 sm:py-20;
+  }
+
+  .section-title {
+    @apply mt-2 font-bold text-balance text-fg;
+    font-size: clamp(2rem, 1.4rem + 2.2vw, 2.875rem);
+    line-height: 1.08;
+    letter-spacing: -0.04em;
+  }
+
+  .section-choice {
+    @apply inline-flex min-h-11 cursor-pointer items-center border-b-2 border-transparent py-2 text-left text-sm font-semibold text-slate-300 transition-colors hover:text-fg;
+  }
+  .section-choice:is([aria-selected="true"], [aria-pressed="true"]) {
+    @apply border-sky-300 text-sky-300;
+  }
+  .selection-mark[aria-pressed="true"] {
+    @apply ring-2 ring-sky-300 ring-inset;
+  }
+  .selection-mark[aria-pressed="true"]:not(:has(span)) {
+    @apply underline decoration-2 underline-offset-4;
+  }
+
+  .action-primary, .action-secondary, .action-link, .dialog-close {
+    @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold transition-[background-color,border-color,color];
+  }
+  .action-primary {
+    @apply bg-sky-300 font-bold text-slate-950 hover:bg-sky-200;
+  }
+  .action-secondary, .dialog-close {
+    @apply border border-white/25 text-fg hover:bg-white/10;
+  }
+  .action-link {
+    @apply px-1 text-sky-300 underline-offset-4 hover:text-sky-200 hover:underline;
+  }
+  .dialog-close {
+    @apply absolute top-4 right-4 size-11 p-0;
+  }
+}
+
+/* El acceso rápido comparte la banda de navegación al desplazarse. */
+.funnel-docked {
+  top: 1.25rem;
+  right: max(1rem, (100% - 69rem) / 2);
+  width: 2.75rem;
+  height: 2.75rem;
+  background: var(--color-sky-300);
+}
+.funnel-docked span {
+  @apply sr-only;
+}
+body:has(.funnel-docked) .glass-pill-nav {
+  margin-right: 3.25rem;
+}
+
+#contacto {
+  scroll-margin-top: 1.5rem;
+}
+
+:where(.portfolio-section, #canales, .tour-view) :is(a, button, textarea, select) {
+  scroll-margin-block: 6rem;
+}
+
+@media (max-height: 28rem) {
+  .tour-view > header, .tour-view > footer {
+    position: static;
+  }
+}
+
+html:has(dialog:modal) {
+  overflow: hidden;
+}
+
 /* ───────── Monitor del recorrido ───────── */
 
 /* Marcas de registro en las esquinas del monitor. */

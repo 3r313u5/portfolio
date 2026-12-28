@@ -90,29 +90,29 @@ export function AgentRouterDemo({
       aria-labelledby={headingId}
       className={
         embedded
-          ? "w-full py-2"
-          : "mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24"
+          ? "@container w-full py-2 wrap-anywhere"
+          : "portfolio-section"
       }
     >
-      <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      <div className="mb-8 flex flex-col justify-between gap-5 @4xl:flex-row @4xl:items-end">
         <div>
-          <span className="font-mono text-xs uppercase tracking-widest text-amber-300">
+          <span className="reel-label text-sky-300">
             Demo en vivo · sin modelos
           </span>
           <h2 id={headingId} className="mt-2 text-2xl font-bold text-white sm:text-3xl">
             Clasifica una petición antes de gastar un token
           </h2>
         </div>
-        <p className="max-w-md text-sm text-slate-300">
+        <p className="max-w-md text-sm leading-relaxed text-slate-300">
           Versión reducida del clasificador determinista: {RULE_COUNT} reglas puras en
           TypeScript que se ejecutan en tu navegador. Elige un ejemplo o escribe tu
           propia petición.
         </p>
       </div>
 
-      <div className="glass-panel grid gap-8 rounded-3xl p-5 sm:p-8 lg:grid-cols-12">
+      <div className="grid gap-6 border-y border-white/15 py-6 @4xl:grid-cols-12">
         {/* Entrada */}
-        <div className="lg:col-span-5">
+        <div className="@4xl:col-span-5">
           <div role="group" aria-label="Peticiones de ejemplo" className="flex flex-wrap gap-2">
             {PRESETS.map((preset) => {
               const on = text === preset.text;
@@ -122,9 +122,9 @@ export function AgentRouterDemo({
                   type="button"
                   aria-pressed={on}
                   onClick={() => evaluate(preset.text)}
-                  className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors sm:text-sm ${
+                  className={`selection-mark min-h-11 cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors sm:text-sm ${
                     on
-                      ? "bg-white text-slate-950 shadow-lg shadow-white/10"
+                      ? "bg-sky-300 text-slate-950"
                       : "glass-pill text-slate-300 hover:text-white"
                   }`}
                 >
@@ -157,7 +157,7 @@ export function AgentRouterDemo({
         </div>
 
         {/* Resultado */}
-        <div className="lg:col-span-7">
+        <div className="@4xl:col-span-7">
           {lane === null || decision === null ? (
             <p
               role="status"
@@ -179,7 +179,7 @@ export function AgentRouterDemo({
                 <span className="basis-full text-sm text-slate-200">{lane.summary}</span>
               </div>
 
-              <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+              <dl className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,7.25rem),1fr))] gap-2">
                 <Fact label="Autor" value={lane.author} />
                 <Fact
                   label="Revisor cruzado"
@@ -191,12 +191,12 @@ export function AgentRouterDemo({
                   value={lane.humanStop ? "Sí" : "No"}
                   detail={lane.humanStop ? "Espera un «sí» explícito" : "Pasa directo a ejecución"}
                 />
-                <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-3.5">
+                <div className="border-l border-sky-300/40 pl-3">
                   <dt className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-slate-300">
                     <Timer aria-hidden className="h-3.5 w-3.5" />
                     Latencia medida
                   </dt>
-                  <dd className="mt-1 font-display text-lg font-bold tabular-nums text-white">
+                  <dd className="mt-1 font-display text-base font-bold tabular-nums text-white">
                     {latency === null
                       ? "midiendo…"
                       : latency.totalMs > 0
@@ -243,7 +243,7 @@ export function AgentRouterDemo({
                       <button
                         type="button"
                         onClick={() => setApproved(true)}
-                        className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-slate-950 shadow-lg shadow-white/10 transition-colors hover:bg-sky-100"
+                        className="action-primary"
                       >
                         <UserCheck aria-hidden className="h-4 w-4" />
                         Simular aprobación explícita
@@ -269,10 +269,10 @@ export function AgentRouterDemo({
                   {decision.fired.map((rule) => (
                     <li
                       key={rule.id}
-                      className="grid grid-cols-1 gap-x-4 gap-y-1 px-3.5 py-2.5 sm:grid-cols-[12.5rem_minmax(0,1fr)]"
+                      className="grid grid-cols-1 gap-x-4 gap-y-1 px-3.5 py-2.5 @4xl:grid-cols-[10rem_minmax(0,1fr)]"
                     >
                       <span className="font-mono text-xs">
-                        <span className="whitespace-nowrap text-white">{rule.id}</span>
+                        <span className="text-white">{rule.id}</span>
                         <span className={`block ${DIMENSION_TONE[rule.dimension]}`}>{rule.dimension}</span>
                       </span>
                       <span className="text-sm text-slate-200">
@@ -305,7 +305,7 @@ export function AgentRouterDemo({
         </div>
 
         {/* Enlace evolutivo hacia TraceLane */}
-        <div className="flex flex-col justify-between gap-3 border-t border-white/10 pt-5 sm:flex-row sm:items-center lg:col-span-12">
+        <div className="flex flex-col justify-between gap-3 border-t border-white/10 pt-5 sm:flex-row sm:items-center @4xl:col-span-12">
           <p className="text-xs leading-relaxed text-slate-300 sm:text-sm">
             <span className="font-mono text-xs uppercase tracking-wider text-violet-300">
               Evolución a TraceLane · RouterEngine
@@ -318,14 +318,14 @@ export function AgentRouterDemo({
             <button
               type="button"
               onClick={onExploreProducts}
-              className="inline-flex shrink-0 cursor-pointer items-center self-start rounded-full border border-sky-400/35 bg-sky-400/10 px-3.5 py-1.5 font-mono text-xs font-semibold text-sky-200 hover:border-sky-400/60 hover:bg-sky-400/20 sm:self-auto"
+              className="inline-flex shrink-0 cursor-pointer items-center self-start rounded-full border border-sky-400/35 bg-sky-400/10 px-3.5 py-1.5 font-mono text-xs font-semibold text-sky-200 hover:border-sky-400/60 hover:bg-sky-400/20 @4xl:self-auto"
             >
               Ver TraceLane →
             </button>
           ) : (
             <a
               href="#productos"
-              className="inline-flex shrink-0 items-center self-start rounded-full border border-sky-400/35 bg-sky-400/10 px-3.5 py-1.5 font-mono text-xs font-semibold text-sky-200 hover:border-sky-400/60 hover:bg-sky-400/20 sm:self-auto"
+              className="inline-flex shrink-0 items-center self-start rounded-full border border-sky-400/35 bg-sky-400/10 px-3.5 py-1.5 font-mono text-xs font-semibold text-sky-200 hover:border-sky-400/60 hover:bg-sky-400/20 @4xl:self-auto"
             >
               Ver TraceLane ↓
             </a>
@@ -338,7 +338,7 @@ export function AgentRouterDemo({
 
 function Fact({ label, value, detail }: { label: string; value: string; detail?: string }) {
   return (
-    <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-3.5">
+    <div className="border-l border-sky-300/40 pl-3">
       <dt className="font-mono text-[11px] uppercase tracking-wider text-slate-300">{label}</dt>
       <dd className="mt-1 font-display text-lg font-bold text-white">{value}</dd>
       {detail && <dd className="mt-0.5 text-xs leading-snug text-slate-300">{detail}</dd>}

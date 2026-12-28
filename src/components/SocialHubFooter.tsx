@@ -20,17 +20,17 @@ export function SocialHubFooter() {
   };
 
   return (
-    <footer id="canales" className="mx-auto max-w-6xl px-4 pb-16 pt-12 sm:px-6">
-      <div className="glass-panel rounded-3xl p-6 sm:p-10">
+    <footer id="canales" className="mx-auto max-w-6xl scroll-mt-20 px-4 pb-16 pt-12 wrap-anywhere sm:px-6">
+      <div className="border-t border-white/20 pt-10">
         <div className="flex flex-col justify-between gap-4 border-b border-white/10 pb-8 md:flex-row md:items-end">
           <div>
-            <span className="font-mono text-xs uppercase tracking-widest text-amber-300">
+            <span className="reel-label text-sky-300">
               Ecosistema conectado
             </span>
-            <h2 className="mt-2 text-3xl font-bold text-white sm:text-4xl">
+            <h2 className="section-title">
               Elige por dónde seguir la conversación
             </h2>
-            <p className="mt-2 max-w-xl text-sm text-slate-300">
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base">
               Código fuente y pruebas reales en GitHub; entrevistas técnicas, diagnóstico
               freelance gratuito y contacto directo por LinkedIn.
             </p>
@@ -38,7 +38,7 @@ export function SocialHubFooter() {
 
           <button
             onClick={handleCopy}
-            className="glass-pill inline-flex cursor-pointer items-center gap-2 self-start rounded-full px-4 py-2 font-mono text-xs text-slate-200 transition-colors hover:border-white/25 hover:text-white"
+            className="action-secondary shrink-0 self-start"
           >
             {copied ? (
               <>
@@ -59,10 +59,10 @@ export function SocialHubFooter() {
             href={SOCIAL_LINKS.github}
             target="_blank"
             rel="noreferrer"
-            className="group rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition-all hover:border-white/30 hover:bg-white/[0.06]"
+            className="group rounded-2xl border border-white/20 p-5 transition-colors hover:border-sky-300 hover:bg-white/5"
           >
             <div className="flex items-center justify-between">
-              <span className="inline-flex items-center gap-2 font-display text-lg font-bold text-white">
+              <span className="inline-flex items-center gap-2 font-display text-2xl font-bold text-white">
                 <GitHubIcon className="h-5 w-5" />
                 GitHub
               </span>
@@ -78,10 +78,10 @@ export function SocialHubFooter() {
             href={SOCIAL_LINKS.linkedin}
             target="_blank"
             rel="noreferrer"
-            className="group rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition-all hover:border-sky-400/40 hover:bg-sky-400/[0.06]"
+            className="group rounded-2xl border border-sky-300/50 bg-sky-300/10 p-5 transition-colors hover:border-sky-300 hover:bg-sky-300/15"
           >
             <div className="flex items-center justify-between">
-              <span className="inline-flex items-center gap-2 font-display text-lg font-bold text-white">
+              <span className="inline-flex items-center gap-2 font-display text-2xl font-bold text-white">
                 <LinkedInIcon className="h-5 w-5 text-sky-400" />
                 LinkedIn
               </span>
@@ -94,7 +94,7 @@ export function SocialHubFooter() {
           </a>
         </div>
 
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.02] px-4 py-3">
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
           <span className="font-mono text-xs uppercase tracking-wider text-slate-300">
             Ecosistema público
           </span>
@@ -103,7 +103,7 @@ export function SocialHubFooter() {
               href="https://timetuck.51.170.62.89.sslip.io"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1 text-emerald-300 transition-colors hover:text-emerald-200"
+              className="inline-flex min-h-11 items-center gap-1 text-emerald-300 transition-colors hover:text-emerald-200"
             >
               <span>TimeTuck</span>
               <ArrowUpRight aria-hidden className="h-3.5 w-3.5" />
@@ -113,7 +113,7 @@ export function SocialHubFooter() {
               href="https://openrep.51.170.62.89.sslip.io"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1 text-sky-300 transition-colors hover:text-sky-200"
+              className="inline-flex min-h-11 items-center gap-1 text-sky-300 transition-colors hover:text-sky-200"
             >
               <span>OpenRep</span>
               <ArrowUpRight aria-hidden className="h-3.5 w-3.5" />
@@ -121,14 +121,14 @@ export function SocialHubFooter() {
             <span className="text-slate-400" aria-hidden>·</span>
             <a
               href="#productos"
-              className="inline-flex items-center gap-1 text-violet-300 transition-colors hover:text-violet-200"
+              className="inline-flex min-h-11 items-center gap-1 text-violet-300 transition-colors hover:text-violet-200"
             >
               <span>TraceLane (Fase A)</span>
             </a>
             <span className="text-slate-400" aria-hidden>·</span>
             <Link
               href="/tour"
-              className="inline-flex items-center gap-1 text-amber-300 transition-colors hover:text-amber-200"
+              className="inline-flex min-h-11 items-center gap-1 text-amber-300 transition-colors hover:text-amber-200"
             >
               <span>Modo cine (/tour)</span>
             </Link>

@@ -1,6 +1,6 @@
-# Portada del portfolio
+# Diseño del portfolio
 
-Este piloto se limita a `#inicio` en `/`. Quien valora contratar a Daniel Martín debe poder identificar qué construye, reconocer un ejemplo concreto y llegar a su trabajo. En la vista inicial de Empleo, «Construyo software con IA.» abre la lectura. TimeTuck y OpenRep dan contexto a «Ver productos en vivo», que lleva a `#productos`.
+Quien valora contratar a Daniel Martín debe poder identificar qué construye, reconocer un ejemplo concreto y llegar a su trabajo. En la vista inicial de Empleo, «Construyo software con IA.» abre la lectura. TimeTuck y OpenRep dan contexto a «Ver productos en vivo», que lleva a `#productos`.
 
 ## Firma y jerarquía
 
@@ -18,6 +18,15 @@ Las flechas izquierda y derecha cambian entre Empleo, Freelance y Productos y ac
 
 Los accesos al tour desde Servicios y el botón flotante enfocan el control de reproducción. En `src/components/InlineTourPlayer.tsx`, `scroll-mt-24` reserva espacio bajo la cabecera al traer el panel a la vista. Si ya cabe, se conserva la posición. El desplazamiento respeta el movimiento reducido definido en `globals.css`.
 
+## Secciones y modo cine
+
+En `src/app/globals.css`, `.portfolio-section` alinea las secciones de `/` con la portada. El rótulo `.reel-label` en azul precede al título fluido `.section-title`. El degradado del titular se reserva para el inicio. Las acciones principales `.action-primary` tienen relleno azul, las alternativas `.action-secondary` tienen borde y `.action-link` deja el fondo libre. El contorno de foco queda separado de la selección. Los mismos colores cambian con el tema.
+
+- `TrajectorySection` enlaza fechas con una línea y conserva el título a la vista en escritorio. `DoorsAndServicesSection` agrupa destino y escucha por puerta, con dos puertas por fila desde `md`. Los entregables sirven para comparar servicios. El panel de hitos reúne las condiciones y el acceso al diagnóstico.
+- `ProductsShowcase` coloca el nombre antes de la ilustración propia. En dos columnas, las cinco filas compartidas alinean estado, nombre, ilustración con resumen, evidencias y acciones. La consulta de contenedor `@2xl` permite apilar también dentro de Lectura. `EcosystemDiagram` conserva la relación entre nodos y ficha.
+- `TraceLaneLabSection` y `StackExplorer` indican pestaña o filtro activo mediante el subrayado de `.section-choice`. El laboratorio muestra ejemplos, etapas y sistemas. Las opciones de selección dentro de paneles usan un borde interior o la barra de etapa. `LeadFunnel` separa las tres decisiones del mensaje recomendado y `SocialHubFooter` reúne los canales.
+- `Navbar` cambia a menú según el espacio útil. `FloatingFunnelButton` aprovecha el hueco de la primera prueba cuando cabe, y al desplazarse ocupa un espacio reservado junto al menú. En `/tour`, `tour/TourExperience` integra ese acceso en la barra de reproducción. Las barras dejan de ser fijas con poca altura. `PortfolioDialog` usa la capa modal del navegador para las fichas y los dos paneles de contacto. Escape devuelve el foco. Al saltar al reproductor se cierra primero la capa para que pueda enfocarse el control.
+
 ## Revisión visual de cada cambio
 
 1. Antes de editar, abrir `/` en el servidor local de la aplicación con fuentes disponibles localmente y conexiones externas bloqueadas. Sin GitHub, `fetchPortfolioCatalog` en `src/lib/github.ts` usa `src/data/products.snapshot.json`. Mantener esa misma instantánea en ambas versiones.
@@ -25,3 +34,4 @@ Los accesos al tour desde Servicios y el botón flotante enfocan el control de r
 3. Probar también 320 px y ambos lados de 640 y 1024 px. Revisar los tres enfoques, el botón flotante y los controles del lienzo. Comparar el ancho desplazable con el visible y comprobar los límites de los hijos de `#inicio`, ya que el cuerpo aplica `overflow-x: clip`.
 4. Recorrer con Tab hasta «Ver productos en vivo», volver a Empleo con Mayús+Tab y avanzar otra vez. Pulsar Enter y comprobar que el título de `#productos` queda visible bajo la navegación. Revisar foco, texto y degradado contra el fondo en ambos temas.
 5. Activar «Escuchar aquí» en la primera puerta de Servicios y «Ver sección Empleo en el tour» desde «¿Por dónde empiezo?». En ambos casos comprobar que se ven el lienzo, silencio y pausa, y que Espacio pausa la voz. Repetir con el audio fallido para revisar el aviso y el reintento, y confirmar que cambiar de enfoque no desplaza la página.
+6. Recorrer las demás anclas en ambos temas, probar las cuatro puertas, fichas, pestañas, filtros y opciones de contacto. Con el reproductor en pausa, Diagnóstico y «Ver escaparate en el tour» deben enfocarlo sin modificar el paso ni reproducir audio. En `/tour` comprobar el menú, Lectura y las tres vistas embebidas. Revisar también con texto ampliado y en horizontal.
