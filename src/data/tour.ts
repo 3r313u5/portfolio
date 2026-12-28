@@ -96,7 +96,7 @@ export const TOUR_CATEGORIES: TourCategory[] = [
   {
     id: "productos",
     label: "Productos",
-    summary: "TimeTuck, OpenRep y TraceLane (con su laboratorio bajo el capó).",
+    summary: "TimeTuck, Set2Sweat y TraceLane (con su laboratorio bajo el capó).",
   },
   {
     id: "contacto",
@@ -185,7 +185,7 @@ export const TOUR_SECTIONS: TourSection[] = [
       {
         id: "cuatro-puertas-04",
         headline: "Puerta 03 · Probar mis productos",
-        caption: "TimeTuck, OpenRep y TraceLane abiertos para que los toques tú mismo.",
+        caption: "TimeTuck, Set2Sweat y TraceLane abiertos para que los toques tú mismo.",
         narration:
           "Antes de fiarte de palabras, puedes abrir sus aplicaciones ya desplegadas y revisar su código en GitHub.",
         highlights: ["aplicaciones ya desplegadas", "GitHub"],
@@ -412,11 +412,11 @@ export const TOUR_SECTIONS: TourSection[] = [
       },
       {
         id: "mis-productos-02",
-        headline: "OpenRep · Entrenamiento y salud sin fricción",
-        caption: "Mapa muscular interactivo propio, cálculo de progreso y seis pilares de salud.",
+        headline: "Set2Sweat · Tu entrenamiento en el móvil",
+        caption: "Registra tus series, ajusta el descanso y consulta el mapa muscular de la semana.",
         narration:
-          "El segundo es OpenRep, pensado para registrar entrenamientos y hábitos de salud sobre un mapa muscular dibujado a medida, rápido y usable incluso sin abrir cuenta.",
-        highlights: ["OpenRep", "mapa muscular"],
+          "Con Set2Sweat anotas el peso y las repeticiones de cada serie y ajustas el descanso desde el móvil. En el mapa muscular puedes ver qué grupos has entrenado esta semana.",
+        highlights: ["Set2Sweat", "mapa muscular"],
         voice: "narradora",
       },
       {
@@ -446,7 +446,7 @@ export const TOUR_SECTIONS: TourSection[] = [
         headline: "Estado real conectado a cada repositorio",
         caption: "Qué está desplegado hoy, qué sigue en marcha y acceso directo a las demos.",
         narration:
-          "Aquí puedes abrir las fichas técnicas de cada producto, ver en qué fase exacta está cada uno y saltar directamente a las demos activas de TimeTuck y OpenRep.",
+          "Aquí puedes abrir la ficha de cada producto, ver en qué fase está y probar las demos activas de TimeTuck y Set2Sweat.",
         highlights: ["demos activas"],
         voice: "narradora",
       },
@@ -607,7 +607,7 @@ export const FOUR_DOORS: DoorCard[] = [
     id: "productos",
     number: "03",
     title: "Mis Productos",
-    subtitle: "TimeTuck · OpenRep · TraceLane",
+    subtitle: "TimeTuck · Set2Sweat · TraceLane",
     detail:
       "Aplicaciones propias desplegadas en producción sobre nube Linux que demuestran el nivel real de ejecución.",
     accent: "violet",
@@ -745,7 +745,7 @@ export const FUNNEL_PROFILES: FunnelOption<FunnelProfileId>[] = [
   {
     id: "founder",
     label: "Producto / Curiosidad técnica",
-    hint: "Quiero probar TimeTuck, OpenRep o revisar el código.",
+    hint: "Quiero probar TimeTuck, Set2Sweat o revisar el código.",
   },
 ];
 
@@ -767,7 +767,7 @@ export const FUNNEL_GOALS: FunnelOption<FunnelGoalId>[] = [
   },
   {
     id: "products",
-    label: "Probar TimeTuck, OpenRep o TraceLane",
+    label: "Probar TimeTuck, Set2Sweat o TraceLane",
     hint: "Ver las apps vivas o inspeccionar sus repositorios en GitHub.",
   },
 ];

@@ -874,9 +874,9 @@ function renderProductosVivos(
     },
     {
       x: 368,
-      name: "OpenRep",
-      sub: "Mapa SVG · Salud",
-      desc: "Series y recuperación sin cuenta",
+      name: "Set2Sweat",
+      sub: "Mapa semanal",
+      desc: "Series, peso y descanso",
       color: p.sky,
     },
     {
@@ -1011,6 +1011,7 @@ export function TourCanvasStage({
   compact = false,
 }: TourCanvasStageProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const redrawStaticFrame = useRef<(() => void) | null>(null);
   const [hoveredDoor, setHoveredDoor] = useState<number | null>(null);
 
   const stateRef = useRef({
@@ -1023,6 +1024,7 @@ export function TourCanvasStage({
   useEffect(() => {
     stateRef.current.sceneId = sceneId;
     stateRef.current.stepIndex = stepIndex;
+    redrawStaticFrame.current?.();
   }, [sceneId, stepIndex]);
 
   useEffect(() => {
@@ -1103,6 +1105,11 @@ export function TourCanvasStage({
       }
     };
 
+    // Con movimiento reducido no hay un siguiente fotograma que refleje el nuevo paso.
+    redrawStaticFrame.current = () => {
+      if (reduced) drawFrame(performance.now());
+    };
+
     const refreshPaletteAndRedraw = () => {
       palette = readPalette();
       reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1126,6 +1133,7 @@ export function TourCanvasStage({
     rafId = requestAnimationFrame(drawFrame);
 
     return () => {
+      redrawStaticFrame.current = null;
       cancelAnimationFrame(rafId);
       ro.disconnect();
       window.removeEventListener("portfolio:theme", refreshPaletteAndRedraw);

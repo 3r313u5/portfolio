@@ -90,14 +90,14 @@ export function EcosystemDiagram({
 
       {/* Dos líneas de producto + base compartida */}
       <div className="mt-6 grid grid-cols-1 gap-4 @5xl:grid-cols-2">
-        {/* Línea 1: OpenRep <-> TimeTuck */}
+        {/* Línea 1: Set2Sweat <-> TimeTuck */}
         <div className="rounded-2xl border border-white/15 bg-white/[0.02] p-3">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <span className="font-mono text-[11px] uppercase tracking-wider text-emerald-300">
               Línea 1 · Salud y planificación personal
             </span>
             <span className="rounded-full border border-emerald-400/25 bg-emerald-400/10 px-2 py-0.5 font-mono text-[10px] text-emerald-200">
-              Puente API + .ics
+              Puente previsto · API + .ics
             </span>
           </div>
           <div className="grid grid-cols-1 items-center gap-3 @xl:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">

@@ -86,7 +86,7 @@ export function ProductsShowcase({
             </span>
           </div>
           <h2 id={headingId} className={embedded ? "mt-2 text-2xl font-bold text-balance" : "section-title"}>
-            TimeTuck, OpenRep, TraceLane y MisioNero
+            TimeTuck, Set2Sweat, TraceLane y MisioNero
           </h2>
         </div>
         <p className="max-w-xl text-sm leading-relaxed text-slate-300">

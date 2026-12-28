@@ -115,7 +115,7 @@ export function SocialHubFooter() {
               rel="noreferrer"
               className="inline-flex min-h-11 items-center gap-1 text-sky-300 transition-colors hover:text-sky-200"
             >
-              <span>OpenRep</span>
+              <span>Set2Sweat</span>
               <ArrowUpRight aria-hidden className="h-3.5 w-3.5" />
             </a>
             <span className="text-slate-400" aria-hidden>·</span>

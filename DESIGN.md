@@ -1,6 +1,6 @@
 # Diseño del portfolio
 
-Quien valora contratar a Daniel Martín debe poder identificar qué construye, reconocer un ejemplo concreto y llegar a su trabajo. En la vista inicial de Empleo, «Construyo software con IA.» abre la lectura. TimeTuck y OpenRep dan contexto a «Ver productos en vivo», que lleva a `#productos`.
+Quien valora contratar a Daniel Martín debe poder identificar qué construye, reconocer un ejemplo concreto y llegar a su trabajo. En la vista inicial de Empleo, «Construyo software con IA.» abre la lectura. TimeTuck y Set2Sweat dan contexto a «Ver productos en vivo», que lleva a `#productos`.
 
 ## Firma y jerarquía
 

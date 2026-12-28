@@ -188,12 +188,12 @@ export const HERO_LENS: Record<LensMode, HeroLensContent> = {
     headlineTop: "Construyo software con IA.",
     headlineAccent: "Y sé lo que cuesta conseguir un cliente.",
     subhead:
-      "Soy Daniel Martín. Trabajo con Claude Code en la terminal y pruebo lo que genera antes de publicarlo: TimeTuck y OpenRep están en producción. Antes capté y atendí clientes en mis propios proyectos, como la academia de ciencias que llevé siete años.",
+      "Soy Daniel Martín. Trabajo con Claude Code en la terminal y pruebo lo que genera antes de publicarlo: TimeTuck y Set2Sweat están en producción. Antes capté y atendí clientes en mis propios proyectos, como la academia de ciencias que llevé siete años.",
     tourSectionId: "para-contratarme",
     proofs: [
       {
         label: "Apps en vivo hoy",
-        value: "TimeTuck · OpenRep",
+        value: "TimeTuck · Set2Sweat",
         detail: "Desplegadas en HTTPS con datos reales y demos abiertas",
       },
       {
@@ -250,12 +250,12 @@ export const HERO_LENS: Record<LensMode, HeroLensContent> = {
     headlineTop: "Convierto ideas útiles",
     headlineAccent: "en aplicaciones reales.",
     subhead:
-      "No me quedo en demos teóricas: mantengo TimeTuck, OpenRep y el desarrollo de TraceLane sobre infraestructura propia en Linux y Docker.",
+      "No me quedo en demos teóricas: mantengo TimeTuck, Set2Sweat y el desarrollo de TraceLane sobre infraestructura propia en Linux y Docker.",
     tourSectionId: "mis-productos",
     proofs: [
       {
         label: "Desplegados en HTTPS",
-        value: "TimeTuck · OpenRep",
+        value: "TimeTuck · Set2Sweat",
         detail: "Agenda IANA/Google Calendar y mapa muscular SVG propio",
       },
       {
@@ -299,7 +299,7 @@ export const TRAJECTORY_ENTRIES: TrajectoryEntry[] = [
     period: "2024 – hoy",
     title: "De usar la IA a construir con ella",
     description:
-      "Me formé en programación y en desarrollo con agentes de IA. En 2026 publiqué TimeTuck y OpenRep y monté MisioNero, mi sistema de agentes con aprobación humana.",
+      "Me formé en programación y en desarrollo con agentes de IA. En 2026 publiqué TimeTuck y Set2Sweat (antes OpenRep). También monté MisioNero, mi sistema de agentes con aprobación humana.",
     current: true,
   },
   {
@@ -553,15 +553,15 @@ export const ECOSYSTEM_NODES: EcosystemNode[] = [
   {
     id: "openrep",
     productId: "openrep",
-    label: "OpenRep",
-    badge: "Fase 1 en vivo · Multiusuario y 6 pilares",
-    role: "Entrenamiento, mapa SVG 15 grupos y 6 pilares de salud",
+    label: "Set2Sweat",
+    badge: "Fase 2 en curso · Entrenamiento en móvil",
+    role: "Entrenamiento y mapa semanal por grupo muscular",
     accent: "cyan",
     detail:
-      "Registra series efectivas con semántica estricta null !== 0 y evolucionará a sesión en vivo móvil-first, e1RM/RIR, nutrición por anclas y HealthConnector (Oura, Fitbit y puente móvil).",
+      "Anota el peso y las repeticiones de cada serie y ajusta el descanso desde el móvil. El mapa semanal muestra las series acumuladas en 15 grupos musculares.",
     points: [
-      "Hoy: 38 ejercicios, vista Directo / 1+0,5, PostgreSQL + Valkey y 6 pilares de salud.",
-      "Siguiente: Fase 2 con sesión en vivo móvil-first, nutrición por anclas y puente a TimeTuck.",
+      "La guía animada del press de banca permite alternar entre pectoral y tríceps durante la sesión.",
+      "La integración con TimeTuck y la exportación al calendario en formato .ics están previstas para la fase 2.",
     ],
   },
   {
@@ -572,7 +572,7 @@ export const ECOSYSTEM_NODES: EcosystemNode[] = [
     role: "Agenda determinista IANA/DST y ámbitos de vida",
     accent: "emerald",
     detail:
-      "Centraliza días civiles, instantes exactos IANA/DST, categorías de vida y Panel Dev multiusuario aislado; recibe sesiones planificadas de OpenRep y las propaga a calendarios externos sin duplicar OAuth.",
+      "Centraliza días civiles, instantes exactos IANA/DST, categorías de vida y Panel Dev multiusuario aislado. La integración prevista con Set2Sweat permitirá recibir sesiones planificadas.",
     points: [
       "Hoy: multiusuario en PostgreSQL + Valkey y conector Google Calendar bidireccional (OAuth PKCE).",
       "Siguiente: Fase 2B (Notion Databases), asistente visual con voz y Lienzo elástico.",
@@ -627,7 +627,7 @@ export const ECOSYSTEM_LINKS: EcosystemLink[] = [
     to: "timetuck",
     label: "Puente API + .ics",
     summary:
-      "OpenRep envía sesiones planificadas y completadas a TimeTuck sin duplicar Google OAuth; Trabajo, Ocio y Proyectos viven solo en TimeTuck.",
+      "La integración prevista permitirá enviar las sesiones planificadas y completadas de Set2Sweat a TimeTuck sin duplicar la autorización de Google.",
   },
   {
     id: "misionero-tracelane",
@@ -643,7 +643,7 @@ export const ECOSYSTEM_LINKS: EcosystemLink[] = [
     to: "infra",
     label: "Red interna aislada",
     summary:
-      "TimeTuck, OpenRep y TraceLane comparten el patrón PostgreSQL + Valkey aislados por esquema/usuario y contenedores Next.js en Oracle ARM64.",
+      "TimeTuck, Set2Sweat y TraceLane comparten el patrón PostgreSQL + Valkey aislados por esquema/usuario y contenedores Next.js en Oracle ARM64.",
   },
 ];
 

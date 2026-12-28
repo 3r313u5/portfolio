@@ -95,7 +95,7 @@ const FALLBACK_REPOS: PublicRepo[] = [
     id: 3,
     name: "openrep",
     description:
-      "Seguimiento semanal de volumen muscular sobre mapa SVG interactivo con semántica estricta null !== 0.",
+      "Set2Sweat permite registrar series, peso y descansos desde el móvil y consultar el mapa muscular semanal.",
     htmlUrl: "https://github.com/3r313u5/openrep",
     homepage: "https://openrep.51.170.62.89.sslip.io",
     language: "TypeScript",

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T18:28:53Z",
+  "generatedAt": "2026-12-28T20:36:21Z",
   "entries": {
     "como-construyo-01": {
       "src": "/media/tour/tts/como-construyo-01-4171e22e2b70.mp3",
@@ -62,10 +62,10 @@
       "hash": "ca921a317be7"
     },
     "escaparate-productos-01": {
-      "src": "/media/tour/tts/escaparate-productos-01-4661675a8a30.mp3",
+      "src": "/media/tour/tts/escaparate-productos-01-d272302a69fe.mp3",
       "source": "tts",
       "voice": "narradora",
-      "hash": "4661675a8a30"
+      "hash": "d272302a69fe"
     },
     "escaparate-productos-02": {
       "src": "/media/tour/tts/escaparate-productos-02-725477728607.mp3",
@@ -104,10 +104,10 @@
       "hash": "14af452149dc"
     },
     "mis-productos-02": {
-      "src": "/media/tour/tts/mis-productos-02-34b24adc7673.mp3",
+      "src": "/media/tour/tts/mis-productos-02-6d16096cc2c6.mp3",
       "source": "tts",
       "voice": "narradora",
-      "hash": "34b24adc7673"
+      "hash": "6d16096cc2c6"
     },
     "mis-productos-03": {
       "src": "/media/tour/tts/mis-productos-03-7dd5345d0ecb.mp3",
