@@ -5,7 +5,7 @@ import { PortfolioDialog } from "@/components/PortfolioDialog";
 import { ArrowUpRight, CheckCircle2, Compass, Layers, Radio, Sparkles, X } from "lucide-react";
 import { GitHubIcon } from "@/components/BrandIcons";
 import { EcosystemDiagram } from "@/components/EcosystemDiagram";
-import { ProductVisual } from "@/components/ProductVisuals";
+import { ProductIcon, ProductVisual } from "@/components/ProductVisuals";
 import type { ProductStatusTone, ResolvedProduct } from "@/lib/product-manifest";
 
 const TONE_BADGE: Record<ProductStatusTone, string> = {
@@ -115,9 +115,12 @@ export function ProductsShowcase({
               </span>
             </div>
 
-            <div>
-              <h3 className="font-display text-3xl font-bold tracking-tight text-fg">{product.title}</h3>
-              <p className="mt-1 text-sm font-medium text-slate-200">{product.subtitle}</p>
+            <div className="flex items-start gap-3">
+              <ProductIcon productId={product.id} />
+              <div className="min-w-0">
+                <h3 className="font-display text-3xl font-bold tracking-tight text-fg">{product.title}</h3>
+                <p className="mt-1 text-sm font-medium text-slate-200">{product.subtitle}</p>
+              </div>
             </div>
 
             <div>
@@ -246,9 +249,12 @@ export function ProductsShowcase({
             </span>
           </div>
 
-          <h3 id="producto-modal-titulo" className="mt-4 text-2xl font-bold text-balance text-white sm:text-3xl">
-            {selected.title} · {selected.subtitle}
-          </h3>
+          <div className="mt-4 flex items-start gap-3">
+            <ProductIcon productId={selected.id} />
+            <h3 id="producto-modal-titulo" className="min-w-0 text-2xl font-bold text-balance text-white sm:text-3xl">
+              {selected.title} · {selected.subtitle}
+            </h3>
+          </div>
           <p className="mt-1 text-sm text-sky-300">{selected.tagline}</p>
           <p className="mt-4 text-sm leading-relaxed text-slate-200">{selected.summary}</p>
 

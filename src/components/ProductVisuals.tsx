@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { ProductStatusTone, ProductVisualId } from "@/lib/product-manifest";
 
 interface ProductVisualProps {
@@ -27,6 +28,18 @@ const TONE_FILL: Record<ProductStatusTone, { soft: string; stroke: string; solid
   },
   amber: { soft: "fill-amber-400/15", stroke: "stroke-amber-400/50", solid: "fill-amber-400" },
 };
+
+/** Iconos publicados por cada app, por `id` del catálogo. Sin entrada, la ficha va sin icono. */
+const PRODUCT_ICONS: Record<string, string> = {
+  openrep: "/media/products/set2sweat-icon-192.png",
+};
+
+/** Icono de la app. Acompaña siempre al nombre escrito, por eso va sin texto alternativo. */
+export function ProductIcon({ productId }: { productId: string }) {
+  const src = PRODUCT_ICONS[productId];
+  if (!src) return null;
+  return <Image src={src} alt="" width={48} height={48} className="mt-1 size-12 shrink-0" />;
+}
 
 /**
  * Mini-previsualización SVG temáticamente adaptativa (`dark` y `light` vía tokens
