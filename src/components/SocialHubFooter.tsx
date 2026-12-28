@@ -110,7 +110,7 @@ export function SocialHubFooter() {
             </a>
             <span className="text-slate-400" aria-hidden>·</span>
             <a
-              href="https://openrep.51.170.62.89.sslip.io"
+              href="https://set2sweat.51.170.62.89.sslip.io"
               target="_blank"
               rel="noreferrer"
               className="inline-flex min-h-11 items-center gap-1 text-sky-300 transition-colors hover:text-sky-200"
