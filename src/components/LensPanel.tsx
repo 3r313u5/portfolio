@@ -42,7 +42,7 @@ export function LensSwitcher({ lens, onChange }: LensSwitcherProps) {
       role="tablist"
       aria-label="Enfoque del portfolio"
       onKeyDown={onKeyDown}
-      className="glass-pill relative inline-flex max-w-full flex-wrap rounded-full p-1"
+      className="flex flex-wrap gap-x-3 border-b border-white/15 sm:gap-x-6"
     >
       {TABS.map((tab) => {
         const Icon = tab.icon;
@@ -58,15 +58,15 @@ export function LensSwitcher({ lens, onChange }: LensSwitcherProps) {
             aria-label={`${tab.lead}${tab.tail}`}
             tabIndex={active ? 0 : -1}
             onClick={() => onChange(tab.id)}
-            className={`relative z-10 flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full px-3 py-1.5 text-left text-xs font-semibold transition-colors sm:text-sm ${
-              active ? "text-slate-950" : "text-slate-200 hover:text-white"
+            className={`relative flex min-h-11 cursor-pointer items-center gap-1.5 rounded-sm px-0.5 text-xs font-semibold transition-colors min-[360px]:text-sm ${
+              active ? "text-sky-300" : "text-slate-300 hover:text-white"
             }`}
           >
             {active && (
               <motion.span
                 layoutId="hero-lens-pill"
                 transition={{ type: "spring", stiffness: 360, damping: 28 }}
-                className="absolute inset-0 -z-10 rounded-full bg-gradient-to-r from-sky-300 via-cyan-200 to-violet-300 shadow-lg shadow-sky-500/25"
+                className="absolute inset-x-0 -bottom-px h-0.5 bg-sky-300"
               />
             )}
             <Icon aria-hidden className="h-3.5 w-3.5 shrink-0" />
@@ -80,8 +80,8 @@ export function LensSwitcher({ lens, onChange }: LensSwitcherProps) {
 
 export function LensBadge({ lens }: { lens: LensMode }) {
   return (
-    <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 font-mono text-xs text-emerald-300">
-      <span aria-hidden className="h-2 w-2 shrink-0 animate-pulse rounded-full bg-emerald-400" />
+    <span className="flex items-start gap-2 font-mono text-[11px] leading-5 text-balance text-emerald-300 sm:text-xs">
+      <span aria-hidden className="mt-1.5 size-2 shrink-0 rounded-full bg-emerald-400" />
       {HERO_LENS[lens].badge}
     </span>
   );
@@ -103,10 +103,10 @@ export function LensCopy({ lens, headingId }: { lens: LensMode; headingId: strin
       >
         <h1
           id={headingId}
-          className="font-display text-3xl font-bold leading-[1.08] tracking-tight text-fg text-balance sm:text-4xl xl:text-[2.65rem]"
+          className="font-display text-[clamp(2.25rem,12vw,3.75rem)] leading-[1.02] font-bold tracking-[-0.045em] text-balance text-fg lg:text-[clamp(3rem,5vw,3.75rem)]"
         >
           {content.headlineTop}{" "}
-          <span className="bg-gradient-to-r from-sky-300 via-violet-300 to-rose-300 bg-clip-text text-transparent">
+          <span className="mt-2 block max-w-[25ch] bg-linear-to-r from-sky-300 via-violet-300 to-rose-300 bg-clip-text text-2xl leading-[1.15] font-semibold tracking-tight text-transparent sm:text-3xl forced-colors:text-fg">
             {content.headlineAccent}
           </span>
         </h1>
@@ -115,12 +115,12 @@ export function LensCopy({ lens, headingId }: { lens: LensMode; headingId: strin
           {content.subhead}
         </p>
 
-        <div className="flex flex-wrap items-center gap-2.5 pt-1">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-1">
           <motion.a
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.98 }}
             href={content.primaryHref}
-            className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2.5 text-xs font-semibold text-slate-950 shadow-xl shadow-white/10 transition-colors hover:bg-sky-100 sm:px-5 sm:text-sm"
+            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-sky-300 px-4 py-2.5 text-sm font-bold text-slate-950 transition-[background-color] hover:bg-sky-200 sm:px-5"
           >
             <span>{content.primaryCta}</span>
             <ArrowRight aria-hidden className="h-4 w-4" />
@@ -130,7 +130,7 @@ export function LensCopy({ lens, headingId }: { lens: LensMode; headingId: strin
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.98 }}
             href={content.sectionHref}
-            className="glass-pill inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-white/10 sm:px-5 sm:text-sm"
+            className="inline-flex min-h-11 items-center rounded-full border border-white/25 px-3 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/10 sm:px-4"
           >
             {content.sectionCta}
           </motion.a>
@@ -139,7 +139,7 @@ export function LensCopy({ lens, headingId }: { lens: LensMode; headingId: strin
             href={content.secondaryHref}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-full px-2 py-2 text-xs font-semibold text-sky-300 underline-offset-4 transition-colors hover:text-sky-200 hover:underline sm:text-sm"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-1 text-sm font-semibold text-sky-300 underline-offset-4 transition-colors hover:text-sky-200 hover:underline"
           >
             <span>{content.secondaryCta}</span>
             <ExternalLink aria-hidden className="h-3.5 w-3.5" />
@@ -150,23 +150,27 @@ export function LensCopy({ lens, headingId }: { lens: LensMode; headingId: strin
   );
 }
 
-/** Banda horizontal de tres pruebas clave de la lente activa. */
+/** Las tres pruebas de la lente se leen en columnas o como un árbol en móvil. */
 export function LensProofs({ lens }: { lens: LensMode }) {
   return (
-    <ul className="grid w-full grid-cols-1 gap-3 sm:grid-cols-3">
+    <ul className="grid grid-cols-1 sm:grid-cols-3 sm:gap-6 sm:border-t sm:border-white/15 sm:pt-5 lg:col-span-2">
       {HERO_LENS[lens].proofs.map((proof, idx) => (
         <motion.li
           key={`${lens}-${proof.label}`}
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.04 * idx, duration: 0.25 }}
-          className="glass-panel rounded-2xl px-4 py-3.5"
+          className="group relative pb-6 pl-6 last:pb-0 max-sm:first:pb-16 sm:p-0"
         >
-          <div className="font-mono text-[11px] uppercase tracking-wider text-fg-soft">
+          <span
+            aria-hidden
+            className="absolute inset-y-0 left-0 w-4 border-l border-sky-300/50 group-last:h-2 after:absolute after:top-2 after:w-full after:border-t after:border-inherit sm:hidden"
+          />
+          <div className="reel-label text-sky-300">
             {proof.label}
           </div>
-          <div className="mt-1 font-display text-lg font-bold text-fg">{proof.value}</div>
-          <div className="mt-0.5 text-xs leading-snug text-slate-300">{proof.detail}</div>
+          <div className="mt-1 font-display text-xl font-bold text-fg">{proof.value}</div>
+          <div className="mt-1 text-sm leading-snug text-pretty text-slate-300">{proof.detail}</div>
         </motion.li>
       ))}
     </ul>

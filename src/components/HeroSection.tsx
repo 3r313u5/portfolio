@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { MotionConfig } from "framer-motion";
-import { ArrowDown } from "lucide-react";
+import { ArrowDown, Terminal } from "lucide-react";
 import { InlineTourPlayer, dispatchInlineTourJump } from "@/components/InlineTourPlayer";
 import {
   LENS_PANEL_ID,
@@ -31,45 +31,44 @@ export function HeroSection() {
     <section
       id="inicio"
       aria-labelledby="inicio-titulo"
-      className="mx-auto flex min-h-svh max-w-6xl flex-col justify-center px-4 pb-8 pt-24 sm:px-6 lg:pt-28"
+      className="mx-auto flex min-h-svh max-w-6xl flex-col justify-center px-4 pt-24 pb-20 sm:px-6 lg:pb-8"
     >
       <MotionConfig reducedMotion="user">
-        <div className="grid gap-7 lg:grid-cols-12 lg:items-center lg:gap-x-8">
-          {/* Columna izquierda: identidad + 3 lentes + copy */}
-          <div className="flex flex-col items-start gap-4 lg:col-span-5">
-            <p className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-              <span className="font-display text-base font-semibold text-fg sm:text-lg">
+        <div className="mx-auto grid w-full max-w-3xl grid-cols-1 gap-7 lg:max-w-none lg:grid-cols-[1fr_minmax(35rem,52%)] lg:items-center lg:gap-x-8">
+          {/* Reservar espacio para que las pruebas no salten al cambiar de lente. */}
+          <div className="flex min-w-0 flex-col items-start gap-3 max-[30rem]:min-h-[min(65svh,34rem)] sm:gap-4">
+            <p className="flex flex-wrap items-center gap-x-4 gap-y-1">
+              <span className="inline-flex items-center gap-2 font-display text-2xl font-bold tracking-tight text-fg">
+                <Terminal aria-hidden className="size-6 text-sky-300" strokeWidth={2.5} />
                 Daniel Martín
               </span>
               <span className="reel-label text-fg-soft">Automatización con IA · Claude Code</span>
             </p>
 
-            <LensSwitcher lens={lens} onChange={handleLensChange} />
-            <LensBadge lens={lens} />
+            <div className="w-full space-y-2 sm:space-y-3">
+              <LensSwitcher lens={lens} onChange={handleLensChange} />
+              <LensBadge lens={lens} />
+            </div>
 
             <div
               id={LENS_PANEL_ID}
               role="tabpanel"
               aria-labelledby={lensTabId(lens)}
-              className="w-full"
+              className="my-auto w-full"
             >
               <LensCopy lens={lens} headingId="inicio-titulo" />
             </div>
           </div>
 
-          {/* Columna derecha: reproductor interactivo compartido con /tour */}
-          <div className="lg:col-span-7">
+          {/* Al apilar, las pruebas quedan junto a las acciones de su enfoque. */}
+          <LensProofs lens={lens} />
+          <div className="min-w-0 sm:max-lg:mt-10 lg:col-start-2 lg:row-start-1">
             <InlineTourPlayer />
           </div>
         </div>
-
-        {/* Banda horizontal de 3 pruebas de la lente activa */}
-        <div className="mt-7">
-          <LensProofs lens={lens} />
-        </div>
       </MotionConfig>
 
-      <div className="mt-6 flex flex-wrap items-center gap-4">
+      <div className="mx-auto mt-6 w-full max-w-3xl lg:max-w-none">
         <a
           href="#trayectoria"
           className="reel-label inline-flex items-center gap-2 text-fg-soft transition-colors hover:text-fg"

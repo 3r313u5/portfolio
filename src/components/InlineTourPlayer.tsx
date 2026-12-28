@@ -77,6 +77,8 @@ export function InlineTourPlayer() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [audioNotice, setAudioNotice] = useState<string | null>(null);
 
+  const playerRef = useRef<HTMLDivElement>(null);
+  const playPauseRef = useRef<HTMLButtonElement>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
   const menuWrapRef = useRef<HTMLDivElement>(null);
 
@@ -138,8 +140,16 @@ export function InlineTourPlayer() {
           setIsPlaying(detail.play);
         }
       }
-      if (detail.scrollToHero && typeof document !== "undefined") {
-        document.getElementById("inicio")?.scrollIntoView({ behavior: "smooth" });
+
+      const player = playerRef.current;
+      if (detail.scrollToHero && player) {
+        playPauseRef.current?.focus({ preventScroll: true });
+        // Si ya cabe bajo la cabecera, conservar la posición al repetir el acceso.
+        const { top, bottom } = player.getBoundingClientRect();
+        const margin = parseFloat(getComputedStyle(player).scrollMarginTop);
+        if (top < margin || bottom > window.innerHeight) {
+          player.scrollIntoView({ block: "start" });
+        }
       }
     };
 
@@ -216,7 +226,7 @@ export function InlineTourPlayer() {
   );
 
   return (
-    <div className="glass-panel relative rounded-3xl p-3.5 sm:p-4">
+    <div ref={playerRef} className="glass-panel relative scroll-mt-24 rounded-3xl p-3.5 sm:p-4">
       <audio
         ref={audioRef}
         src={resolvedAudio.src ?? undefined}
@@ -365,6 +375,7 @@ export function InlineTourPlayer() {
             </button>
 
             <button
+              ref={playPauseRef}
               type="button"
               onClick={() => {
                 setAudioNotice(null);
