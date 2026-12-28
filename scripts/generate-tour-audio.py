@@ -188,6 +188,8 @@ def main() -> int:
             }
             continue
 
+        # La voz en español lee el 2 como «dos». Solo la locución usa «two».
+        narration = narration.replace("Set2Sweat", "Set tú suét")
         digest = compute_tts_hash(cfg["tts_voice"], cfg["speed"], narration)
         filename = f"{step_id}-{digest}.mp3"
         out_path = TTS_DIR / filename

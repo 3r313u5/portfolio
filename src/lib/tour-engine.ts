@@ -199,7 +199,7 @@ export function evaluateFunnel(answers: FunnelAnswers): FunnelRecommendation {
     return {
       doorId: "productos",
       badge: "Puerta 03 · Productos propios",
-      title: "Explora TimeTuck, OpenRep y TraceLane en vivo",
+      title: "Explora TimeTuck, Set2Sweat y TraceLane en vivo",
       summary:
         "Puedes probar las aplicaciones desplegadas en HTTPS sin registro previo y revisar su código fuente y pruebas en GitHub.",
       nextStep:
@@ -208,7 +208,7 @@ export function evaluateFunnel(answers: FunnelAnswers): FunnelRecommendation {
       recommendedSectionLabel: "Ver escaparate en el tour",
       primaryChannelLabel: "Ver repos en GitHub",
       primaryChannelHref: VERIFIED_CHANNELS.github,
-      outreachMessage: `Hola Daniel, he visto tus productos (TimeTuck, OpenRep y TraceLane) en tu portfolio. ${timelineLine}. Me gustaría comentar un detalle técnico o probar una parte contigo.`,
+      outreachMessage: `Hola Daniel, he visto tus productos (TimeTuck, Set2Sweat y TraceLane) en tu portfolio. ${timelineLine}. Me gustaría comentar un detalle técnico o probar una parte contigo.`,
     };
   }
 
