@@ -139,15 +139,16 @@ export function InlineTourPlayer() {
         if (typeof detail.play === "boolean") {
           setIsPlaying(detail.play);
         }
-        const player = playerRef.current;
-        if (detail.scrollToHero && player) {
-          playPauseRef.current?.focus({ preventScroll: true });
-          // Si ya cabe bajo la cabecera, conservar la posición al repetir el acceso.
-          const { top, bottom } = player.getBoundingClientRect();
-          const margin = parseFloat(getComputedStyle(player).scrollMarginTop);
-          if (top < margin || bottom > window.innerHeight) {
-            player.scrollIntoView({ block: "start" });
-          }
+      }
+
+      const player = playerRef.current;
+      if (detail.scrollToHero && player) {
+        playPauseRef.current?.focus({ preventScroll: true });
+        // Si ya cabe bajo la cabecera, conservar la posición al repetir el acceso.
+        const { top, bottom } = player.getBoundingClientRect();
+        const margin = parseFloat(getComputedStyle(player).scrollMarginTop);
+        if (top < margin || bottom > window.innerHeight) {
+          player.scrollIntoView({ block: "start" });
         }
       }
     };
