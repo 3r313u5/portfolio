@@ -22,6 +22,7 @@ import {
   X,
 } from "lucide-react";
 import { AgentRouterDemo } from "@/components/AgentRouterDemo";
+import { PortfolioDialog } from "@/components/PortfolioDialog";
 import { LeadFunnel } from "@/components/LeadFunnel";
 import { ProductsShowcase } from "@/components/ProductsShowcase";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -291,6 +292,7 @@ export function TourExperience({
       }
 
       if (event.key === "Escape") {
+        headerRef.current?.querySelector<HTMLButtonElement>('button[aria-expanded="true"]')?.focus();
         setOpenCategoryId(null);
         setMobileMenuOpen(false);
         setFunnelDrawerOpen(false);
@@ -342,7 +344,7 @@ export function TourExperience({
   const hideFloatingFunnel = currentSection.id === "cualificador";
 
   return (
-    <div ref={rootRef} className="relative flex min-h-svh flex-col bg-night text-fg">
+    <div ref={rootRef} className="tour-view relative flex min-h-svh flex-col bg-night text-fg wrap-anywhere">
       <audio
         ref={audioRef}
         src={resolvedAudio.src ?? undefined}
@@ -357,9 +359,9 @@ export function TourExperience({
       {/* Barra superior opaca con desplegables opacos */}
       <header
         ref={headerRef}
-        className="sticky top-0 z-40 border-b border-white/10 bg-surface/95 backdrop-blur-md"
+        className="@container/tour sticky top-0 z-40 border-b border-white/10 bg-surface/95 backdrop-blur-md"
       >
-        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-2 px-3 py-2 sm:px-5 lg:flex-nowrap">
+        <div className="mx-auto flex max-w-[90rem] flex-wrap items-center justify-between gap-2 px-3 py-2 sm:px-5 @[86rem]/tour:flex-nowrap">
           <div className="flex shrink-0 items-center gap-2">
             <Link
               href="/"
@@ -371,7 +373,7 @@ export function TourExperience({
           </div>
 
           {/* Menús desplegables opacos (6 categorías) */}
-          <nav aria-label="Menú del recorrido" className="hidden items-center gap-0.5 lg:flex">
+          <nav aria-label="Menú del recorrido" className="hidden items-center gap-0.5 @[86rem]/tour:flex">
             {TOUR_CATEGORIES.map((category, catIdx) => {
               const sectionsInCat = TOUR_SECTIONS.filter(
                 (s) => s.categoryId === category.id
@@ -392,7 +394,7 @@ export function TourExperience({
                     }
                     className={`inline-flex cursor-pointer items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1.5 text-xs font-semibold transition-colors ${
                       isCurrentCat
-                        ? "bg-sky-400/20 text-sky-200 ring-1 ring-sky-400/40"
+                        ? "text-sky-300 underline decoration-2 underline-offset-[6px]"
                         : "text-slate-300 hover:bg-white/10 hover:text-white"
                     }`}
                   >
@@ -445,12 +447,12 @@ export function TourExperience({
           </nav>
 
           {/* Controles derechos */}
-          <div className="flex items-center gap-1.5">
+          <div className="flex flex-wrap items-center gap-1.5">
             {/* Píldoras segmentadas de modo en escritorio (cero <select> nativo feo) */}
             <div
               role="group"
               aria-label="Modo de reproducción"
-              className="hidden items-center gap-0.5 rounded-full border border-white/15 bg-white/5 p-0.5 md:flex"
+              className="hidden items-center gap-0.5 rounded-full border border-white/15 bg-white/5 p-0.5 @[48rem]/tour:flex"
             >
               {MODE_OPTIONS.map((opt) => {
                 const active = mode === opt.id;
@@ -476,7 +478,7 @@ export function TourExperience({
             </div>
 
             {/* Selector compacto en móvil */}
-            <div className="md:hidden">
+            <div className="@[48rem]/tour:hidden">
               <label htmlFor="tour-modo-movil" className="sr-only">
                 Modo de reproducción
               </label>
@@ -536,7 +538,7 @@ export function TourExperience({
               aria-expanded={mobileMenuOpen}
               aria-label={mobileMenuOpen ? "Cerrar menú" : "Abrir menú del recorrido"}
               onClick={() => setMobileMenuOpen((v) => !v)}
-              className="glass-pill cursor-pointer rounded-full p-2 text-slate-200 transition-colors hover:bg-white/10 lg:hidden"
+              className="glass-pill cursor-pointer rounded-full p-2 text-slate-200 transition-colors hover:bg-white/10 @[86rem]/tour:hidden"
             >
               {mobileMenuOpen ? (
                 <X aria-hidden className="h-4 w-4" />
@@ -549,7 +551,7 @@ export function TourExperience({
 
         {/* Menú móvil opaco */}
         {mobileMenuOpen && (
-          <div className="tour-popover max-h-[70svh] overflow-y-auto px-4 py-3 lg:hidden">
+          <div className="tour-popover max-h-[calc(100dvh-9rem)] overflow-y-auto px-4 py-3 @[86rem]/tour:hidden">
             <div className="space-y-3">
               {TOUR_CATEGORIES.map((category) => {
                 const sectionsInCat = TOUR_SECTIONS.filter(
@@ -568,7 +570,7 @@ export function TourExperience({
                             key={sec.id}
                             type="button"
                             onClick={() => jumpToSectionId(sec.id)}
-                            className={`flex w-full cursor-pointer items-center justify-between rounded-xl px-3 py-2 text-left text-xs ${
+                            className={`flex w-full cursor-pointer items-center justify-between rounded-xl px-3 py-3 text-left text-xs ${
                               activeSec
                                 ? "bg-sky-400/20 font-semibold text-white"
                                 : "bg-white/[0.04] text-slate-200"
@@ -606,7 +608,7 @@ export function TourExperience({
               className="tour-popover rounded-3xl p-4 sm:p-5 lg:sticky lg:top-20 lg:col-span-4 lg:max-h-[calc(100svh-10.5rem)] lg:overflow-y-auto"
             >
               <div className="mb-3 flex items-center justify-between gap-2 border-b border-white/10 pb-3">
-                <span className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-sky-300">
+                <span className="reel-label inline-flex items-center gap-1.5 text-sky-300">
                   <BookOpen aria-hidden className="h-3.5 w-3.5" />
                   <span>Lectura y voz</span>
                 </span>
@@ -660,7 +662,7 @@ export function TourExperience({
             {/* Cabecera ligera de sección */}
             <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
               <div>
-                <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-sky-300">
+                <div className="reel-label flex flex-wrap items-center gap-2 text-sky-300">
                   <span>{activeCategory?.label}</span>
                   <span aria-hidden>·</span>
                   <span>
@@ -669,7 +671,7 @@ export function TourExperience({
                 </div>
                 <h1
                   id="tour-seccion-titulo"
-                  className="mt-0.5 font-display text-2xl font-bold text-white sm:text-3xl"
+                  className="mt-1 font-display text-3xl font-bold tracking-tight text-balance text-fg sm:text-4xl"
                 >
                   {currentSection.title}
                 </h1>
@@ -685,8 +687,8 @@ export function TourExperience({
                       aria-label={`Ir al paso ${idx + 1}: ${step.headline}`}
                       aria-current={active ? "step" : undefined}
                       onClick={() => navigateTo(sectionIdx, idx)}
-                      className={`h-2.5 cursor-pointer rounded-full transition-all ${
-                        active ? "w-7 bg-sky-400" : "w-2.5 bg-white/25 hover:bg-white/45"
+                      className={`flex min-h-8 min-w-6 cursor-pointer items-center justify-center rounded-md after:h-2.5 after:rounded-full ${
+                        active ? "after:w-7 after:bg-sky-400" : "after:w-2.5 after:bg-white/40 hover:after:bg-white/60"
                       }`}
                     />
                   );
@@ -729,10 +731,10 @@ export function TourExperience({
             </div>
 
             {/* Pie narrativo expresivo (subtítulo vivo + voz activa + acciones) */}
-            <div className="flex flex-col justify-between gap-3 border-t border-white/10 pt-3 sm:flex-row sm:items-start">
+            <div className="flex flex-col justify-between gap-3 border-t border-white/10 pt-3 lg:flex-row lg:items-start">
               <div className="max-w-3xl space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h2 className="font-display text-lg font-bold text-white sm:text-xl">
+                  <h2 className="font-display text-2xl font-bold tracking-tight text-balance text-fg sm:text-xl">
                     {currentStep.headline}
                   </h2>
                   <span className="rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 font-mono text-[11px] text-slate-300">
@@ -750,7 +752,7 @@ export function TourExperience({
               </div>
 
               {currentSection.actions && currentSection.actions.length > 0 && (
-                <div className="flex shrink-0 flex-wrap items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   {currentSection.actions.map((action) =>
                     action.targetSectionId ? (
                       <button
@@ -768,7 +770,7 @@ export function TourExperience({
                         href={action.href}
                         target={action.external ? "_blank" : undefined}
                         rel={action.external ? "noreferrer" : undefined}
-                        className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-950 transition-colors hover:bg-sky-100"
+                        className="inline-flex items-center gap-1.5 rounded-full bg-sky-300 px-3.5 py-2 text-xs font-semibold text-slate-950 transition-colors hover:bg-sky-200"
                       >
                         <span>{action.label}</span>
                         {action.external && (
@@ -791,7 +793,7 @@ export function TourExperience({
                   <button
                     type="button"
                     onClick={() => navigateTo(sectionIdx + 1, 0, true)}
-                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-white px-4 py-1.5 text-xs font-semibold text-slate-950 transition-colors hover:bg-sky-100"
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-sky-300 px-4 py-2 text-xs font-semibold text-slate-950 transition-colors hover:bg-sky-200"
                   >
                     <span>Continuar a: {nextSection.shortTitle}</span>
                     <ChevronRight aria-hidden className="h-3.5 w-3.5" />
@@ -800,7 +802,7 @@ export function TourExperience({
                   <button
                     type="button"
                     onClick={() => jumpToSectionId("cualificador", false)}
-                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-white px-4 py-1.5 text-xs font-semibold text-slate-950 transition-colors hover:bg-sky-100"
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-sky-300 px-4 py-2 text-xs font-semibold text-slate-950 transition-colors hover:bg-sky-200"
                   >
                     <span>Abrir cualificador final</span>
                     <ChevronRight aria-hidden className="h-3.5 w-3.5" />
@@ -813,24 +815,24 @@ export function TourExperience({
       </main>
 
       {/* Barra inferior de transporte */}
-      <footer className="sticky bottom-0 z-30 border-t border-white/10 bg-surface/95 px-3 py-2.5 backdrop-blur-md sm:px-6">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2">
+      <footer className="@container/controls sticky bottom-0 z-30 border-t border-white/10 bg-surface/95 px-3 py-2.5 backdrop-blur-md sm:px-6">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-1 @[40rem]/controls:gap-2">
             <button
               type="button"
               onClick={handlePrev}
               disabled={sectionIdx === 0 && stepIdx === 0}
               aria-label="Paso anterior"
-              className="glass-pill inline-flex cursor-pointer items-center gap-1 rounded-full px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-40"
+              className="glass-pill inline-flex cursor-pointer items-center gap-1 rounded-full px-2 py-2 text-xs font-semibold text-white transition-colors hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-40"
             >
               <ChevronLeft aria-hidden className="h-4 w-4" />
-              <span className="hidden sm:inline">Anterior</span>
+              <span className="hidden @[40rem]/controls:inline">Anterior</span>
             </button>
 
             <button
               type="button"
               onClick={handleTogglePlay}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-white px-4 py-1.5 text-xs font-semibold text-slate-950 shadow-md transition-colors hover:bg-sky-100"
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-sky-300 px-4 py-2 text-xs font-semibold text-slate-950 shadow-md @max-[18rem]/controls:px-2 transition-colors hover:bg-sky-200"
             >
               {isPlaying ? (
                 <>
@@ -862,20 +864,20 @@ export function TourExperience({
                 stepIdx === currentSection.steps.length - 1
               }
               aria-label="Siguiente paso"
-              className="glass-pill inline-flex cursor-pointer items-center gap-1 rounded-full px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-40"
+              className="glass-pill inline-flex cursor-pointer items-center gap-1 rounded-full px-2 py-2 text-xs font-semibold text-white transition-colors hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-40"
             >
-              <span className="hidden sm:inline">Siguiente</span>
+              <span className="hidden @[40rem]/controls:inline">Siguiente</span>
               <ChevronRight aria-hidden className="h-4 w-4" />
             </button>
           </div>
 
-          <div className="flex flex-1 items-center justify-end gap-3">
+          <div className="flex flex-1 items-center justify-end gap-3 @max-[23rem]/controls:order-last @max-[23rem]/controls:basis-full @max-[23rem]/controls:justify-start">
             {audioNotice && (
               <span className="hidden font-mono text-[11px] text-amber-300 md:inline">
                 {audioNotice}
               </span>
             )}
-            <div className="hidden w-36 overflow-hidden rounded-full bg-white/10 sm:block">
+            <div className="hidden w-36 overflow-hidden rounded-full bg-white/10 @[48rem]/controls:block">
               <div
                 className="h-1.5 rounded-full bg-sky-400 transition-all"
                 style={{ width: `${progressPct}%` }}
@@ -884,64 +886,56 @@ export function TourExperience({
             <span className="font-mono text-xs text-slate-300">
               {globalStepNumber}/{totalStepsCount} · sec. {sectionIdx + 1}/{TOUR_SECTIONS.length}
             </span>
-            <span className="hidden font-mono text-[11px] text-slate-400 xl:inline">
+            <span className="hidden font-mono text-[11px] text-slate-400 @[74rem]/controls:inline">
               Espacio · ← · →
             </span>
           </div>
+          {!hideFloatingFunnel && (
+            <button
+              type="button"
+              title="¿Por dónde empiezo?"
+              onClick={() => setFunnelDrawerOpen(true)}
+              className="action-secondary size-10 min-h-10 shrink-0 p-0 @[58rem]/controls:w-auto @[58rem]/controls:px-4"
+            >
+              <Sparkles aria-hidden className="size-4 text-sky-300" />
+              <span className="@max-[58rem]/controls:sr-only">¿Por dónde empiezo?</span>
+            </button>
+          )}
         </div>
       </footer>
 
-      {/* Botón flotante «¿Por dónde empiezo?» (oculto en #cualificador) */}
-      {!hideFloatingFunnel && (
-        <button
-          type="button"
-          onClick={() => setFunnelDrawerOpen(true)}
-          className="fixed bottom-16 right-4 z-40 inline-flex cursor-pointer items-center gap-2 rounded-full bg-white px-4 py-2.5 text-xs font-semibold text-slate-950 shadow-xl transition-transform hover:scale-105 sm:bottom-16 sm:right-6"
-        >
-          <Sparkles aria-hidden className="h-3.5 w-3.5" />
-          <span>¿Por dónde empiezo?</span>
-        </button>
-      )}
-
       {/* Cajón modal opaco del cualificador */}
       {funnelDrawerOpen && (
-        <div
-          onClick={() => setFunnelDrawerOpen(false)}
-          className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/75 p-3 backdrop-blur-sm sm:items-center sm:p-6"
+        <PortfolioDialog
+          drawer
+          labelledBy="drawer-embudo-titulo"
+          onDismiss={() => setFunnelDrawerOpen(false)}
         >
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="drawer-embudo-titulo"
-            onClick={(e) => e.stopPropagation()}
-            className="tour-popover relative max-h-[88svh] w-full max-w-3xl overflow-y-auto rounded-3xl p-5 sm:p-6"
-          >
-            <div className="mb-4 flex items-start justify-between gap-4 border-b border-white/10 pb-3">
-              <div>
-                <h2 id="drawer-embudo-titulo" className="font-display text-lg font-bold text-white">
-                  Cualificador rápido en 3 clics
-                </h2>
-                <p className="mt-0.5 text-xs text-slate-300">
-                  Diagnóstico inmediato para orientarte sin formularios largos.
-                </p>
-              </div>
-              <button
-                type="button"
-                aria-label="Cerrar cualificador"
-                onClick={() => setFunnelDrawerOpen(false)}
-                className="cursor-pointer rounded-full border border-white/15 bg-white/5 p-2 text-slate-200 hover:bg-white/10"
-              >
-                <X aria-hidden className="h-4 w-4" />
-              </button>
+          <div className="mb-4 flex items-start justify-between gap-4 border-b border-white/10 pb-3">
+            <div>
+              <h2 id="drawer-embudo-titulo" className="font-display text-2xl font-bold tracking-tight text-balance text-fg">
+                Cualificador rápido en 3 clics
+              </h2>
+              <p className="mt-0.5 text-xs text-slate-300">
+                Diagnóstico inmediato para orientarte sin formularios largos.
+              </p>
             </div>
-
-            <LeadFunnel
-              variant="compact"
-              onNavigateTourSection={(targetId) => jumpToSectionId(targetId)}
-              onAfterNavigate={() => setFunnelDrawerOpen(false)}
-            />
+            <button
+              type="button"
+              aria-label="Cerrar cualificador"
+              onClick={() => setFunnelDrawerOpen(false)}
+              className="action-secondary size-11 shrink-0 p-0"
+            >
+              <X aria-hidden className="h-4 w-4" />
+            </button>
           </div>
-        </div>
+
+          <LeadFunnel
+            variant="compact"
+            onNavigateTourSection={(targetId) => jumpToSectionId(targetId)}
+            onAfterNavigate={() => setFunnelDrawerOpen(false)}
+          />
+        </PortfolioDialog>
       )}
     </div>
   );

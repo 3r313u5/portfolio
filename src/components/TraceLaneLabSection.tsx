@@ -38,17 +38,17 @@ export function TraceLaneLabSection({ repos, githubLive }: TraceLaneLabSectionPr
     <section
       id="laboratorio"
       aria-labelledby="laboratorio-titulo"
-      className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24"
+      className="portfolio-section"
     >
-      <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      <div className="mb-8 flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
         <div>
-          <span className="font-mono text-xs uppercase tracking-widest text-violet-300">
+          <span className="reel-label text-sky-300">
             Laboratorio técnico · Bajo el capó de TraceLane y MisioNero
           </span>
-          <h2 id="laboratorio-titulo" className="mt-2 text-3xl font-bold text-white sm:text-4xl">
+          <h2 id="laboratorio-titulo" className="section-title">
             Cómo funciona mi laboratorio multi-CLI por dentro
           </h2>
-          <p className="mt-2 max-w-2xl text-sm text-slate-300">
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
             Inmersión técnica opcional centrada en la arquitectura de{" "}
             <strong className="font-semibold text-white">TraceLane</strong> y{" "}
             <strong className="font-semibold text-white">MisioNero</strong>: enrutado
@@ -58,7 +58,7 @@ export function TraceLaneLabSection({ repos, githubLive }: TraceLaneLabSectionPr
 
         <Link
           href="/tour#laboratorio-tracelane"
-          className="inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-violet-400/40 bg-violet-400/15 px-4 py-2 text-xs font-semibold text-violet-200 transition-colors hover:bg-violet-400/25 sm:self-auto"
+          className="action-secondary shrink-0 self-start lg:self-auto"
         >
           <Play aria-hidden className="h-3.5 w-3.5" />
           <span>Ver en modo cine</span>
@@ -70,7 +70,7 @@ export function TraceLaneLabSection({ repos, githubLive }: TraceLaneLabSectionPr
         role="tablist"
         aria-label="Secciones del laboratorio técnico"
         onKeyDown={onKeyDown}
-        className="mb-6 flex flex-wrap gap-2"
+        className="mb-8 flex flex-col items-start gap-x-6 border-b border-white/15 md:flex-row md:flex-wrap"
       >
         {LAB_TABS.map((item) => {
           const Icon = item.icon;
@@ -85,11 +85,7 @@ export function TraceLaneLabSection({ repos, githubLive }: TraceLaneLabSectionPr
               aria-controls={`lab-panel-${item.id}`}
               tabIndex={active ? 0 : -1}
               onClick={() => setTab(item.id)}
-              className={`inline-flex cursor-pointer items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
-                active
-                  ? "bg-white text-slate-950 shadow-lg shadow-white/10"
-                  : "glass-pill text-slate-200 hover:bg-white/10 hover:text-white"
-              }`}
+              className="section-choice gap-2"
             >
               <Icon aria-hidden className="h-3.5 w-3.5" />
               <span>{item.label}</span>

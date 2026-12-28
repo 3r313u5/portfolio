@@ -72,10 +72,10 @@ export function EcosystemDiagram({
   );
 
   return (
-    <div className="glass-panel mt-10 rounded-3xl p-5 sm:p-8">
-      <div className="flex flex-col justify-between gap-3 border-b border-white/10 pb-6 sm:flex-row sm:items-end">
+    <div className="mt-4 @container">
+      <div className="flex flex-col justify-between gap-3 border-b border-white/10 pb-6 @4xl:flex-row @4xl:items-end">
         <div>
-          <span className="font-mono text-xs uppercase tracking-widest text-sky-300">
+          <span className="reel-label text-sky-300">
             Mapa del ecosistema
           </span>
           <h3 className="mt-1.5 text-2xl font-bold text-white">
@@ -89,10 +89,10 @@ export function EcosystemDiagram({
       </div>
 
       {/* Dos líneas de producto + base compartida */}
-      <div className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-2">
+      <div className="mt-6 grid grid-cols-1 gap-4 @5xl:grid-cols-2">
         {/* Línea 1: OpenRep <-> TimeTuck */}
-        <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-4">
-          <div className="mb-3 flex items-center justify-between gap-2">
+        <div className="rounded-2xl border border-white/15 bg-white/[0.02] p-3">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <span className="font-mono text-[11px] uppercase tracking-wider text-emerald-300">
               Línea 1 · Salud y planificación personal
             </span>
@@ -100,18 +100,18 @@ export function EcosystemDiagram({
               Puente API + .ics
             </span>
           </div>
-          <div className="grid grid-cols-1 items-center gap-3 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
+          <div className="grid grid-cols-1 items-center gap-3 @xl:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
             <NodeButton
               node={openrep}
               selected={selectedId === openrep.id}
               onSelect={() => setSelectedId(openrep.id)}
             />
-            <div className="flex items-center justify-center gap-1.5 font-mono text-[11px] text-sky-300 sm:flex-col">
-              <span className="hidden text-[10px] text-slate-300 sm:inline">sesiones</span>
+            <div className="flex items-center justify-center gap-1.5 font-mono text-[11px] text-sky-300 @xl:flex-col">
+              <span className="hidden text-[10px] text-slate-300 @xl:inline">sesiones</span>
               <span className="rounded-full border border-white/10 bg-white/5 px-2 py-1 text-center">
                 ⇄
               </span>
-              <span className="sm:hidden">Puente API + .ics</span>
+              <span className="@xl:hidden">Puente API + .ics</span>
             </div>
             <NodeButton
               node={timetuck}
@@ -122,8 +122,8 @@ export function EcosystemDiagram({
         </div>
 
         {/* Línea 2: MisioNero -> TraceLane */}
-        <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-4">
-          <div className="mb-3 flex items-center justify-between gap-2">
+        <div className="rounded-2xl border border-white/15 bg-white/[0.02] p-3">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <span className="font-mono text-[11px] uppercase tracking-wider text-violet-300">
               Línea 2 · Ingeniería agéntica multi-CLI
             </span>
@@ -131,18 +131,18 @@ export function EcosystemDiagram({
               Desacoplado
             </span>
           </div>
-          <div className="grid grid-cols-1 items-center gap-3 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
+          <div className="grid grid-cols-1 items-center gap-3 @xl:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
             <NodeButton
               node={misionero}
               selected={selectedId === misionero.id}
               onSelect={() => setSelectedId(misionero.id)}
             />
-            <div className="flex items-center justify-center gap-1.5 font-mono text-[11px] text-violet-300 sm:flex-col">
-              <span className="hidden text-[10px] text-slate-300 sm:inline">extrae</span>
+            <div className="flex items-center justify-center gap-1.5 font-mono text-[11px] text-violet-300 @xl:flex-col">
+              <span className="hidden text-[10px] text-slate-300 @xl:inline">extrae</span>
               <span className="rounded-full border border-white/10 bg-white/5 px-2 py-1">
                 <ArrowRight aria-hidden className="h-3.5 w-3.5" />
               </span>
-              <span className="sm:hidden">Extracción limpia</span>
+              <span className="@xl:hidden">Extracción limpia</span>
             </div>
             <NodeButton
               node={tracelane}
@@ -159,7 +159,7 @@ export function EcosystemDiagram({
           type="button"
           aria-pressed={selectedId === infra.id}
           onClick={() => setSelectedId(infra.id)}
-          className={`flex w-full cursor-pointer flex-wrap items-center justify-between gap-3 rounded-2xl border px-4 py-3 text-left transition-colors ${
+          className={`selection-mark flex w-full cursor-pointer flex-wrap items-center justify-between gap-3 rounded-2xl border px-4 py-3 text-left transition-colors ${
             selectedId === infra.id
               ? NODE_ACCENT[infra.accent].ring
               : "border-white/10 bg-white/[0.02] text-slate-300 hover:border-white/25 hover:bg-white/[0.05]"
@@ -179,8 +179,8 @@ export function EcosystemDiagram({
       </div>
 
       {/* Panel de detalle del nodo activo */}
-      <div className="mt-6 grid grid-cols-1 gap-5 rounded-2xl border border-white/10 bg-surface p-5 lg:grid-cols-12">
-        <div className="space-y-3 lg:col-span-7">
+      <div className="mt-6 grid grid-cols-1 gap-5 rounded-2xl border border-white/10 bg-surface p-5 @4xl:grid-cols-12">
+        <div className="space-y-3 @4xl:col-span-7">
           <div className="flex flex-wrap items-center gap-2.5">
             <span className={`h-2.5 w-2.5 rounded-full ${style.dot}`} aria-hidden />
             <h4 className="font-display text-xl font-bold text-white">{active.label}</h4>
@@ -199,7 +199,7 @@ export function EcosystemDiagram({
           </ul>
         </div>
 
-        <div className="flex flex-col justify-between gap-4 border-t border-white/10 pt-4 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-5 lg:pt-0">
+        <div className="flex flex-col justify-between gap-4 border-t border-white/10 pt-4 @4xl:col-span-5 @4xl:border-l @4xl:border-t-0 @4xl:pl-5 @4xl:pt-0">
           <div className="space-y-2.5">
             <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-slate-300">
               <GitBranch aria-hidden className="h-3.5 w-3.5 text-sky-300" />
@@ -220,7 +220,7 @@ export function EcosystemDiagram({
             <button
               type="button"
               onClick={() => onSelectProduct?.(active.productId!)}
-              className="inline-flex cursor-pointer items-center justify-center gap-2 self-start rounded-full bg-white px-4 py-2 text-xs font-semibold text-slate-950 transition-colors hover:bg-sky-100"
+              className="action-primary self-start"
             >
               <Layers aria-hidden className="h-3.5 w-3.5" />
               <span>Abrir ficha de {active.label}</span>
@@ -247,7 +247,7 @@ function NodeButton({
       type="button"
       aria-pressed={selected}
       onClick={onSelect}
-      className={`flex w-full cursor-pointer flex-col items-start rounded-2xl border p-3.5 text-left transition-colors ${
+      className={`selection-mark flex w-full cursor-pointer flex-col items-start rounded-2xl border p-3.5 text-left transition-colors ${
         selected
           ? accent.ring
           : "border-white/10 bg-surface text-slate-300 hover:border-white/25 hover:bg-white/[0.05]"

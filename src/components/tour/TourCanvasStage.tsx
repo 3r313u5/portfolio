@@ -1190,7 +1190,7 @@ export function TourCanvasStage({
       </div>
 
       {sceneId === "cuatro-puertas" && (
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+        <div className="grid grid-cols-2 gap-2 wrap-anywhere sm:grid-cols-4">
           {FOUR_DOORS.map((door, idx) => {
             const focused = activeDoorIdx === idx || hoveredDoor === idx;
             return (

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { CheckCircle2, Cpu, ShieldCheck, ArrowRight } from "lucide-react";
 import { ARCHITECTURE_NODES } from "@/data/portfolio";
 
@@ -38,6 +38,7 @@ export function ArchitecturePlayground({
 }: {
   embedded?: boolean;
 } = {}) {
+  const reduceMotion = useReducedMotion();
   const [selectedId, setSelectedId] = useState<string>(ARCHITECTURE_NODES[1].id);
   const active =
     ARCHITECTURE_NODES.find((n) => n.id === selectedId) ?? ARCHITECTURE_NODES[0];
@@ -49,27 +50,27 @@ export function ArchitecturePlayground({
       className={
         embedded
           ? "w-full py-2"
-          : "mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24"
+          : "portfolio-section"
       }
     >
-      <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      <div className="mb-8 flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
         <div>
-          <span className="font-mono text-xs uppercase tracking-widest text-sky-300">
+          <span className="reel-label text-sky-300">
             Arquitectura interactiva
           </span>
           <h2 className="mt-2 text-2xl font-bold text-white sm:text-3xl">
             Cómo pasa una petición a producción sin perder control
           </h2>
         </div>
-        <p className="max-w-md text-sm text-slate-400">
+        <p className="max-w-md text-sm leading-relaxed text-slate-300">
           Haz clic en cada etapa del flujo para inspeccionar el problema real, la
           decisión técnica y las garantías que aplica el sistema.
         </p>
       </div>
 
       {/* Interactive Node Pipeline */}
-      <div className="glass-panel rounded-3xl p-5 sm:p-8">
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+      <div className="border-t border-white/15 pt-5">
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,9rem),1fr))] gap-3">
           {ARCHITECTURE_NODES.map((node, index) => {
             const isSelected = node.id === active.id;
             const nodeStyle = ACCENT_STYLES[node.accent];
@@ -96,7 +97,7 @@ export function ArchitecturePlayground({
                 </span>
                 {isSelected && (
                   <motion.span
-                    layoutId="arch-active-bar"
+                    layoutId={reduceMotion ? undefined : "arch-active-bar"}
                     className={`mt-2.5 h-1 w-8 rounded-full ${nodeStyle.dot}`}
                   />
                 )}
@@ -112,11 +113,11 @@ export function ArchitecturePlayground({
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.22 }}
+            transition={{ duration: reduceMotion ? 0 : 0.22 }}
             className="mt-8 grid grid-cols-1 gap-6 border-t border-white/10 pt-8 lg:grid-cols-12"
           >
             <div className="space-y-4 lg:col-span-7">
-              <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center gap-3">
                 <span
                   className={`rounded-full border px-3 py-1 font-mono text-xs ${style.ring}`}
                 >

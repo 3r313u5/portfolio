@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { ArrowRight, CheckCircle2, Play } from "lucide-react";
 import { dispatchInlineTourJump } from "@/components/InlineTourPlayer";
 import {
@@ -12,23 +11,11 @@ import {
   type FreelanceServiceItem,
 } from "@/data/tour";
 
-const DOOR_ACCENT: Record<DoorCard["accent"], { tag: string; border: string }> = {
-  cyan: {
-    tag: "border-sky-400/35 bg-sky-400/10 text-sky-200",
-    border: "hover:border-sky-400/45",
-  },
-  emerald: {
-    tag: "border-emerald-400/35 bg-emerald-400/10 text-emerald-200",
-    border: "hover:border-emerald-400/45",
-  },
-  violet: {
-    tag: "border-violet-400/35 bg-violet-400/10 text-violet-200",
-    border: "hover:border-violet-400/45",
-  },
-  amber: {
-    tag: "border-amber-400/35 bg-amber-400/10 text-amber-200",
-    border: "hover:border-amber-400/45",
-  },
+const DOOR_ACCENT: Record<DoorCard["accent"], string> = {
+  cyan: "border-sky-400/60 text-sky-300",
+  emerald: "border-emerald-400/60 text-emerald-300",
+  violet: "border-violet-400/60 text-violet-300",
+  amber: "border-amber-400/60 text-amber-300",
 };
 
 const SERVICE_ACCENT: Record<FreelanceServiceItem["accent"], string> = {
@@ -42,22 +29,22 @@ export function DoorsAndServicesSection() {
     <section
       id="servicios"
       aria-labelledby="servicios-titulo"
-      className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24"
+      className="portfolio-section"
     >
       {/* Cabecera + acceso directo al tour narrado */}
-      <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      <div className="mb-8 flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
         <div>
-          <span className="font-mono text-xs uppercase tracking-widest text-emerald-300">
+          <span className="reel-label text-sky-300">
             Cuatro puertas · Empleo, Freelance &amp; Productos
           </span>
-          <h2 id="servicios-titulo" className="mt-2 text-3xl font-bold text-white sm:text-4xl">
+          <h2 id="servicios-titulo" className="section-title">
             Cómo puedo ayudarte hoy
           </h2>
         </div>
 
         <Link
           href="/tour"
-          className="inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-sky-400/40 bg-sky-400/15 px-4 py-2 text-xs font-semibold text-sky-200 transition-colors hover:bg-sky-400/25 sm:self-auto"
+          className="action-secondary self-start lg:self-auto"
         >
           <Play aria-hidden className="h-3.5 w-3.5" />
           <span>Abrir en modo cine</span>
@@ -65,31 +52,24 @@ export function DoorsAndServicesSection() {
       </div>
 
       {/* 4 Puertas */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-x-8 gap-y-6 md:grid-cols-2">
         {FOUR_DOORS.map((door) => {
           const style = DOOR_ACCENT[door.accent];
           return (
-            <motion.article
-              key={door.id}
-              whileHover={{ y: -3 }}
-              transition={{ type: "spring", stiffness: 320, damping: 26 }}
-              className={`glass-panel flex flex-col justify-between rounded-3xl p-5 transition-colors ${style.border}`}
-            >
+            <article key={door.id} className="flex flex-col justify-between">
               <div>
-                <div className="flex items-center justify-between gap-2">
-                  <span className={`rounded-full border px-2.5 py-0.5 font-mono text-[11px] ${style.tag}`}>
-                    Puerta {door.number}
-                  </span>
+                <div className={`reel-label border-t-2 pt-4 ${style}`}>
+                  Puerta {door.number}
                 </div>
-                <h3 className="mt-3 font-display text-xl font-bold text-white">{door.title}</h3>
-                <p className="mt-0.5 font-mono text-[11px] text-sky-300">{door.subtitle}</p>
+                <h3 className="mt-2 font-display text-2xl font-bold text-white">{door.title}</h3>
+                <p className="mt-1 font-mono text-xs text-fg-soft">{door.subtitle}</p>
                 <p className="mt-2.5 text-sm leading-relaxed text-slate-300">{door.detail}</p>
               </div>
 
-              <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-3">
+              <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1">
                 <a
                   href={door.homeHref}
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-white transition-colors hover:text-sky-300"
+                  className="action-secondary"
                 >
                   <span>{door.ctaLabel}</span>
                   <ArrowRight aria-hidden className="h-3.5 w-3.5" />
@@ -103,22 +83,22 @@ export function DoorsAndServicesSection() {
                       scrollToHero: true,
                     })
                   }
-                  className="inline-flex cursor-pointer items-center gap-1 font-mono text-[11px] text-sky-300 underline-offset-4 hover:text-sky-200 hover:underline"
+                  className="action-link"
                 >
                   <Play aria-hidden className="h-3 w-3" />
                   <span>Escuchar aquí</span>
                 </button>
               </div>
-            </motion.article>
+            </article>
           );
         })}
       </div>
 
       {/* Servicios Freelance */}
-      <div id="servicios-freelance" className="mt-12 space-y-6">
-        <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+      <div id="servicios-freelance" className="mt-16 scroll-mt-20 space-y-6">
+        <div className="flex flex-col justify-between gap-3 lg:flex-row lg:items-end">
           <div>
-            <span className="font-mono text-xs uppercase tracking-widest text-sky-300">
+            <span className="reel-label text-sky-300">
               Servicios freelance · Alcance acotado
             </span>
             <h3 className="mt-1.5 font-display text-2xl font-bold text-white sm:text-3xl">
@@ -127,17 +107,17 @@ export function DoorsAndServicesSection() {
           </div>
           <Link
             href="/tour#servicios-freelance"
-            className="font-mono text-xs text-sky-300 underline-offset-4 hover:underline"
+            className="action-link self-start lg:self-auto"
           >
             Ver explicado en el tour →
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
+        <div className="grid gap-7 lg:grid-cols-3">
           {FREELANCE_SERVICES.map((service) => (
             <article
               key={service.id}
-              className="glass-panel flex flex-col justify-between rounded-3xl p-5 sm:p-6"
+              className="flex flex-col justify-between border-t border-white/20 pt-5"
             >
               <div>
                 <span className={`font-mono text-[11px] uppercase tracking-wider ${SERVICE_ACCENT[service.accent]}`}>
@@ -147,9 +127,9 @@ export function DoorsAndServicesSection() {
                 <p className="mt-2 text-sm leading-relaxed text-slate-300">{service.summary}</p>
               </div>
 
-              <ul className="mt-4 space-y-2 border-t border-white/10 pt-4">
+              <ul className="mt-4 space-y-2">
                 {service.deliverables.map((item) => (
-                  <li key={item} className="flex items-start gap-2 text-xs leading-relaxed text-slate-200">
+                  <li key={item} className="flex items-start gap-2 text-sm leading-relaxed text-slate-200">
                     <CheckCircle2 aria-hidden className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-300" />
                     <span>{item}</span>
                   </li>
@@ -162,9 +142,9 @@ export function DoorsAndServicesSection() {
 
       {/* Metodología de entrega y pagos por hitos */}
       <div className="glass-panel mt-10 rounded-3xl p-5 sm:p-7">
-        <div className="mb-6 flex flex-col justify-between gap-3 border-b border-white/10 pb-5 sm:flex-row sm:items-end">
+        <div className="mb-6 flex flex-col justify-between gap-3 border-b border-white/10 pb-5 lg:flex-row lg:items-end">
           <div>
-            <span className="font-mono text-xs uppercase tracking-widest text-amber-300">
+            <span className="reel-label text-sky-300">
               Metodología y pagos
             </span>
             <h3 className="mt-1 font-display text-xl font-bold text-white sm:text-2xl">
@@ -173,24 +153,24 @@ export function DoorsAndServicesSection() {
           </div>
           <a
             href="#embudo"
-            className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-full bg-white px-4 py-2 text-xs font-semibold text-slate-950 transition-colors hover:bg-sky-100 sm:self-auto"
+            className="action-primary self-start lg:self-auto"
           >
             <span>Solicitar diagnóstico en 3 clics</span>
             <ArrowRight aria-hidden className="h-3.5 w-3.5" />
           </a>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-x-8 gap-y-6 md:grid-cols-2">
           {DELIVERY_STEPS.map((item) => (
             <div
               key={item.step}
-              className="rounded-2xl border border-white/10 bg-white/[0.03] p-4"
+              className="border-l border-sky-300/40 pl-4"
             >
               <span className="font-mono text-xs font-bold text-emerald-300">
                 HITO {item.step}
               </span>
               <h4 className="mt-1.5 font-display text-base font-bold text-white">{item.title}</h4>
-              <p className="mt-1.5 text-xs leading-relaxed text-slate-300">{item.detail}</p>
+              <p className="mt-1.5 text-sm leading-relaxed text-slate-300">{item.detail}</p>
             </div>
           ))}
         </div>

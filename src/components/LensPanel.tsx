@@ -153,7 +153,7 @@ export function LensCopy({ lens, headingId }: { lens: LensMode; headingId: strin
 /** Las tres pruebas de la lente se leen en columnas o como un árbol en móvil. */
 export function LensProofs({ lens }: { lens: LensMode }) {
   return (
-    <ul className="grid grid-cols-1 sm:grid-cols-3 sm:gap-6 sm:border-t sm:border-white/15 sm:pt-5 lg:col-span-2">
+    <ul data-lens-proofs className="grid grid-cols-1 sm:grid-cols-3 sm:gap-6 sm:border-t sm:border-white/15 sm:pt-5 lg:col-span-2">
       {HERO_LENS[lens].proofs.map((proof, idx) => (
         <motion.li
           key={`${lens}-${proof.label}`}
