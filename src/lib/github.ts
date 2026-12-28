@@ -97,7 +97,7 @@ const FALLBACK_REPOS: PublicRepo[] = [
     description:
       "Set2Sweat permite registrar series, peso y descansos desde el móvil y consultar el mapa muscular semanal.",
     htmlUrl: "https://github.com/3r313u5/openrep",
-    homepage: "https://openrep.51.170.62.89.sslip.io",
+    homepage: "https://set2sweat.51.170.62.89.sslip.io",
     language: "TypeScript",
     stars: null,
     updatedAt: null,
