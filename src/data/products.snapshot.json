@@ -98,27 +98,31 @@
     "featured": true,
     "title": "TraceLane",
     "subtitle": "Motor de enrutado multiagente",
-    "tagline": "Calidad primero para elegir modelo, esfuerzo y revisión cruzada, con la cuota de cada suscripción como desempate",
+    "tagline": "Planificación, ejecución y una revisión independiente según la tarea y las cuotas disponibles",
     "category": "AI Engineering · Developer Tooling",
     "phase": "Prototipo autoalojable en pausa · 5 de 6 hitos",
-    "status": "Enrutado por calidad disponible mediante ruta",
+    "status": "Orca · G6 con reparto y calibración local",
     "statusTone": "violet",
     "visual": "tracelane",
-    "summary": "Motor de enrutado que elige modelo, esfuerzo y revisor según la tarea con una sola política: gana la mayor calidad, y el consumo de cuota de cada suscripción solo desempata. Se consulta con el comando local ruta, con las cuotas del momento; Orca lo utiliza una vez actualizada la copia principal y activada por separado la nueva skill orquestador-orca. Todavía decide con notas estimadas, sin mediciones propias. El proyecto conserva un prototipo autoalojable con sesiones de Claude Code y Codex, diffs por encargo y aislamiento en git worktrees.",
+    "summary": "TraceLane recomienda perfiles, modelos y niveles de esfuerzo por fase en Orca. G6 compara un ejecutor con equipos de dos a cuatro y explica cuándo conviene repartir el trabajo. Conserva la matriz G5 como referencia y permite ajustar la elección individual con resultados locales validados. El prototipo autoalojable mantiene Claude Code y Codex en copias de trabajo aisladas.",
     "liveNow": [
-      "El comando local ruta da el ejecutor con las cuotas del momento y, al lanzar la revisión, un revisor de un proveedor que no haya editado.",
-      "Una política única de calidad primero, sin modos: el consumo de cuota solo desempata y una bolsa al 95 % de uso deja de elegirse.",
-      "Matriz exportada en tres tablas por complejidad, catálogo de los modelos que Orca puede lanzar y registro de encargos sin texto libre.",
+      "Orca puede elegir Gemini Helium en los cuatro niveles verificados por Antigravity. Hydrogen se conserva en el historial y queda fuera de las recomendaciones.",
+      "La consulta local de Orca compara duración, trabajo acumulado, coste, calidad por paquete y cuota para una revisión independiente. Puede reasignar solo las partes pendientes. La recomendación deja el inicio de las sesiones en manos de quien coordina.",
+      "La consulta local ruta distingue el alcance y los límites de la especialista de los argumentos de cada fase. En un relevo, el mismo perfil puede continuar con otro agente.",
+      "La señal explícita --larga permite usar Astra con esfuerzo persistent para ejecutar encargos de horas de trabajo autónomo iterativo cuando hay una vía habilitada.",
+      "La matriz exportada conserva la referencia individual G5. El registro privado mantiene los cierres anteriores y admite intentos, editores y resultados. La calibración exige alternativas observadas y una validación en un periodo posterior.",
       "El prototipo ejecuta sesiones reales de Claude Code y Codex, muestra diffs por encargo y aísla escritores en git worktrees."
     ],
     "nextUp": [
-      "Sonda atendida de 8 procesos como mucho para saber si la cuota de Claude se puede leer sola y si Orca respeta el esfuerzo xhigh de Neon.",
-      "Banco de pruebas propio, con su plan y su aprobación, para medir la calidad en código; hasta entonces las tablas usan notas estimadas."
+      "Contrastar las previsiones de tiempo, trabajo y cuota con encargos comparables y medir cuántos permiten evaluar alternativas sin repetir tareas.",
+      "Verificar en Orca los esfuerzos de Opus 5.6 y Sonnet 5.6 que aún no se han lanzado (low y medium de Opus, low y xhigh de Sonnet) antes de que el enrutado los elija automáticamente.",
+      "Mantener fuera el nivel Extra de Neon hasta disponer de nueva evidencia de admisión por Orca.",
+      "Medir la calidad en código con un banco de pruebas propio cuando se apruebe su plan."
     ],
     "highlights": [
-      "Calidad primero: ninguna candidata con menos calidad gana por gastar menos cuota.",
-      "La revisión cruzada excluye a todos los proveedores que hayan editado el encargo.",
-      "El relevo por cuota pasa a la mejor candidata que quede, del mismo proveedor solo si iguala su calidad, y vuelve a comprobar el revisor."
+      "En un ejemplo ficticio con dos tareas independientes, el reparto estima 46 minutos hasta la aceptación frente a 62 en solitario. Supone 4 minutos más de trabajo acumulado y 1,20 USD más de coste estimado. Si una tarea depende de la otra, recomienda un único ejecutor.",
+      "La revisión cruzada excluye a todos los proveedores que hayan editado el encargo, incluso tras los relevos.",
+      "Al 95 % de uso en cualquier ventana válida, la bolsa queda en reserva para las tres fases. Fable exige margen semanal tanto en Claude como en su propia bolsa."
     ],
     "stack": [
       "Next.js",
