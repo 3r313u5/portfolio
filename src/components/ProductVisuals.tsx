@@ -32,6 +32,7 @@ const TONE_FILL: Record<ProductStatusTone, { soft: string; stroke: string; solid
 /** Iconos publicados por cada app, por `id` del catálogo. Sin entrada, la ficha va sin icono. */
 const PRODUCT_ICONS: Record<string, string> = {
   openrep: "/media/products/set2sweat-icon-192.png",
+  timetuck: "/icons/timetuck.png",
 };
 
 /** Icono de la app. Acompaña siempre al nombre escrito, por eso va sin texto alternativo. */
@@ -124,88 +125,118 @@ function TimeTuckSvg() {
   );
 }
 
+/** Silueta del mapa muscular de Set2Sweat: media figura, reflejada sobre x = 100. */
+const BODY_HALF =
+  "M100 50 L91 50 C91 62 90 69 86 72 C78 75 68 75 60 78 C51 81 46 90 46 102 " +
+  "C45 118 43 134 42 150 C41 164 38 176 37 190 C36 204 36 218 37 228 " +
+  "C34 236 33 248 35 256 C37 262 44 262 46 256 C48 248 49 238 49 228 " +
+  "C52 212 57 196 59 180 C61 164 65 146 67 124 C68 138 70 156 72 170 " +
+  "C73 184 69 198 66 212 C62 230 60 252 61 274 C62 296 65 312 67 326 " +
+  "C65 338 63 352 64 368 C65 386 70 400 72 414 C71 422 65 428 65 432 " +
+  "C65 437 86 437 88 432 C89 424 86 418 86 412 C88 396 91 378 91 362 " +
+  "C91 348 89 338 90 326 C92 300 96 262 100 234 Z";
+const BODY_SHOULDER =
+  "M62 80.5 C54 82 49 90 49 102 C49 110 49.5 116 50.5 121 C56 117 62 109 66 99 C67 91 66.5 85 62 80.5 Z";
+const BODY_UPPER_ARM =
+  "M49 127 C55 125 61 120 65 113 C66 127 63.5 147 60 162 C56 166 50 166 46 162 C45 150 46 137 49 127 Z";
+
+/** Más series en la semana, color más intenso. */
+const LOAD = { low: "fill-sky-400/35", mid: "fill-sky-400/65", high: "fill-sky-400" } as const;
+
+type BodyZone = { d: string; load: keyof typeof LOAD };
+
+const BODY_FRONT: BodyZone[] = [
+  { d: BODY_SHOULDER, load: "mid" },
+  {
+    d: "M71 84 C80 82 92 83 98.5 86 L98.5 119 C92 125 80 125 73 119 C69 113 68 105 68 99 C68.5 93 69 88 71 84 Z",
+    load: "high",
+  },
+  { d: BODY_UPPER_ARM, load: "low" },
+  {
+    d: "M68 224 C73 230 78 234 83 236.5 C85.5 262 87.5 290 87 316 C82 321 74 321 69.5 316 C65.5 298 63.5 270 64.5 250 C64.5 240 66 231 68 224 Z",
+    load: "mid",
+  },
+];
+
+const BODY_BACK: BodyZone[] = [
+  { d: BODY_SHOULDER, load: "mid" },
+  {
+    d: "M70 91 C77 91.5 84.5 94.5 90 100.5 C93 115 96 131 98 147 C96 157 93 166 89 174 C81.5 170 76.5 164 73.5 156 C71.5 140 70 122 69.5 108 C69.2 102 69.4 96 70 91 Z",
+    load: "high",
+  },
+  { d: BODY_UPPER_ARM, load: "mid" },
+  {
+    d: "M69 213.5 C77 207.5 90 207.5 98 213.5 L98 240 C92 250 78 251 70 244 C66 235 66 222 69 213.5 Z",
+    load: "low",
+  },
+  {
+    d: "M66.5 251 C74 257.5 89 257.5 95.5 250 C94.5 272 91.5 298 88.5 318 C83.5 322 74.5 322 69.5 318 C66 298 64 272 66.5 251 Z",
+    load: "low",
+  },
+];
+
+function BodyFigure({ x, zones }: { x: number; zones: BodyZone[] }) {
+  const half = (
+    <>
+      <path d={BODY_HALF} className="fill-slate-400/30" />
+      {zones.map((zone) => (
+        <path key={zone.d} d={zone.d} className={LOAD[zone.load]} />
+      ))}
+    </>
+  );
+  return (
+    <svg x={x} y="37" width="43" height="124.5" viewBox="24 4 152 440">
+      <ellipse cx="100" cy="34" rx="16" ry="22" className="fill-slate-400/30" />
+      {half}
+      <g transform="translate(200 0) scale(-1 1)">{half}</g>
+    </svg>
+  );
+}
+
+/** Ejemplo inventado: dos series hechas y la tercera en curso. */
+const SAMPLE_SETS = [
+  { weight: "60 kg", reps: "10 reps", done: true },
+  { weight: "60 kg", reps: "10 reps", done: true },
+  { weight: "62,5 kg", reps: "8 reps", done: false },
+];
+
 function OpenRepSvg() {
   return (
     <svg viewBox="0 0 320 180" className="h-full w-full select-none">
-      <defs>
-        <pattern id="openrep-null-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-          <line x1="0" y1="0" x2="0" y2="5" className="stroke-slate-400/60" strokeWidth="1.5" />
-        </pattern>
-      </defs>
+      {/* Sesión de la rutina: ejercicio y series con peso y repeticiones */}
+      <rect x="10" y="10" width="182" height="160" rx="12" className="fill-white/[0.03] stroke-white/10" strokeWidth="1" />
+      <text x="20" y="28" className="fill-sky-300 font-mono text-[10px]">RUTINA · EMPUJE</text>
+      <text x="20" y="46" className="fill-fg font-display text-[15px] font-bold">Press de banca</text>
+      {SAMPLE_SETS.map((set, index) => (
+        <g key={index} transform={`translate(20 ${56 + index * 35})`}>
+          <rect
+            width="162"
+            height="30"
+            rx="8"
+            className={set.done ? "fill-white/5 stroke-white/10" : "fill-sky-400/15 stroke-sky-400"}
+            strokeWidth={set.done ? 1 : 1.4}
+          />
+          {set.done ? (
+            <>
+              <circle cx="17" cy="15" r="8" className="fill-emerald-400/20" />
+              <path d="M13.2 15.2 L16 18 L21 12.4" fill="none" className="stroke-emerald-300" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+            </>
+          ) : (
+            <>
+              <circle cx="17" cy="15" r="8" className="fill-sky-400/25" />
+              <text x="17" y="18.6" textAnchor="middle" className="fill-sky-200 font-mono text-[10px] font-bold">{index + 1}</text>
+            </>
+          )}
+          <text x="34" y="19.2" className="fill-fg font-mono text-[12px] font-bold">{set.weight}</text>
+          <text x="152" y="19.2" textAnchor="end" className="fill-fg font-mono text-[12px]">{set.reps}</text>
+        </g>
+      ))}
 
-      {/* Cabecera */}
-      <rect x="10" y="10" width="300" height="22" rx="8" className="fill-white/5 stroke-white/10" strokeWidth="1" />
-      <text x="20" y="24" className="fill-sky-300 font-mono text-[7.5px]">MAPA 15 GRUPOS · null !== 0</text>
-      <rect x="226" y="15" width="76" height="12" rx="6" className="fill-sky-400/15 stroke-sky-400/40" strokeWidth="0.8" />
-      <text x="264" y="23.5" textAnchor="middle" className="fill-sky-200 font-mono text-[6.5px]">1 + 0,5 · AA</text>
-
-      {/* Silueta frontal simplificada */}
-      <g transform="translate(26, 40)">
-        <rect x="0" y="0" width="72" height="128" rx="12" className="fill-white/[0.03] stroke-white/10" strokeWidth="1" />
-        <circle cx="36" cy="18" r="7" className="fill-white/10 stroke-white/20" strokeWidth="1" />
-        {/* Hombros / pecho alto */}
-        <rect x="18" y="30" width="36" height="16" rx="5" className="fill-sky-400/60 stroke-sky-300" strokeWidth="0.9" />
-        {/* Brazos */}
-        <rect x="9" y="32" width="7" height="32" rx="3.5" className="fill-sky-400/35 stroke-sky-300/70" strokeWidth="0.8" />
-        <rect x="56" y="32" width="7" height="32" rx="3.5" className="fill-sky-400/35 stroke-sky-300/70" strokeWidth="0.8" />
-        {/* Core: explicit 0 */}
-        <rect x="23" y="49" width="26" height="20" rx="4" className="fill-slate-400/25 stroke-slate-300/60" strokeWidth="0.9" />
-        {/* Piernas: izquierda registrada, derecha null (trama discontinua) */}
-        <rect x="21" y="74" width="12" height="42" rx="5" className="fill-emerald-400/45 stroke-emerald-300" strokeWidth="0.9" />
-        <rect
-          x="39"
-          y="74"
-          width="12"
-          height="42"
-          rx="5"
-          fill="url(#openrep-null-hatch)"
-          className="stroke-slate-300/70"
-          strokeWidth="1"
-          strokeDasharray="3 2"
-        />
-        <text x="36" y="124" textAnchor="middle" className="fill-fg-soft font-mono text-[6.5px]">FRONTAL</text>
-      </g>
-
-      {/* Silueta trasera simplificada */}
-      <g transform="translate(106, 40)">
-        <rect x="0" y="0" width="72" height="128" rx="12" className="fill-white/[0.03] stroke-white/10" strokeWidth="1" />
-        <circle cx="36" cy="18" r="7" className="fill-white/10 stroke-white/20" strokeWidth="1" />
-        {/* Dorsal */}
-        <polygon points="18,30 54,30 48,54 24,54" className="fill-sky-400/75 stroke-sky-200" strokeWidth="0.9" />
-        {/* Lumbar */}
-        <rect x="25" y="56" width="22" height="13" rx="3" className="fill-sky-400/30 stroke-sky-300/70" strokeWidth="0.8" />
-        {/* Isquios / gemelos */}
-        <rect x="21" y="74" width="12" height="24" rx="4" className="fill-sky-400/50 stroke-sky-300" strokeWidth="0.8" />
-        <rect x="39" y="74" width="12" height="24" rx="4" className="fill-sky-400/50 stroke-sky-300" strokeWidth="0.8" />
-        <rect x="22" y="101" width="10" height="15" rx="3.5" className="fill-slate-400/25 stroke-slate-300/60" strokeWidth="0.8" />
-        <rect x="40" y="101" width="10" height="15" rx="3.5" className="fill-slate-400/25 stroke-slate-300/60" strokeWidth="0.8" />
-        <text x="36" y="124" textAnchor="middle" className="fill-fg-soft font-mono text-[6.5px]">TRASERA</text>
-      </g>
-
-      {/* Panel derecho: leyenda null/0/>0 y barras */}
-      <g transform="translate(188, 40)">
-        <rect x="0" y="0" width="122" height="128" rx="12" className="fill-white/[0.03] stroke-white/10" strokeWidth="1" />
-        <text x="10" y="16" className="fill-fg font-mono text-[7px] font-bold">SEMÁNTICA ESTRICTA</text>
-
-        <rect x="10" y="24" width="12" height="10" rx="3" fill="url(#openrep-null-hatch)" className="stroke-slate-300/70" strokeWidth="0.9" strokeDasharray="2.5 1.5" />
-        <text x="28" y="31.5" className="fill-fg-soft font-mono text-[7px]">null · sin dato</text>
-
-        <rect x="10" y="39" width="12" height="10" rx="3" className="fill-slate-400/30 stroke-slate-300/60" strokeWidth="0.9" />
-        <text x="28" y="46.5" className="fill-fg-soft font-mono text-[7px]">0 · descanso</text>
-
-        <rect x="10" y="54" width="12" height="10" rx="3" className="fill-sky-400/70 stroke-sky-200" strokeWidth="0.9" />
-        <text x="28" y="61.5" className="fill-sky-200 font-mono text-[7px]">&gt;0 · series (0,5)</text>
-
-        {/* Mini barras de volumen */}
-        <line x1="10" y1="73" x2="112" y2="73" className="stroke-white/10" strokeWidth="1" />
-        <text x="10" y="85" className="fill-fg-soft font-mono text-[6.5px]">6 PILARES DE SALUD</text>
-        <rect x="10" y="92" width="98" height="6" rx="3" className="fill-white/10" />
-        <rect x="10" y="92" width="76" height="6" rx="3" className="fill-sky-400/80" />
-        <rect x="10" y="103" width="98" height="6" rx="3" className="fill-white/10" />
-        <rect x="10" y="103" width="58" height="6" rx="3" className="fill-emerald-400/80" />
-        <rect x="10" y="114" width="98" height="6" rx="3" className="fill-white/10" />
-        <rect x="10" y="114" width="84" height="6" rx="3" className="fill-violet-400/80" />
-      </g>
+      {/* Mapa semanal por grupo muscular, de frente y de espalda */}
+      <rect x="200" y="10" width="110" height="160" rx="12" className="fill-white/[0.03] stroke-white/10" strokeWidth="1" />
+      <text x="255" y="28" textAnchor="middle" className="fill-sky-300 font-mono text-[10px]">MAPA SEMANAL</text>
+      <BodyFigure x={209} zones={BODY_FRONT} />
+      <BodyFigure x={258} zones={BODY_BACK} />
     </svg>
   );
 }

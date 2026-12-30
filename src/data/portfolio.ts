@@ -575,7 +575,7 @@ export const ECOSYSTEM_NODES: EcosystemNode[] = [
       "Centraliza días civiles, instantes exactos IANA/DST, categorías de vida y Panel Dev multiusuario aislado. La integración prevista con Set2Sweat permitirá recibir sesiones planificadas.",
     points: [
       "Hoy: multiusuario en PostgreSQL + Valkey y conector Google Calendar bidireccional (OAuth PKCE).",
-      "Siguiente: Fase 2B (Notion Databases), asistente visual con voz y Lienzo elástico.",
+      "Siguiente: asistente visual con voz multimodal y confirmación en un clic (fases 3 y 4).",
     ],
   },
   {
