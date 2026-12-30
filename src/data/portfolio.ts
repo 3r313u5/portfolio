@@ -554,14 +554,14 @@ export const ECOSYSTEM_NODES: EcosystemNode[] = [
     id: "openrep",
     productId: "openrep",
     label: "Set2Sweat",
-    badge: "Fase 2 en curso · Entrenamiento en móvil",
+    badge: "En producción · Rutinas personalizadas y progreso por ejercicio",
     role: "Entrenamiento y mapa semanal por grupo muscular",
     accent: "cyan",
     detail:
       "Anota el peso y las repeticiones de cada serie y ajusta el descanso desde el móvil. El mapa semanal muestra las series acumuladas en 15 grupos musculares.",
     points: [
       "La guía animada del press de banca permite alternar entre pectoral y tríceps durante la sesión.",
-      "La integración con TimeTuck y la exportación al calendario en formato .ics están previstas para la fase 2.",
+      "Está previsto conectar Set2Sweat con TimeTuck y exportar las sesiones al calendario en formato .ics.",
     ],
   },
   {
